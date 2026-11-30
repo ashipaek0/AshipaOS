@@ -13,6 +13,7 @@ fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 bash -n "$SCRIPT" "$LAUNCHER"
 python3 -B -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' "$TOOL"
 python3 -B "$LAYER/tests/test-appliance.py"
+python3 -B "$LAYER/tests/test-bundle-patches.py"
 
 # The committed lock must pass the same validation CI applies before download.
 python3 -B - "$TOOL" "$LOCK" <<'PY'
