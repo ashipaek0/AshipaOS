@@ -74,6 +74,7 @@ assert svc["ReadWritePaths"].split() == [config_dir], "the single-bundle launche
 conf = json.loads((defaults / "conf.json").read_text())
 assert conf["enable_gui"] and conf["browser_fullscreen"] and conf["fullscreen"] and not conf["mpv_idle_quit"]
 assert conf["check_updates"] is False and conf["notify_updates"] is False, "an appliance must not poll GitHub"
+assert conf["kb_menu"] == "MENU", "the remote's MENU key must open the OSD/HUD menu, or its arrows can never reach it"
 mpv = dict(l.split("=", 1) for l in (defaults / "mpv.conf").read_text().split("\n") if l and not l.startswith("#"))
 assert mpv["vo"] == "gpu" and mpv["gpu-context"] == "wayland"
 assert mpv["audio-spdif"] == "", "passthrough requires explicit receiver configuration"

@@ -74,6 +74,21 @@ an appropriate ALSA device. On upgrades, the exact previously shipped stock
 and `conf.json` are preserved; for those, remove unconditional `audio-spdif`
 manually if the connected TV does not support it. Credentials are not touched.
 
+## Physical remote
+
+`conf.json`'s `kb_menu` is bound to `"MENU"`, matching the remote's physical
+Menu button (`rootfs-overlay/etc/rc_keymaps/a95x-f3-air.toml`, Linux
+`KEY_MENU`). Without this, nothing can ever open Jellyfin MPV Shim's OSD/HUD
+menu from the remote, so the D-pad's arrow keys stay mpv's own built-in seek
+keys forever, scrubbing the video instead of navigating a menu that can never
+appear — press Menu first, then the D-pad navigates it. The remote's Back
+button is remapped to `KEY_ESC` (closes the menu, or leaves fullscreen when
+nothing is open); the IR remote's power key can turn the box off but, like
+every power-on path on this box, cannot turn it back on (unrelated to any of
+this, see "Pins" in `ashipaos-build-guide.md`). On upgrades, the exact
+previously shipped stock `conf.json` is backed up as
+`conf.json.pre-menu-key-fix` and migrated; customized files are preserved.
+
 ## Wi-Fi
 
 Before the first boot (or any time later), open the SD card's `A95XBOOT`

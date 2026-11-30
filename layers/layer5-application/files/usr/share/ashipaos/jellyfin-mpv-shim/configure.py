@@ -11,6 +11,13 @@ import tempfile
 # preimage is upgraded automatically; user-edited files remain untouched.
 LEGACY_MPV_SHA256 = "a390f0aca88e40f4431c6b8b7a9c906634a27ce51ee91b302df286c27923e358"
 
+# The unmodified conf.json shipped before kb_menu was bound to the physical
+# remote's MENU key: without it, nothing can ever open the OSD/HUD menu, so
+# the remote's arrow keys stay mpv's own seek keys forever (the reported
+# "D-pad scrubs video instead of raising the UI"). Only this exact preimage
+# is upgraded automatically; user-edited files remain untouched.
+LEGACY_CONF_SHA256 = "fbf9f4346caf3f4b166cf3df4801ac19049d12519a197ecaf02d5afc6d75cc1e"
+
 
 def atomic_write(path, data):
     fd, temporary = tempfile.mkstemp(prefix=".ashipaos-", dir=path.parent)
@@ -25,6 +32,13 @@ def atomic_write(path, data):
             os.unlink(temporary)
 
 
+# name -> (legacy preimage SHA-256, backup suffix, log message)
+MIGRATIONS = {
+    "mpv.conf": (LEGACY_MPV_SHA256, "pre-tv-fix", "ashipaos: upgraded stock mpv defaults; original backed up"),
+    "conf.json": (LEGACY_CONF_SHA256, "pre-menu-key-fix", "ashipaos: bound the remote's MENU key; original backed up"),
+}
+
+
 def prepare(config, defaults):
     for name in ("conf.json", "mpv.conf"):
         target = config / name
@@ -32,23 +46,25 @@ def prepare(config, defaults):
             raise ValueError(f"refusing symlink configuration: {name}")
         if not target.exists():
             atomic_write(target, (defaults / name).read_bytes())
-        elif name == "mpv.conf":
-            old = target.read_bytes()
-            if hashlib.sha256(old).hexdigest() == LEGACY_MPV_SHA256:
-                backup = config / "mpv.conf.pre-tv-fix"
-                # Exclusive creation preserves earlier recovery copies.
-                try:
-                    fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-                except FileExistsError:
-                    if backup.is_symlink() or backup.read_bytes() != old:
-                        raise ValueError("existing mpv.conf backup differs; refusing migration")
-                else:
-                    with os.fdopen(fd, "wb") as stream:
-                        stream.write(old)
-                        stream.flush()
-                        os.fsync(stream.fileno())
-                atomic_write(target, (defaults / name).read_bytes())
-                print("ashipaos: upgraded stock mpv defaults; original backed up", file=sys.stderr)
+            continue
+        legacy_sha256, suffix, message = MIGRATIONS[name]
+        old = target.read_bytes()
+        if hashlib.sha256(old).hexdigest() != legacy_sha256:
+            continue
+        backup = config / f"{name}.{suffix}"
+        # Exclusive creation preserves earlier recovery copies.
+        try:
+            fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            if backup.is_symlink() or backup.read_bytes() != old:
+                raise ValueError(f"existing {name} backup differs; refusing migration")
+        else:
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(old)
+                stream.flush()
+                os.fsync(stream.fileno())
+        atomic_write(target, (defaults / name).read_bytes())
+        print(message, file=sys.stderr)
 
 
 def runtime_args(path):

@@ -64,6 +64,18 @@ class ApplianceTests(unittest.TestCase):
             configure.prepare(self.config, DEFAULTS)
         self.assertEqual((self.config / 'mpv.conf').read_bytes(), old)
 
+    def test_stock_conf_migration_binds_remote_menu_key(self):
+        # Historical full file, checked against the real migration preimage.
+        old = (LAYER / 'tests/fixtures/legacy-conf.json').read_bytes()
+        self.assertEqual(hashlib.sha256(old).hexdigest(), configure.LEGACY_CONF_SHA256)
+        (self.config / 'conf.json').write_bytes(old)
+        configure.prepare(self.config, DEFAULTS)
+        self.assertEqual((self.config / 'conf.json.pre-menu-key-fix').read_bytes(), old)
+        self.assertEqual((self.config / 'conf.json').read_bytes(), (DEFAULTS / 'conf.json').read_bytes())
+        self.assertEqual(json.loads((self.config / 'conf.json').read_text())['kb_menu'], 'MENU')
+        configure.prepare(self.config, DEFAULTS)
+        self.assertEqual((self.config / 'conf.json.pre-menu-key-fix').read_bytes(), old)
+
     def test_recovery_options(self):
         path = self.config / 'playback.txt'
         self.assertEqual(configure.runtime_args(path), [])

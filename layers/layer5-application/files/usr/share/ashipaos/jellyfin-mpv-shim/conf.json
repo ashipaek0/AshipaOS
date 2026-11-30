@@ -7,5 +7,6 @@
   "mpv_idle_quit": false,
   "headless": false,
   "check_updates": false,
-  "notify_updates": false
+  "notify_updates": false,
+  "kb_menu": "MENU"
 }
