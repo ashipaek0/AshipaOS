@@ -42,13 +42,7 @@ NAME = "jellyfin-mpv-shim"
 VERSION = "3.3.0"
 SOURCE_COMMIT = "daca187a9846192fa53d4c95f8eb5bb19aa9332b"
 SOURCE_URL = f"https://github.com/jellyfin/jellyfin-mpv-shim/archive/{SOURCE_COMMIT}.tar.gz"
-# TODO(ashipaek0): unverified -- this sandboxed session cannot reach
-# github.com's archive/codeload endpoints for jellyfin/jellyfin-mpv-shim
-# (outside this session's repository scope; confirmed at the network-policy
-# layer, same reason `add_repo` for it was refused). Replace with the real
-# value of `curl -sL $SOURCE_URL | sha256sum` before this is trusted; `resolve`
-# fails closed on a mismatch, so a wrong value cannot silently install.
-SOURCE_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
+SOURCE_SHA256 = "7b57ea31f8e407fa1aeaa073a62cdf4a75ac32fb5e8a85d16c0c390324f2512d"
 # The installed application is PyPI's wheel for this release: unlike the
 # GitHub archive it carries the default shader pack and compiled translations.
 # resolve proves every Python file in it is byte-identical to SOURCE_COMMIT.

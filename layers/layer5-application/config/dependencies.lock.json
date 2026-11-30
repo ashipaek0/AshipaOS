@@ -13,7 +13,7 @@
     "version": "3.3.0",
     "commit": "daca187a9846192fa53d4c95f8eb5bb19aa9332b",
     "url": "https://github.com/jellyfin/jellyfin-mpv-shim/archive/daca187a9846192fa53d4c95f8eb5bb19aa9332b.tar.gz",
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sha256": "7b57ea31f8e407fa1aeaa073a62cdf4a75ac32fb5e8a85d16c0c390324f2512d",
     "requirements": [
       "python-mpv>=1.0.8",
       "jellyfin-apiclient-python>=1.20.2",

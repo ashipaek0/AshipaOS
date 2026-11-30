@@ -71,10 +71,7 @@ assert shim["commit"] == "daca187a9846192fa53d4c95f8eb5bb19aa9332b"
 assert full_sha.fullmatch(shim["commit"])
 assert shim["archive"]["url"].endswith(f"/{shim['commit']}.tar.gz")
 assert sha256.fullmatch(shim["archive"]["sha256"])
-# TODO(ashipaek0): still the placeholder from the 3.3.0 pin bump -- this
-# sandboxed session cannot reach github.com's archive endpoint for
-# jellyfin/jellyfin-mpv-shim to compute the real value (see jellyfin-bundle.py).
-assert shim["archive"]["sha256"] == "0000000000000000000000000000000000000000000000000000000000000000"
+assert shim["archive"]["sha256"] == "7b57ea31f8e407fa1aeaa073a62cdf4a75ac32fb5e8a85d16c0c390324f2512d"
 
 mutable_ref_names = {"main", "master", "dev", "develop", "latest", "stable", "coreelec-21"}
 assert source["ref"]["value"].lower() not in mutable_ref_names
