@@ -39,21 +39,27 @@ LOCK_SCHEMA = "ashipaos.jellyfin-mpv-shim.dependency-lock.v2"
 EVIDENCE_SCHEMA = "ashipaos.jellyfin-mpv-shim.resolution.v1"
 
 NAME = "jellyfin-mpv-shim"
-VERSION = "3.0.0"
-SOURCE_COMMIT = "9970b2dc4a91f0c96a9fa5a1fcecf6a69331e315"
+VERSION = "3.3.0"
+SOURCE_COMMIT = "daca187a9846192fa53d4c95f8eb5bb19aa9332b"
 SOURCE_URL = f"https://github.com/jellyfin/jellyfin-mpv-shim/archive/{SOURCE_COMMIT}.tar.gz"
-SOURCE_SHA256 = "c27b8ae2d698a152052586149b30b3125d82f9ac7695d2b32ca865ef6bd7f731"
+# TODO(ashipaek0): unverified -- this sandboxed session cannot reach
+# github.com's archive/codeload endpoints for jellyfin/jellyfin-mpv-shim
+# (outside this session's repository scope; confirmed at the network-policy
+# layer, same reason `add_repo` for it was refused). Replace with the real
+# value of `curl -sL $SOURCE_URL | sha256sum` before this is trusted; `resolve`
+# fails closed on a mismatch, so a wrong value cannot silently install.
+SOURCE_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
 # The installed application is PyPI's wheel for this release: unlike the
 # GitHub archive it carries the default shader pack and compiled translations.
 # resolve proves every Python file in it is byte-identical to SOURCE_COMMIT.
 APP_WHEEL = {
     "name": NAME, "version": VERSION,
-    "filename": "jellyfin_mpv_shim-3.0.0-py3-none-any.whl",
-    "url": "https://files.pythonhosted.org/packages/aa/4b/ecb13979bf39d6e07fb61ca48f4eec4058e8cd0c4c78636db00904ac401d/jellyfin_mpv_shim-3.0.0-py3-none-any.whl",
-    "sha256": "3fd0149f43222d9e6848de3c6f12696381aa57eddaa9c573662257cddde9911b",
+    "filename": "jellyfin_mpv_shim-3.3.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/71/03/b8d4b73728e25e0e54ca952184bfef07aafce75dd7e055886beed1d10be6/jellyfin_mpv_shim-3.3.0-py3-none-any.whl",
+    "sha256": "4d9236b464d5369922552d06a1313e8e7bfa0dfde53610ccb59291e6e3d5edcc",
 }
-REQUIRED = ["python-mpv>=1.0.8", "jellyfin-apiclient-python>=1.18.0",
-            "python-mpv-jsonipc>=1.4.0", "requests", "pillow"]
+REQUIRED = ["python-mpv>=1.0.8", "jellyfin-apiclient-python>=1.20.2",
+            "python-mpv-jsonipc>=1.5.0", "requests", "pillow", "certifi>=2026.10.19"]
 BUILD = ["setuptools>=77", "wheel"]
 FORBIDDEN = ("python3-mpv",)
 

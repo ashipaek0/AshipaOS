@@ -66,12 +66,15 @@ assert artifact["glob"] == expected
 shim = pin["jellyfin_spike"]["jellyfin_mpv_shim"]
 assert shim["repository"] == "https://github.com/jellyfin/jellyfin-mpv-shim.git"
 assert shim["ref"]["type"] == "tag"
-assert shim["ref"]["value"] == "v3.0.0"
-assert shim["commit"] == "9970b2dc4a91f0c96a9fa5a1fcecf6a69331e315"
+assert shim["ref"]["value"] == "v3.3.0"
+assert shim["commit"] == "daca187a9846192fa53d4c95f8eb5bb19aa9332b"
 assert full_sha.fullmatch(shim["commit"])
 assert shim["archive"]["url"].endswith(f"/{shim['commit']}.tar.gz")
 assert sha256.fullmatch(shim["archive"]["sha256"])
-assert shim["archive"]["sha256"] == "c27b8ae2d698a152052586149b30b3125d82f9ac7695d2b32ca865ef6bd7f731"
+# TODO(ashipaek0): still the placeholder from the 3.3.0 pin bump -- this
+# sandboxed session cannot reach github.com's archive endpoint for
+# jellyfin/jellyfin-mpv-shim to compute the real value (see jellyfin-bundle.py).
+assert shim["archive"]["sha256"] == "0000000000000000000000000000000000000000000000000000000000000000"
 
 mutable_ref_names = {"main", "master", "dev", "develop", "latest", "stable", "coreelec-21"}
 assert source["ref"]["value"].lower() not in mutable_ref_names

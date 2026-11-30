@@ -51,12 +51,12 @@
       "repository": "https://github.com/jellyfin/jellyfin-mpv-shim.git",
       "ref": {
         "type": "tag",
-        "value": "v3.0.0"
+        "value": "v3.3.0"
       },
-      "commit": "9970b2dc4a91f0c96a9fa5a1fcecf6a69331e315",
+      "commit": "daca187a9846192fa53d4c95f8eb5bb19aa9332b",
       "archive": {
-        "url": "https://github.com/jellyfin/jellyfin-mpv-shim/archive/9970b2dc4a91f0c96a9fa5a1fcecf6a69331e315.tar.gz",
-        "sha256": "c27b8ae2d698a152052586149b30b3125d82f9ac7695d2b32ca865ef6bd7f731"
+        "url": "https://github.com/jellyfin/jellyfin-mpv-shim/archive/daca187a9846192fa53d4c95f8eb5bb19aa9332b.tar.gz",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
       }
     }
   }
