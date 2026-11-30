@@ -1,0 +1,17 @@
+# Installs the OS update update.txt names on the SD boot partition, if any.
+# Never runs on its own: ConditionPathExists only lets it do anything once
+# update.txt exists (the same "edit on a PC, reboot" trigger as wifi.txt and
+# playback.txt), and nothing else on the box polls or checks for updates --
+# see contracts/os-ota.md and ashipaos-update's own docstring.
+[Unit]
+Description=AshipaOS: install the OS update named by update.txt, if any
+RequiresMountsFor=/boot/firmware /storage
+ConditionPathExists=/boot/firmware/update.txt
+After=network.target local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/ashipaos-update
+
+[Install]
+WantedBy=multi-user.target

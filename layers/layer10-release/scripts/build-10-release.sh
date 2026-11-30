@@ -10,8 +10,12 @@
 # It fails if there is no image: a release step that succeeds without an image
 # is what previously let green runs upload nothing.
 #
-# OTA (.pkg) packaging is not implemented; this script says so explicitly
-# instead of emitting a placeholder package.
+# The OTA update package (contracts/os-ota.md) is built by Layer 2
+# (layers/layer2-image/scripts/build-image.sh's build_ota_package) from the
+# exact same slot content as the image, so it is already in output/images/
+# as ashipaos-<target>-<date>.pkg by the time this script runs; this just
+# folds it into the checksums file alongside the image. ci-sign-artefacts.sh
+# signs *.pkg the same way it signs the image, with no change needed there.
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -41,10 +45,16 @@ done
 
 (
     cd "$IMAGES_DIR"
-    sha256sum -- ashipaos-"${target}"-*.img.gz >"SHA256SUMS-${target}"
+    shopt -s nullglob
+    pkgs=(ashipaos-"${target}"-*.pkg)
+    sha256sum -- ashipaos-"${target}"-*.img.gz "${pkgs[@]}" >"SHA256SUMS-${target}"
     sha256sum --check --strict "SHA256SUMS-${target}"
 )
 
-log "OTA packages: not built (OTA packaging is not implemented; no .pkg emitted)"
+if compgen -G "$IMAGES_DIR/ashipaos-${target}-*.pkg" >/dev/null; then
+    log "OTA package(s): $(ls -1 "$IMAGES_DIR"/ashipaos-"${target}"-*.pkg | wc -l) found, included in checksums"
+else
+    log "OTA packages: none found in $IMAGES_DIR (Layer 2 build did not produce one)"
+fi
 log "Release artefacts ready in $IMAGES_DIR:"
 ls -lh -- "$IMAGES_DIR"

@@ -103,6 +103,29 @@ On boot the password is converted to the WPA key hash, stored only on the box
 (`/var/lib/iwd`, root-only), and removed from `wifi.txt`. The box also boots
 and starts the app without any network.
 
+## OS updates
+
+The box never checks for updates on its own. To install one, open `A95XBOOT`
+on a PC and fill in `update.txt`:
+
+```
+URL=https://github.com/<owner>/<repo>/releases/download/<tag>/ashipaos-a95x-f3-air-<date>.pkg
+```
+
+then reboot. Its detached signature is fetched automatically from the same
+URL with `.asc` appended. On the next boot, `ashipaos-update.service`
+downloads it, verifies the signature against the release key built into the
+image, verifies every file inside against the package's manifest, writes it
+to the *inactive* root slot, and reboots into it — the currently running
+slot is never touched. If the new slot does not come up healthy within a
+few reboots, the box automatically reverts to the slot you started from (see
+`contracts/os-ota.md`); nothing here can brick the box. `update.txt` is
+renamed to `update.txt.done` or `update.txt.failed` with a result noted
+inside it once the attempt finishes; a transient network problem is retried
+automatically for a few boots before giving up. `ALLOW_UNSIGNED=1` skips
+signature verification entirely — development only, never for a box anyone
+relies on.
+
 ## Diagnosing a boot without a UART
 
 After a boot attempt, put the SD card in a PC and open its `A95XBOOT` partition:

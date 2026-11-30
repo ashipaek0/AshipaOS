@@ -5,4 +5,6 @@ architecture: arm64
 # are added by scripts/ci-sign-artefacts.sh and scripts/ci-generate-sbom.sh.
 release_format: raw-image-gz
 checksums: SHA256SUMS-a95x-f3-air
-ota: not_implemented
+# Built by Layer 2 (build_ota_package), signed the same way as the image;
+# see contracts/os-ota.md for the package format and the on-device installer.
+ota: pkg_v1

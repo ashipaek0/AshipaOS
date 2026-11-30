@@ -1,0 +1,348 @@
+#!/usr/bin/python3
+"""Install an OS update package named by update.txt on the SD boot partition.
+
+Triggered by ConditionPathExists on update.txt (ashipaos-update.service), the
+same "edit on a PC, reboot" UX as wifi.txt and playback.txt. There is no
+automatic polling: this only ever runs because update.txt names a URL, and
+it consumes that file (renamed with a result note, mirroring wifi.txt) once
+it reaches a terminal outcome, so a plain reboot can never repeat an update.
+
+Pipeline, each step fatal on failure:
+  1. Parse update.txt (URL=, optional ALLOW_UNSIGNED=1 for development).
+  2. Download the package and its detached signature (URL + ".asc") to a
+     scratch directory under /storage -- the only persistent, writable
+     filesystem large enough, which both root slots share and this never
+     touches otherwise.
+  3. Verify the detached GPG signature against the release public key
+     shipped in the image (/usr/share/ashipaos/release-public-key.asc).
+     Fails closed if that key is missing, unless ALLOW_UNSIGNED=1 -- the
+     same fail-closed/placeholder-opt-in shape as scripts/ci-sign-artefacts.sh
+     uses for signing the same packages in CI.
+  4. Extract the package (a plain tar: manifest.json, rootfs.ext4, kernel.img,
+     initrd.img, dtb.dtb) and verify every member's SHA-256 against the
+     manifest before trusting any of its bytes.
+  5. Sanity-check rootfs.ext4's size against the passive partition, kernel.img's
+     ARM64 Image magic and dtb.dtb's FDT magic -- the same checks
+     layers/layer2-image/scripts/build-image.sh applies when it builds slot A.
+  6. Resolve the SD card's disk (never the box's eMMC -- same guard as
+     ashipaos-storage-grow) and the CURRENTLY PASSIVE slot's partition from
+     active-root.txt; refuse if that partition is mounted.
+  7. Write rootfs.ext4 onto the passive partition; copy kernel.img/initrd.img/
+     dtb.dtb onto the boot partition as Image-<slot>/initrd.img-<slot>/
+     <dtb_base>-<slot>.dtb, with <dtb_base> taken from the CURRENTLY INSTALLED
+     system's own manifest.json, never from the downloaded package, so a
+     wrong or malicious package cannot make boot.scr look for a DTB name it
+     does not already expect.
+  8. Set active_root=<passive>, pending=1, boot_tries=0 in active-root.txt.
+     From here contracts/os-ota.md's existing, already-verified boot-time
+     state machine (entirely in U-Boot) owns confirming or reverting it.
+
+A transient failure (network, a server that is briefly unreachable) is
+retried on the next boot, up to a small attempt limit recorded in /storage;
+giving up, a bad signature, or a tampered/invalid package all consume
+update.txt immediately, since retrying them can never succeed differently.
+"""
+import hashlib
+import json
+import os
+import pathlib
+import re
+import shutil
+import ssl
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+
+BOOT = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_BOOT_MOUNT", "/boot/firmware"))
+TRIGGER = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_TRIGGER", str(BOOT / "update.txt")))
+ACTIVE_ROOT = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_ACTIVE_ROOT", str(BOOT / "active-root.txt")))
+LOCAL_MANIFEST = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_LOCAL_MANIFEST", str(BOOT / "manifest.json")))
+RESULT = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_RESULT", str(BOOT / "ashipaos-update-result.txt")))
+STATE_DIR = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_STATE_DIR", "/storage/.ashipaos-update"))
+STAGING_DIR = os.environ.get("ASHIPAOS_UPDATE_STAGING_DIR") or ("/storage" if pathlib.Path("/storage").is_dir() else None)
+PUBLIC_KEY = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_PUBLIC_KEY", "/usr/share/ashipaos/release-public-key.asc"))
+SYSBLOCK_ROOT = pathlib.Path(os.environ.get("ASHIPAOS_UPDATE_SYSBLOCK_ROOT", "/sys/block"))
+PASSIVE_DEVICE_OVERRIDE = os.environ.get("ASHIPAOS_UPDATE_PASSIVE_DEVICE")
+DISK_OVERRIDE = os.environ.get("ASHIPAOS_UPDATE_DISK")
+# Test-only: trust an additional CA for a local HTTPS fixture. Unset in
+# production, where the system's normal trust store applies as usual; this
+# never widens trust beyond whatever CA file is explicitly named here.
+CA_FILE = os.environ.get("ASHIPAOS_UPDATE_CAFILE")
+
+MAX_ATTEMPTS = 3
+PARTITION_NUMBER = {"a": 2, "b": 3}
+FORMAT = "ashipaos-a95x-ota-v1"
+REQUIRED_FILES = ("manifest.json", "rootfs.ext4", "kernel.img", "initrd.img", "dtb.dtb")
+
+
+class GiveUp(Exception):
+    """A terminal failure: retrying update.txt unchanged cannot help."""
+
+
+def log(message):
+    print(f"ashipaos-update: {message}", file=sys.stderr)
+
+
+def run(*args):
+    return subprocess.run(args, check=True, capture_output=True, text=True).stdout
+
+
+def parse_kv(text):
+    """Same safe, non-shell parsing discipline as playback.txt/wifi.txt."""
+    values = {}
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        key, separator, value = line.partition("=")
+        if not separator:
+            raise GiveUp(f"malformed line (no '='): {line!r}")
+        values[key.strip().upper()] = value.strip()
+    return values
+
+
+def atomic_write(path, data):
+    fd, tmp = tempfile.mkstemp(prefix=".ashipaos-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def download(url, destination):
+    if not url.startswith("https://"):
+        raise GiveUp(f"refusing non-HTTPS URL: {url}")
+    context = ssl.create_default_context(cafile=CA_FILE) if CA_FILE else ssl.create_default_context()
+    try:
+        with urllib.request.urlopen(url, context=context, timeout=30) as response, \
+                open(destination, "wb") as out:
+            shutil.copyfileobj(response, out)
+    except (OSError, ValueError) as error:
+        raise ConnectionError(f"could not download {url}: {error}") from error
+
+
+def verify_signature(package, signature, allow_unsigned):
+    if not PUBLIC_KEY.is_file():
+        if not allow_unsigned:
+            raise GiveUp("no release public key installed; refusing to install an unverifiable update "
+                         "(set ALLOW_UNSIGNED=1 in update.txt only for development testing)")
+        log("WARNING: ALLOW_UNSIGNED=1 and no release public key installed; "
+            "installing WITHOUT signature verification (development only, never do this in production)")
+        return
+    with tempfile.TemporaryDirectory() as home:
+        os.chmod(home, 0o700)
+        env = {**os.environ, "GNUPGHOME": home}
+        result = None
+        try:
+            imported = subprocess.run(["gpg", "--batch", "--import", str(PUBLIC_KEY)],
+                                       capture_output=True, text=True, env=env)
+            if imported.returncode != 0:
+                raise GiveUp(f"release public key is invalid or corrupt:\n{imported.stderr.strip()}")
+            result = subprocess.run(["gpg", "--batch", "--verify", str(signature), str(package)],
+                                     capture_output=True, text=True, env=env)
+        finally:
+            # --import/--verify each start a persistent gpg-agent that would
+            # otherwise outlive this ephemeral GNUPGHOME once it is removed.
+            subprocess.run(["gpgconf", "--homedir", home, "--kill", "all"],
+                            capture_output=True, env=env)
+        if result.returncode != 0:
+            if allow_unsigned:
+                log("WARNING: ALLOW_UNSIGNED=1 and signature verification failed; "
+                    "installing anyway (development only, never do this in production)")
+                return
+            raise GiveUp(f"signature verification failed:\n{result.stderr.strip()}")
+
+
+def extract_verified(package, staging):
+    with tarfile.open(package) as archive:
+        names = set(archive.getnames())
+        missing = set(REQUIRED_FILES) - names
+        if missing:
+            raise GiveUp(f"package is missing required members: {sorted(missing)}")
+        for name in REQUIRED_FILES:
+            member = archive.getmember(name)
+            if not member.isfile():
+                raise GiveUp(f"package member is not a plain file: {name}")
+            archive.extract(member, path=staging, filter="data")
+    manifest = json.loads((staging / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("format") != FORMAT:
+        raise GiveUp(f"unexpected package format: {manifest.get('format')!r}")
+    for name in REQUIRED_FILES[1:]:
+        expected = manifest.get("files", {}).get(name)
+        if not expected:
+            raise GiveUp(f"manifest.json has no hash for {name}")
+        actual = sha256(staging / name)
+        if actual != expected:
+            raise GiveUp(f"package content hash mismatch: {name}")
+    return manifest
+
+
+def check_kernel_magic(path):
+    data = path.read_bytes()
+    if len(data) < 64 or data[56:60] != b"ARM\x64":
+        raise GiveUp("kernel.img is not an arm64 Image (missing ARM64 magic)")
+
+
+def check_dtb_magic(path):
+    with open(path, "rb") as stream:
+        magic = stream.read(4)
+    if magic != b"\xd0\x0d\xfe\xed":
+        raise GiveUp("dtb.dtb is not a valid device tree blob (bad FDT magic)")
+
+
+def read_active_root():
+    values = parse_kv(ACTIVE_ROOT.read_text(encoding="utf-8"))
+    active = values.get("ACTIVE_ROOT", "")
+    if active not in ("a", "b"):
+        raise GiveUp(f"active-root.txt: unexpected active_root {active!r}")
+    return active
+
+
+def local_dtb_base():
+    manifest = json.loads(LOCAL_MANIFEST.read_text(encoding="utf-8"))
+    return pathlib.Path(manifest["rootfs"]["dtb"]).stem
+
+
+def resolve_disk():
+    if DISK_OVERRIDE:
+        return DISK_OVERRIDE
+    source = run("findmnt", "-n", "-o", "SOURCE", str(BOOT)).strip()
+    try:
+        disk = run("lsblk", "-no", "PKNAME", source).strip()
+    except subprocess.CalledProcessError:
+        disk = ""
+    if not disk:
+        match = re.fullmatch(r"/dev/(mmcblk\d+)p\d+", source)
+        if not match:
+            raise GiveUp(f"cannot resolve the parent disk of boot source {source!r}")
+        disk = match.group(1)
+    return disk
+
+
+def passive_partition_device(slot):
+    if PASSIVE_DEVICE_OVERRIDE:
+        return pathlib.Path(PASSIVE_DEVICE_OVERRIDE)
+    disk = resolve_disk()
+    if disk == "mmcblk1":
+        raise GiveUp(f"refusing to touch {disk}: this is the box's eMMC, never removable SD")
+    return pathlib.Path(f"/dev/{disk}p{PARTITION_NUMBER[slot]}")
+
+
+def ensure_not_mounted(device):
+    try:
+        run("findmnt", "-n", "-o", "TARGET", str(device))
+    except subprocess.CalledProcessError:
+        return  # not mounted -- the expected case
+    raise GiveUp(f"refusing to write {device}: it is currently mounted")
+
+
+def write_passive_slot(rootfs, device):
+    size = rootfs.stat().st_size
+    device = pathlib.Path(device)
+    device_size = int(run("blockdev", "--getsize64", str(device)).strip()) if device.is_block_device() \
+        else device.stat().st_size
+    if size > device_size:
+        raise GiveUp(f"rootfs.ext4 ({size} bytes) is larger than the passive partition ({device_size} bytes)")
+    # r+b: write in place, never truncate or recreate the partition device.
+    with open(rootfs, "rb") as source, open(device, "r+b") as destination:
+        shutil.copyfileobj(source, destination)
+        destination.flush()
+        os.fsync(destination.fileno())
+
+
+def install_boot_files(staging, slot, dtb_base):
+    atomic_write(BOOT / f"Image-{slot}", (staging / "kernel.img").read_bytes())
+    atomic_write(BOOT / f"initrd.img-{slot}", (staging / "initrd.img").read_bytes())
+    atomic_write(BOOT / f"{dtb_base}-{slot}.dtb", (staging / "dtb.dtb").read_bytes())
+
+
+def set_pending(slot):
+    atomic_write(ACTIVE_ROOT, f"active_root={slot}\npending=1\nboot_tries=0\n".encode("ascii"))
+
+
+def load_state():
+    try:
+        return json.loads((STATE_DIR / "attempts.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {"attempts": 0}
+
+
+def save_state(state):
+    STATE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    atomic_write(STATE_DIR / "attempts.json", json.dumps(state).encode("ascii"))
+
+
+def consume_trigger(outcome, detail):
+    suffix = "done" if outcome == "installed" else "failed"
+    atomic_write(RESULT, (
+        f"AshipaOS update: {outcome} at {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\n{detail}\n"
+    ).encode("utf-8"))
+    os.replace(TRIGGER, TRIGGER.with_name(TRIGGER.name + f".{suffix}"))
+    if STATE_DIR.is_dir():
+        shutil.rmtree(STATE_DIR, ignore_errors=True)
+
+
+def main():
+    if not TRIGGER.is_file():
+        return 0
+    values = parse_kv(TRIGGER.read_text(encoding="utf-8"))
+    url = values.get("URL", "")
+    allow_unsigned = values.get("ALLOW_UNSIGNED", "0") == "1"
+    if not url:
+        return 0  # the shipped template with URL= blank; nothing to do
+
+    state = load_state()
+    try:
+        with tempfile.TemporaryDirectory(dir=STAGING_DIR) as tmp:
+            staging = pathlib.Path(tmp)
+            package, signature = staging / "update.pkg", staging / "update.pkg.asc"
+            try:
+                download(url, package)
+                download(url + ".asc", signature)
+            except ConnectionError as error:
+                state["attempts"] = state.get("attempts", 0) + 1
+                if state["attempts"] >= MAX_ATTEMPTS:
+                    raise GiveUp(f"giving up after {state['attempts']} attempts: {error}") from error
+                save_state(state)
+                log(f"{error} (attempt {state['attempts']}/{MAX_ATTEMPTS}; will retry next boot)")
+                return 0
+            verify_signature(package, signature, allow_unsigned)
+            manifest = extract_verified(package, staging)
+            check_kernel_magic(staging / "kernel.img")
+            check_dtb_magic(staging / "dtb.dtb")
+            active = read_active_root()
+            slot = "b" if active == "a" else "a"
+            dtb_base = local_dtb_base()
+            device = passive_partition_device(slot)
+            ensure_not_mounted(device)
+            write_passive_slot(staging / "rootfs.ext4", device)
+            install_boot_files(staging, slot, dtb_base)
+            set_pending(slot)
+    except GiveUp as error:
+        log(f"giving up: {error}")
+        consume_trigger("failed", str(error))
+        return 1
+
+    log(f"installed update to slot {slot}; will boot into it and confirm or revert as usual")
+    consume_trigger("installed", f"slot {slot}, version {manifest.get('version', '?')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

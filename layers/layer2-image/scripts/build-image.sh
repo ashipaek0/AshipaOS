@@ -383,6 +383,50 @@ build_root_partition_b() {
     dd if="$ext4" of="$image" bs=512 seek="$ROOT_B_START" conv=notrunc,sparse status=none
 }
 
+# Packages slot A's exact content -- the same ext4 image and per-slot boot
+# files just built for the image itself -- as a signed OS update
+# (contracts/os-ota.md): installing this elsewhere reproduces exactly what a
+# fresh image's slot A contains, so the two mechanisms cannot drift apart.
+# scripts/ci-sign-artefacts.sh signs it (its *.pkg glob already expects this);
+# rootfs-overlay/usr/libexec/ashipaos-update verifies and installs it.
+build_ota_package() {
+    local rootfs_tar="$1" bootdir="$2" dtb_base="$3" staging="$WORK_DIR/pkg" pkg_file
+    pkg_file="$OUTPUT_DIR/ashipaos-$TARGET-$(date -u +%Y%m%d).pkg"
+    [[ ! -e "$pkg_file" ]] || error "refusing to overwrite $pkg_file"
+    mkdir -p "$staging"
+    cp -- "$WORK_DIR/root-a.ext4" "$staging/rootfs.ext4"
+    cp -- "$bootdir/Image-a" "$staging/kernel.img"
+    cp -- "$bootdir/initrd.img-a" "$staging/initrd.img"
+    cp -- "$bootdir/$dtb_base-a.dtb" "$staging/dtb.dtb"
+    python3 - "$staging" "$rootfs_tar" "$TARGET" \
+        "$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf unknown)" <<'PY'
+import hashlib, json, sys, time
+from pathlib import Path
+staging, rootfs_tar, target, commit = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
+def digest(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+members = ("rootfs.ext4", "kernel.img", "initrd.img", "dtb.dtb")
+manifest = {
+    "format": "ashipaos-a95x-ota-v1",
+    "target": target,
+    "version": time.strftime("%Y%m%d", time.gmtime()),
+    "source_commit": commit,
+    "rootfs_archive_sha256": digest(rootfs_tar),
+    "files": {name: digest(staging / name) for name in members},
+}
+(staging / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+PY
+    tar -C "$staging" --numeric-owner -cf "$pkg_file.partial" \
+        manifest.json rootfs.ext4 kernel.img initrd.img dtb.dtb
+    mv -f -- "$pkg_file.partial" "$pkg_file"
+    log "OTA package built: $pkg_file"
+    printf '%s\n' "$pkg_file"
+}
+
 # STORAGE starts small and empty; ashipaos-storage-grow.service claims the
 # rest of the real SD card on first boot (the base image is a few GB; SD cards
 # sold for this box are typically far larger).
@@ -437,7 +481,7 @@ PY
 }
 
 build_image() {
-    local rootfs_tar="$1" uboot="$2" rootfs bootdir final_image
+    local rootfs_tar="$1" uboot="$2" rootfs bootdir final_image pkg_file
     for cmd in sfdisk mkfs.fat mcopy mkfs.ext4 mkimage python3 tar; do
         command -v "$cmd" >/dev/null || error "missing dependency: $cmd"
     done
@@ -461,6 +505,7 @@ build_image() {
     # User-editable Wi-Fi template; imported and wiped on first boot.
     install -m 0644 "$rootfs/usr/share/ashipaos/wifi.txt" "$bootdir/wifi.txt"
     install -m 0644 "$rootfs/usr/share/ashipaos/jellyfin-mpv-shim/playback.txt" "$bootdir/playback.txt"
+    install -m 0644 "$rootfs/usr/share/ashipaos/update.txt" "$bootdir/update.txt"
     make_boot_scripts "$bootdir"
     write_boot_manifest "$bootdir" "$rootfs_tar"
 
@@ -473,10 +518,11 @@ build_image() {
     mv -f -- "$PARTIAL_IMAGE" "$final_image"
     PARTIAL_IMAGE=""
     write_metadata "$final_image" "$rootfs_tar"
+    pkg_file="$(build_ota_package "$rootfs_tar" "$bootdir" "$(basename "$MAINLINE_DTB" .dtb)")"
 
     # shellcheck source=scripts/rootfs-ownership.sh
     source "$REPO_ROOT/scripts/rootfs-ownership.sh"
-    rootfs_output_owner "$final_image" "$final_image.meta.json" "$OUTPUT_DIR" \
+    rootfs_output_owner "$final_image" "$final_image.meta.json" "$pkg_file" "$OUTPUT_DIR" \
         "$EVIDENCE_DIR" "$EVIDENCE_DIR/layer2-image.json" || error "could not restore output ownership"
     log "Layer 2 build complete: $final_image"
     printf '%s\n' "$final_image"

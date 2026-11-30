@@ -17,6 +17,11 @@ SUPPORTED_TARGET="a95x-f3-air"
 TARGET_FILE="$REPO_ROOT/build/targets/amlogic/boxes/$SUPPORTED_TARGET.yaml"
 OVERLAY_DIR="$REPO_ROOT/rootfs-overlay"
 QEMU_STATIC="/usr/bin/qemu-aarch64-static"
+# Optional: the OTA release public key (contracts/os-ota.md), exported by CI
+# from whatever signs that run's artefacts. Not secret, and not required: a
+# build with none ships without one, and ashipaos-update then fails closed
+# on any downloaded update unless ALLOW_UNSIGNED=1 (development only).
+RELEASE_PUBLIC_KEY="${ASHIPAOS_RELEASE_PUBLIC_KEY:-}"
 
 usage() {
     cat <<EOF
@@ -249,6 +254,18 @@ configure_system() {
         "$ROOTFS/usr/libexec/ashipaos-storage-grow"
     install -D -m 0644 "$OVERLAY_DIR/etc/systemd/system/ashipaos-storage-grow.service" \
         "$ROOTFS/etc/systemd/system/ashipaos-storage-grow.service"
+
+    # OS update installer (contracts/os-ota.md): only ever does anything when
+    # update.txt names a URL, the same "edit on a PC, reboot" trigger as
+    # wifi.txt above. Nothing here polls or checks for updates on its own.
+    install -D -m 0755 "$OVERLAY_DIR/usr/libexec/ashipaos-update" "$ROOTFS/usr/libexec/ashipaos-update"
+    install -D -m 0644 "$OVERLAY_DIR/etc/systemd/system/ashipaos-update.service" \
+        "$ROOTFS/etc/systemd/system/ashipaos-update.service"
+    install -D -m 0644 "$OVERLAY_DIR/usr/share/ashipaos/update.txt" "$ROOTFS/usr/share/ashipaos/update.txt"
+    in_rootfs systemctl enable ashipaos-update.service
+    if [[ -n "$RELEASE_PUBLIC_KEY" && -s "$RELEASE_PUBLIC_KEY" ]]; then
+        install -D -m 0644 "$RELEASE_PUBLIC_KEY" "$ROOTFS/usr/share/ashipaos/release-public-key.asc"
+    fi
 }
 
 target_enables_boot_status() {

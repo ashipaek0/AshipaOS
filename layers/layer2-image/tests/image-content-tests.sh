@@ -51,7 +51,7 @@ fat="$IMAGE@@$((8192 * 512))"
 DTB_NAME=meson-sm1-a95xf3-air.dtb
 DTB_BASE="${DTB_NAME%.dtb}"
 listing="$(mdir -b -i "$fat" ::)"
-for f in aml_autoscript cfgload s905_autoscript u-boot.ext boot.scr ashipaos.id active-root.txt manifest.json wifi.txt playback.txt \
+for f in aml_autoscript cfgload s905_autoscript u-boot.ext boot.scr ashipaos.id active-root.txt manifest.json wifi.txt playback.txt update.txt \
          Image-a initrd.img-a "$DTB_BASE-a.dtb"; do
     grep -Fxq "::/$f" <<<"$listing" || fail "boot partition is missing $f (lower-case name required)"
     mcopy -n -i "$fat" "::$f" "$TMP/$f"
@@ -158,7 +158,10 @@ for f in /usr/libexec/ashipaos-jellyfin-mpv-shim \
          /etc/systemd/system/seatd.service.d/ashipaos.conf \
          /usr/libexec/ashipaos-storage-grow \
          /etc/systemd/system/ashipaos-storage-grow.service \
-         /usr/lib/tmpfiles.d/ashipaos-storage.conf; do
+         /usr/lib/tmpfiles.d/ashipaos-storage.conf \
+         /usr/libexec/ashipaos-update \
+         /etc/systemd/system/ashipaos-update.service \
+         /usr/share/ashipaos/update.txt; do
     debugfs -R "stat $f" "$root_fs" 2>/dev/null | grep -q 'Type: regular' || fail "root filesystem is missing $f"
 done
 ! debugfs -R 'stat /usr/lib/ashipaos/apps/jellyfin-mpv-shim/3.0.0' "$root_fs" 2>/dev/null | grep -q 'Type: directory' ||

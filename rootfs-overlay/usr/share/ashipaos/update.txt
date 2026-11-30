@@ -1,0 +1,17 @@
+# AshipaOS OS update
+#
+# Leave URL empty (the default) and nothing ever happens: the box never
+# checks for updates on its own. To install one, set URL to the exact
+# release .pkg you want (its detached signature is fetched automatically
+# from the same URL with .asc appended) and reboot.
+#
+# This file is renamed, with a result noted inside it, once the attempt
+# reaches a final outcome (update.txt.done on success, update.txt.failed
+# if it gives up): create a fresh update.txt to try again. A network
+# problem is retried automatically on the next few boots before giving up.
+#
+URL=
+#
+# ALLOW_UNSIGNED=1 skips signature verification entirely. Development only
+# -- never set this on a box anyone relies on.
+ALLOW_UNSIGNED=0

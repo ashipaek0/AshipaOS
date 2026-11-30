@@ -36,6 +36,7 @@ is unrelated to the persisted bootcmd above.
 | CoreELEC baseline | `build/coreelec/pin.json` (tag, commit, archive, Dockerfile and base-image digests) |
 | Mainline U-Boot | tag, tag object, commit and tree in `layers/layer2-image/config/u-boot/pin.json`; config in `a95x-f3-air.config` |
 | Stock box blobs | SHA-256 in `layers/layer2-image/files/a95x-f3-air/provenance.json` |
+| OTA release key | GPG secret key named "AshipaOS Release" in CI (`GPG_PRIVATE_KEY`/`GPG_PASSPHRASE`); its public half is exported per build (`.github/workflows/build-images.yml`, "Export OTA release public key") and baked into the image as `/usr/share/ashipaos/release-public-key.asc`, or omitted if no key is configured -- see `contracts/os-ota.md` |
 
 To move the Debian pin, change `debian.snapshot` and review the package diff
 in the build evidence.

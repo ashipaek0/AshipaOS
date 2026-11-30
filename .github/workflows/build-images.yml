@@ -89,7 +89,22 @@ jobs:
           gpgconf --kill gpg-agent || true
           printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --yes --import
 
+      # Not secret: the OS update installer (contracts/os-ota.md) verifies
+      # downloaded packages against this. Baked into the image only when a
+      # real release key is configured; otherwise the image ships without
+      # one and the installer fails closed on any downloaded update.
+      - name: Export OTA release public key
+        run: |
+          mkdir -p output/release-key
+          if gpg --batch --list-secret-keys "AshipaOS Release" >/dev/null 2>&1; then
+            gpg --batch --armor --export "AshipaOS Release" >output/release-key/release-public-key.asc
+          else
+            echo "::notice::No release key configured; this image ships without an OTA release public key"
+          fi
+
       - name: Build Layer 1 (rootfs)
+        env:
+          ASHIPAOS_RELEASE_PUBLIC_KEY: ${{ github.workspace }}/output/release-key/release-public-key.asc
         run: bash layers/layer1-rootfs/scripts/build-rootfs.sh arm64 "$ROOTFS" a95x-f3-air
 
       - name: Resolve and probe Layer 5 closure (arm64 under qemu)

@@ -20,8 +20,10 @@ packages:
   # busybox serves the boot-status endpoint; systemd-resolved pairs with the
   # systemd-networkd DHCP configuration in rootfs-overlay. The box has no
   # battery-backed clock, so systemd-timesyncd sets the time over the network
-  # (TLS to a Jellyfin server fails with a wrong clock).
-  system: [busybox, ca-certificates, dbus, systemd-resolved, systemd-timesyncd]
+  # (TLS to a Jellyfin server fails with a wrong clock). gnupg verifies the
+  # detached signature on a downloaded OS update package (contracts/os-ota.md);
+  # nothing else on the box ever makes an outbound network request on its own.
+  system: [busybox, ca-certificates, dbus, systemd-resolved, systemd-timesyncd, gnupg]
   # Wi-Fi: the unit's module is a Realtek RTL8822CS (SDIO 024c:c822, driver
   # rtw_8822cs, firmware rtw88/rtw8822c_fw.bin); iwd joins the network
   # imported from wifi.txt on the boot partition; networkd runs DHCP.
