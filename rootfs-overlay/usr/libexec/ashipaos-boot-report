@@ -31,6 +31,14 @@ tmp="$report.partial"
     echo; echo "== ALSA named devices (iec958/spdif here would mean the card exposes compressed passthrough) =="
     aplay -L 2>&1
     echo; echo "== hardware video decode (v4l2m2m for mpv's hwdec) =="; ls -l /dev/video* 2>&1
+    echo; echo "== USB devices and storage (a drive plugged in after this report last wrote won't appear here) =="
+    for dev in /sys/bus/usb/devices/*; do
+        [ -e "$dev/idVendor" ] || continue
+        echo "$(basename "$dev"): $(cat "$dev/manufacturer" 2>/dev/null) $(cat "$dev/product" 2>/dev/null)" \
+            "(idVendor=$(cat "$dev/idVendor") idProduct=$(cat "$dev/idProduct" 2>/dev/null))"
+    done
+    lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT 2>&1
+    dmesg | grep -iE 'usb-storage|usb.*mass storage|scsi.*sd|sd [a-z]+:' | tail -n 40
     echo; echo "== network =="; ip -brief address 2>&1; networkctl --no-pager 2>&1
     echo; echo "== wi-fi =="
     for dev in /sys/bus/sdio/devices/*; do

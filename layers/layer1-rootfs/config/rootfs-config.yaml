@@ -43,6 +43,16 @@ packages:
   # wl-clipboard: jellyfin_mpv_shim's renderer shells out to wl-copy/wl-paste
   # for clipboard support under Wayland (confirmed on the exact unit: "Clipboard
   # not available. Install the wl-clipboard package" in its own log without it).
-  kiosk: [cage, seatd, wl-clipboard]
+  # wvkbd: jellyfin_mpv_shim has no on-screen keyboard of its own -- it expects
+  # the Wayland compositor to supply one via text-input-v3, the same mechanism
+  # desktop IMEs use (confirmed in the pinned source: renderer.lua's own
+  # comment on "IME-committed strings ... Wayland text-input-v3"). Without a
+  # physical/USB keyboard there is no way to type into a text field (the
+  # reported "no popup software keyboard ... not possible to use a mouse").
+  # wvkbd-mobintl is the lightest on-screen keyboard built for this exact
+  # wlroots-kiosk scenario. Launched alongside cage by the app launcher; see
+  # that file's own comment for the one thing this can't verify without real
+  # hardware -- whether cage's protocol support actually displays it.
+  kiosk: [cage, seatd, wl-clipboard, wvkbd]
 hostname: ashipaos
 service_user: ashipa
