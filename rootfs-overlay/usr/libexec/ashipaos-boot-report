@@ -30,6 +30,9 @@ tmp="$report.partial"
     aplay -l 2>&1
     echo; echo "== ALSA named devices (iec958/spdif here would mean the card exposes compressed passthrough) =="
     aplay -L 2>&1
+    echo; echo "== ALSA mixer controls on card A95XF3AIR (DPCM front-end/back-end routing lives here, not in aplay -l;" \
+        "a backend route disabled/off here would explain audio failing with no error from mpv itself) =="
+    amixer -c A95XF3AIR contents 2>&1
     echo; echo "== hardware video decode (v4l2m2m for mpv's hwdec) =="; ls -l /dev/video* 2>&1
     echo; echo "== USB devices and storage (a drive plugged in after this report last wrote won't appear here) =="
     for dev in /sys/bus/usb/devices/*; do
