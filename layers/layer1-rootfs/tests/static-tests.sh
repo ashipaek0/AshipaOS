@@ -33,6 +33,10 @@ assert debian["keyring"] == "/usr/share/keyrings/debian-archive-keyring.gpg"
 assert "python3-mpv" not in packages
 assert config["debian"]["suite"] == "trixie", "libmpv must be >= 0.38 (Jellyfin MPV Shim 3.0)"
 assert {"firmware-realtek", "wireless-regdb", "iwd", "cage", "seatd", "ir-keytable"} <= set(packages)
+# meson_vdec (mpv's hwdec) needs a per-codec firmware blob of its own; without
+# it hardware decode never works (evidence/amlogic/a95x-f3-air/boot-2026-12-01/:
+# H.264 looped forever on a missing-firmware error, HEVC had no device at all).
+assert "firmware-misc-nonfree" in packages
 # STORAGE partition growth (contracts/storage.md) needs sfdisk/partx and resize2fs.
 assert {"util-linux", "e2fsprogs"} <= set(packages)
 # aplay/amixer for the boot report's audio diagnostics (dmix failed on the

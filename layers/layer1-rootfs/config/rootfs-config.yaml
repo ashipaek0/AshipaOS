@@ -38,7 +38,15 @@ packages:
   # alsa-utils: aplay/amixer for the boot report's audio diagnostics
   # (evidence/amlogic/a95x-f3-air/boot-2026-09-25b/: dmix failed on the exact
   # unit, silent playback every time; /etc/asound.conf routes around it).
-  application_runtime: [python3, libmpv2, libgl1-mesa-dri, libegl-mesa0, libgbm1, fonts-dejavu-core, alsa-utils]
+  # firmware-misc-nonfree: the meson_vdec hardware video decoder (mpv's
+  # hwdec) needs a per-codec firmware blob it does not carry itself -- on the
+  # exact unit, H.264 hardware decode looped forever ("output POLLERR") on
+  # "firmware: failed to load meson/vdec/g12a_h264.bin (-2)" without it, and
+  # HEVC hardware decode never had a device to open at all. This package
+  # carries that file plus sm1_hevc_mmu.bin and sm1_vp9_mmu.bin -- this
+  # exact SoC's (S905X3/SM1) HEVC and VP9 decoder firmware.
+  application_runtime: [python3, libmpv2, libgl1-mesa-dri, libegl-mesa0, libgbm1, fonts-dejavu-core, alsa-utils,
+                         firmware-misc-nonfree]
   # Kiosk compositor for the app (input via libinput) and its seat manager.
   # wl-clipboard: jellyfin_mpv_shim's renderer shells out to wl-copy/wl-paste
   # for clipboard support under Wayland (confirmed on the exact unit: "Clipboard

@@ -61,3 +61,47 @@ unknown.
 - The GitHub source archive lacks the default shader pack; the app is now
   installed from PyPI's wheel, whose Python files are checked byte-for-byte
   against the pinned source commit.
+
+## Fourth and fifth boots (2026-12-01, image from commit a9ea158)
+
+Logs in `boot-2026-12-01/` (`ashipaos-stage3-linux.txt`: first boot;
+`ashipaos-stage3-linux-h264.txt`: a later boot, during an H.264 hardware
+playback test). Owner report: booted only after several tries; clipboard
+unavailable; no on-screen keyboard (worked around with a USB keyboard,
+confirmed in `ashipaos-stage3-linux-h264.txt`'s kernel log); software
+decode of a 4K 10-bit HEVC file was very choppy; hardware decode of the
+same file was a black screen; a USB HDD was not detected; audio was silent
+on this file (6-channel EAC3).
+
+- Hardware video decode root cause, confirmed in both reports:
+  `meson-vdec ff620000.video-decoder: firmware: failed to load
+  meson/vdec/g12a_h264.bin (-2)`, looping continuously alongside
+  `h264_v4l2m2m: output POLLERR` for the whole captured window (H.264 test);
+  the HEVC attempt failed earlier, at `hevc_v4l2m2m: Could not find a valid
+  device`/`can't configure decoder`, with mpv falling back to software
+  automatically for that one. The image installs no firmware package for
+  the decoder at all (only `firmware-realtek`, for Wi-Fi); `g12a_h264.bin`,
+  `sm1_hevc_mmu.bin` and `sm1_vp9_mmu.bin` (this exact SoC's HEVC/VP9
+  firmware) are all in Debian's `firmware-misc-nonfree`, not yet installed
+  at the time of either boot in this entry.
+- Software-decode "very choppy" was 4K 10-bit HEVC specifically (the same
+  clip hardware decode failed on); a 480p H.264 file at 0.3 Mbps played
+  with 0 dropped frames in Jellyfin's own playback-info panel.
+- Audio failure on the 6-channel EAC3 clip: `ao/alsa: Unable to set
+  hw-parameters: Invalid argument`, and the kernel logged `fe.dai-link-0:
+  ASoC: no backend DAIs enabled ... possibly missing ALSA mixer-based
+  routing or UCM profile` -- not yet investigated past this.
+- `panfrost ffe40000.gpu: error -ENODEV: _opp_set_regulators: no regulator
+  (mali) found` -- the GPU's DVFS/frequency scaling may be impaired;
+  impact unconfirmed.
+- USB: a Microsoft Nano Transceiver (keyboard/mouse dongle) and a NOVATEK
+  USB keyboard were detected and worked as input devices; no USB mass
+  storage device appears in either captured window. `ashipaos-boot-report`
+  had no USB-storage section at the time of either boot (fixed afterward);
+  the drive may simply have been plugged in after the report's last
+  rewrite (1, 3 or 10 minutes after boot).
+- The jellyfin-mpv-shim crash loop the owner saw before the box settled
+  (multiple "Started ashipaos-jellyfin-mpv-shim.service" lines in one
+  boot) is not explained by either report: both capture a boot that had
+  already settled, with an empty "failed units" section and only one
+  "Started" line for the service in that boot's own journal window.

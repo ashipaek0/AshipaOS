@@ -1,0 +1,1485 @@
+== AshipaOS boot report (stage 3: Linux userspace) ==
+2026-12-01T12:54:35Z (may be wrong before NTP)
+uptime: 197.37 548.01
+report written by: /usr/libexec/ashipaos-boot-report (rewritten 1, 3 and 10 minutes after boot)
+kernel: Linux ashipaos 6.12.107+deb13-arm64 #1 SMP Debian 6.12.107-1 (2026-08-29) aarch64 GNU/Linux
+cmdline: root=LABEL=RootFS-A rootwait rw console=ttyAML0,115200 console=tty0
+model: Shenzhen CYX Industrial Co., Ltd A95XF3-AIR
+
+== failed units ==
+
+== jellyfin mpv shim ==
+● ashipaos-jellyfin-mpv-shim.service - AshipaOS Jellyfin MPV Shim
+     Loaded: loaded (/etc/systemd/system/ashipaos-jellyfin-mpv-shim.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-01 12:32:32 UTC; 22min ago
+ Invocation: 57b739fea5604758b7ad94f9a56c7f1a
+   Main PID: 591 (cage)
+      Tasks: 42 (limit: 4209)
+     Memory: 603.8M (peak: 609.5M)
+        CPU: 1min 59.425s
+     CGroup: /system.slice/ashipaos-jellyfin-mpv-shim.service
+             ├─591 /usr/bin/cage -d -s -- /usr/libexec/ashipaos-jellyfin-mpv-shim
+             ├─617 /usr/bin/python3 -s -c "from jellyfin_mpv_shim.mpv_shim import main; main()"
+             └─684 /usr/bin/python3 -s -c "from multiprocessing.resource_tracker import main;main(19)"
+
+== jellyfin mpv shim log (this boot, all priorities) ==
+[  191.454732] ashipaos cage[617]: 2026-12-01 12:54:29,871 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.455820] ashipaos cage[617]: 2026-12-01 12:54:29,872 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.457449] ashipaos cage[617]: 2026-12-01 12:54:29,874 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.458812] ashipaos cage[617]: 2026-12-01 12:54:29,875 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.459432] ashipaos cage[617]: 2026-12-01 12:54:29,876 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.460117] ashipaos cage[617]: 2026-12-01 12:54:29,877 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.460744] ashipaos cage[617]: 2026-12-01 12:54:29,878 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.461333] ashipaos cage[617]: 2026-12-01 12:54:29,878 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.461900] ashipaos cage[617]: 2026-12-01 12:54:29,879 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.462488] ashipaos cage[617]: 2026-12-01 12:54:29,879 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.463056] ashipaos cage[617]: 2026-12-01 12:54:29,880 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.463696] ashipaos cage[617]: 2026-12-01 12:54:29,881 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.464399] ashipaos cage[617]: 2026-12-01 12:54:29,881 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.465990] ashipaos cage[617]: 2026-12-01 12:54:29,882 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.494604] ashipaos cage[617]: 2026-12-01 12:54:29,911 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.495336] ashipaos cage[617]: 2026-12-01 12:54:29,912 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.495970] ashipaos cage[617]: 2026-12-01 12:54:29,913 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.498041] ashipaos cage[617]: 2026-12-01 12:54:29,914 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.499958] ashipaos cage[617]: 2026-12-01 12:54:29,916 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.500906] ashipaos cage[617]: 2026-12-01 12:54:29,918 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.502066] ashipaos cage[617]: 2026-12-01 12:54:29,918 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.503267] ashipaos cage[617]: 2026-12-01 12:54:29,920 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.504575] ashipaos cage[617]: 2026-12-01 12:54:29,921 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.505395] ashipaos cage[617]: 2026-12-01 12:54:29,922 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.506054] ashipaos cage[617]: 2026-12-01 12:54:29,923 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.506713] ashipaos cage[617]: 2026-12-01 12:54:29,924 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.507529] ashipaos cage[617]: 2026-12-01 12:54:29,924 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.508172] ashipaos cage[617]: 2026-12-01 12:54:29,925 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.508801] ashipaos cage[617]: 2026-12-01 12:54:29,926 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.509403] ashipaos cage[617]: 2026-12-01 12:54:29,926 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.544390] ashipaos cage[617]: 2026-12-01 12:54:29,960 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.546554] ashipaos cage[617]: 2026-12-01 12:54:29,963 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.548117] ashipaos cage[617]: 2026-12-01 12:54:29,964 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.549903] ashipaos cage[617]: 2026-12-01 12:54:29,966 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.550701] ashipaos cage[617]: 2026-12-01 12:54:29,968 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.551359] ashipaos cage[617]: 2026-12-01 12:54:29,968 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.551957] ashipaos cage[617]: 2026-12-01 12:54:29,969 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.552613] ashipaos cage[617]: 2026-12-01 12:54:29,969 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.553199] ashipaos cage[617]: 2026-12-01 12:54:29,970 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.553777] ashipaos cage[617]: 2026-12-01 12:54:29,971 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.554335] ashipaos cage[617]: 2026-12-01 12:54:29,971 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.554940] ashipaos cage[617]: 2026-12-01 12:54:29,972 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.555554] ashipaos cage[617]: 2026-12-01 12:54:29,972 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.556236] ashipaos cage[617]: 2026-12-01 12:54:29,973 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.556907] ashipaos cage[617]: 2026-12-01 12:54:29,974 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.557497] ashipaos cage[617]: 2026-12-01 12:54:29,974 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.586383] ashipaos cage[617]: 2026-12-01 12:54:30,003 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.588464] ashipaos cage[617]: 2026-12-01 12:54:30,004 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.590173] ashipaos cage[617]: 2026-12-01 12:54:30,007 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.590916] ashipaos cage[617]: 2026-12-01 12:54:30,008 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.592929] ashipaos cage[617]: 2026-12-01 12:54:30,009 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.594492] ashipaos cage[617]: 2026-12-01 12:54:30,011 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.595092] ashipaos cage[617]: 2026-12-01 12:54:30,012 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.595748] ashipaos cage[617]: 2026-12-01 12:54:30,013 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.596378] ashipaos cage[617]: 2026-12-01 12:54:30,013 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.596973] ashipaos cage[617]: 2026-12-01 12:54:30,014 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.597515] ashipaos cage[617]: 2026-12-01 12:54:30,014 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.598058] ashipaos cage[617]: 2026-12-01 12:54:30,015 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.598624] ashipaos cage[617]: 2026-12-01 12:54:30,016 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.599273] ashipaos cage[617]: 2026-12-01 12:54:30,016 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.599871] ashipaos cage[617]: 2026-12-01 12:54:30,017 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.601088] ashipaos cage[617]: 2026-12-01 12:54:30,018 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.630349] ashipaos cage[617]: 2026-12-01 12:54:30,047 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.634420] ashipaos cage[617]: 2026-12-01 12:54:30,048 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.634871] ashipaos cage[617]: 2026-12-01 12:54:30,052 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.635794] ashipaos cage[617]: 2026-12-01 12:54:30,052 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.637973] ashipaos cage[617]: 2026-12-01 12:54:30,054 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.639087] ashipaos cage[617]: 2026-12-01 12:54:30,056 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.639713] ashipaos cage[617]: 2026-12-01 12:54:30,057 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.640415] ashipaos cage[617]: 2026-12-01 12:54:30,057 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.641010] ashipaos cage[617]: 2026-12-01 12:54:30,058 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.641584] ashipaos cage[617]: 2026-12-01 12:54:30,058 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.642163] ashipaos cage[617]: 2026-12-01 12:54:30,059 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.642720] ashipaos cage[617]: 2026-12-01 12:54:30,060 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.643281] ashipaos cage[617]: 2026-12-01 12:54:30,060 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.643920] ashipaos cage[617]: 2026-12-01 12:54:30,061 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.645491] ashipaos cage[617]: 2026-12-01 12:54:30,062 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.646208] ashipaos cage[617]: 2026-12-01 12:54:30,063 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.675383] ashipaos cage[617]: 2026-12-01 12:54:30,092 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.678384] ashipaos cage[617]: 2026-12-01 12:54:30,094 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.680650] ashipaos cage[617]: 2026-12-01 12:54:30,097 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.681882] ashipaos cage[617]: 2026-12-01 12:54:30,098 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.683968] ashipaos cage[617]: 2026-12-01 12:54:30,100 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.686347] ashipaos cage[617]: 2026-12-01 12:54:30,103 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.687272] ashipaos cage[617]: 2026-12-01 12:54:30,104 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.687940] ashipaos cage[617]: 2026-12-01 12:54:30,105 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.688653] ashipaos cage[617]: 2026-12-01 12:54:30,105 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.689236] ashipaos cage[617]: 2026-12-01 12:54:30,106 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.689812] ashipaos cage[617]: 2026-12-01 12:54:30,107 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.690455] ashipaos cage[617]: 2026-12-01 12:54:30,107 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.691039] ashipaos cage[617]: 2026-12-01 12:54:30,108 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.691627] ashipaos cage[617]: 2026-12-01 12:54:30,109 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.692300] ashipaos cage[617]: 2026-12-01 12:54:30,109 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.692999] ashipaos cage[617]: 2026-12-01 12:54:30,110 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.724101] ashipaos cage[617]: 2026-12-01 12:54:30,138 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.724101] ashipaos cage[617]: 2026-12-01 12:54:30,140 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.726299] ashipaos cage[617]: 2026-12-01 12:54:30,143 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.727728] ashipaos cage[617]: 2026-12-01 12:54:30,144 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.729572] ashipaos cage[617]: 2026-12-01 12:54:30,146 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.731219] ashipaos cage[617]: 2026-12-01 12:54:30,148 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.731858] ashipaos cage[617]: 2026-12-01 12:54:30,149 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.732543] ashipaos cage[617]: 2026-12-01 12:54:30,149 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.733145] ashipaos cage[617]: 2026-12-01 12:54:30,150 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.733746] ashipaos cage[617]: 2026-12-01 12:54:30,151 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.734329] ashipaos cage[617]: 2026-12-01 12:54:30,151 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.734984] ashipaos cage[617]: 2026-12-01 12:54:30,152 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.735565] ashipaos cage[617]: 2026-12-01 12:54:30,152 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.736219] ashipaos cage[617]: 2026-12-01 12:54:30,153 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.737154] ashipaos cage[617]: 2026-12-01 12:54:30,154 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.737857] ashipaos cage[617]: 2026-12-01 12:54:30,155 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.767345] ashipaos cage[617]: 2026-12-01 12:54:30,183 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.769729] ashipaos cage[617]: 2026-12-01 12:54:30,185 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.770618] ashipaos cage[617]: 2026-12-01 12:54:30,187 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.771922] ashipaos cage[617]: 2026-12-01 12:54:30,188 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.773820] ashipaos cage[617]: 2026-12-01 12:54:30,190 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.774696] ashipaos cage[617]: 2026-12-01 12:54:30,192 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.775335] ashipaos cage[617]: 2026-12-01 12:54:30,192 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.775942] ashipaos cage[617]: 2026-12-01 12:54:30,193 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.777527] ashipaos cage[617]: 2026-12-01 12:54:30,194 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.778123] ashipaos cage[617]: 2026-12-01 12:54:30,195 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.778701] ashipaos cage[617]: 2026-12-01 12:54:30,196 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.779357] ashipaos cage[617]: 2026-12-01 12:54:30,196 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.779943] ashipaos cage[617]: 2026-12-01 12:54:30,197 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.780645] ashipaos cage[617]: 2026-12-01 12:54:30,197 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.781239] ashipaos cage[617]: 2026-12-01 12:54:30,198 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.781826] ashipaos cage[617]: 2026-12-01 12:54:30,199 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.810357] ashipaos cage[617]: 2026-12-01 12:54:30,227 [    INFO] player: PlayerManager::play selecting audio stream index=1
+[  191.813058] ashipaos cage[617]: 2026-12-01 12:54:30,229 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.815838] ashipaos cage[617]: 2026-12-01 12:54:30,232 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.818406] ashipaos cage[617]: 2026-12-01 12:54:30,234 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.820063] ashipaos cage[617]: 2026-12-01 12:54:30,237 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.821015] ashipaos cage[617]: 2026-12-01 12:54:30,238 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.821689] ashipaos cage[617]: 2026-12-01 12:54:30,239 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.822316] ashipaos cage[617]: 2026-12-01 12:54:30,239 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.822948] ashipaos cage[617]: 2026-12-01 12:54:30,240 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.823553] ashipaos cage[617]: 2026-12-01 12:54:30,240 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.824192] ashipaos cage[617]: 2026-12-01 12:54:30,241 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.824882] ashipaos cage[617]: 2026-12-01 12:54:30,242 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.825469] ashipaos cage[617]: 2026-12-01 12:54:30,242 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.826052] ashipaos cage[617]: 2026-12-01 12:54:30,243 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.826616] ashipaos cage[617]: 2026-12-01 12:54:30,244 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.827198] ashipaos cage[617]: 2026-12-01 12:54:30,244 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.827772] ashipaos cage[617]: 2026-12-01 12:54:30,245 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.856073] ashipaos cage[617]: 2026-12-01 12:54:30,272 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.858395] ashipaos cage[617]: 2026-12-01 12:54:30,275 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.859703] ashipaos cage[617]: 2026-12-01 12:54:30,276 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.860617] ashipaos cage[617]: 2026-12-01 12:54:30,277 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.862112] ashipaos cage[617]: 2026-12-01 12:54:30,279 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.863367] ashipaos cage[617]: 2026-12-01 12:54:30,280 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.864389] ashipaos cage[617]: 2026-12-01 12:54:30,281 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.865111] ashipaos cage[617]: 2026-12-01 12:54:30,282 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.865751] ashipaos cage[617]: 2026-12-01 12:54:30,283 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.866337] ashipaos cage[617]: 2026-12-01 12:54:30,283 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.866921] ashipaos cage[617]: 2026-12-01 12:54:30,284 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.867486] ashipaos cage[617]: 2026-12-01 12:54:30,284 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.868085] ashipaos cage[617]: 2026-12-01 12:54:30,285 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.868752] ashipaos cage[617]: 2026-12-01 12:54:30,286 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.869414] ashipaos cage[617]: 2026-12-01 12:54:30,286 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.870010] ashipaos cage[617]: 2026-12-01 12:54:30,287 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.900371] ashipaos cage[617]: 2026-12-01 12:54:30,316 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.903723] ashipaos cage[617]: 2026-12-01 12:54:30,320 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.904914] ashipaos cage[617]: 2026-12-01 12:54:30,321 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.906635] ashipaos cage[617]: 2026-12-01 12:54:30,323 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.907917] ashipaos cage[617]: 2026-12-01 12:54:30,324 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.908873] ashipaos cage[617]: 2026-12-01 12:54:30,326 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.909583] ashipaos cage[617]: 2026-12-01 12:54:30,326 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.910191] ashipaos cage[617]: 2026-12-01 12:54:30,327 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.910781] ashipaos cage[617]: 2026-12-01 12:54:30,328 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.911349] ashipaos cage[617]: 2026-12-01 12:54:30,328 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.911936] ashipaos cage[617]: 2026-12-01 12:54:30,329 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.912599] ashipaos cage[617]: 2026-12-01 12:54:30,329 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.913271] ashipaos cage[617]: 2026-12-01 12:54:30,330 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.913861] ashipaos cage[617]: 2026-12-01 12:54:30,331 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.914459] ashipaos cage[617]: 2026-12-01 12:54:30,331 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.915032] ashipaos cage[617]: 2026-12-01 12:54:30,332 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.944822] ashipaos cage[617]: 2026-12-01 12:54:30,361 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.947642] ashipaos cage[617]: 2026-12-01 12:54:30,363 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.949759] ashipaos cage[617]: 2026-12-01 12:54:30,366 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.951250] ashipaos cage[617]: 2026-12-01 12:54:30,368 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.954531] ashipaos cage[617]: 2026-12-01 12:54:30,370 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.955470] ashipaos cage[617]: 2026-12-01 12:54:30,372 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.956482] ashipaos cage[617]: 2026-12-01 12:54:30,373 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.957724] ashipaos cage[617]: 2026-12-01 12:54:30,374 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.958352] ashipaos cage[617]: 2026-12-01 12:54:30,375 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.959000] ashipaos cage[617]: 2026-12-01 12:54:30,376 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.959620] ashipaos cage[617]: 2026-12-01 12:54:30,377 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.960419] ashipaos cage[617]: 2026-12-01 12:54:30,377 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.962163] ashipaos cage[617]: 2026-12-01 12:54:30,379 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.962830] ashipaos cage[617]: 2026-12-01 12:54:30,380 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.963452] ashipaos cage[617]: 2026-12-01 12:54:30,380 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.964053] ashipaos cage[617]: 2026-12-01 12:54:30,381 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.990572] ashipaos cage[617]: 2026-12-01 12:54:30,407 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.992965] ashipaos cage[617]: 2026-12-01 12:54:30,409 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.997222] ashipaos cage[617]: 2026-12-01 12:54:30,411 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.997222] ashipaos cage[617]: 2026-12-01 12:54:30,412 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.998332] ashipaos cage[617]: 2026-12-01 12:54:30,413 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  191.999442] ashipaos cage[617]: 2026-12-01 12:54:30,416 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.000196] ashipaos cage[617]: 2026-12-01 12:54:30,417 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.000870] ashipaos cage[617]: 2026-12-01 12:54:30,418 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.001492] ashipaos cage[617]: 2026-12-01 12:54:30,418 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.002077] ashipaos cage[617]: 2026-12-01 12:54:30,419 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.002666] ashipaos cage[617]: 2026-12-01 12:54:30,420 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.003254] ashipaos cage[617]: 2026-12-01 12:54:30,420 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.003914] ashipaos cage[617]: 2026-12-01 12:54:30,421 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.005130] ashipaos cage[617]: 2026-12-01 12:54:30,422 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.005897] ashipaos cage[617]: 2026-12-01 12:54:30,423 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.006557] ashipaos cage[617]: 2026-12-01 12:54:30,423 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.034810] ashipaos cage[617]: 2026-12-01 12:54:30,451 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.037429] ashipaos cage[617]: 2026-12-01 12:54:30,453 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.039976] ashipaos cage[617]: 2026-12-01 12:54:30,456 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.043128] ashipaos cage[617]: 2026-12-01 12:54:30,459 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.043814] ashipaos cage[617]: 2026-12-01 12:54:30,461 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.044562] ashipaos cage[617]: 2026-12-01 12:54:30,461 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.045167] ashipaos cage[617]: 2026-12-01 12:54:30,462 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.045773] ashipaos cage[617]: 2026-12-01 12:54:30,463 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.046357] ashipaos cage[617]: 2026-12-01 12:54:30,463 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.046942] ashipaos cage[617]: 2026-12-01 12:54:30,464 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.047509] ashipaos cage[617]: 2026-12-01 12:54:30,464 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.048306] ashipaos cage[617]: 2026-12-01 12:54:30,465 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.049573] ashipaos cage[617]: 2026-12-01 12:54:30,466 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.050316] ashipaos cage[617]: 2026-12-01 12:54:30,467 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.050948] ashipaos cage[617]: 2026-12-01 12:54:30,468 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.051550] ashipaos cage[617]: 2026-12-01 12:54:30,468 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  192.082365] ashipaos cage[617]: 2026-12-01 12:54:30,499 [    INFO] player: PlayerManager::play selecting subtitle stream (none)
+[  192.086620] ashipaos cage[617]: 2026-12-01 12:54:30,503 [    INFO] mpv: cplayer: Track switched:
+[  192.088066] ashipaos cage[617]: 2026-12-01 12:54:30,504 [    INFO] mpv: cplayer:  ● Video  --vid=1               (h264 640x480 23.976 fps) [default]
+[  192.089819] ashipaos cage[617]: 2026-12-01 12:54:30,506 [    INFO] mpv: cplayer:  ● Audio  --aid=1  --alang=eng  (eac3 [Dolby Digital Plus + Dolby Atmos] 6ch 48000 Hz) [default]
+[  192.090969] ashipaos cage[617]: 2026-12-01 12:54:30,508 [    INFO] mpv: cplayer:  ● Subs   --sid=1  --slang=eng  'English [SDH]' (ass)
+[  192.092341] ashipaos cage[617]: 2026-12-01 12:54:30,509 [    INFO] mpv: cplayer: Track switched:
+[  192.094529] ashipaos cage[617]: 2026-12-01 12:54:30,511 [    INFO] mpv: cplayer:  ● Video  --vid=1               (h264 640x480 23.976 fps) [default]
+[  192.096822] ashipaos cage[617]: 2026-12-01 12:54:30,513 [    INFO] mpv: cplayer:  ● Audio  --aid=1  --alang=eng  (eac3 [Dolby Digital Plus + Dolby Atmos] 6ch 48000 Hz) [default]
+[  192.098261] ashipaos cage[617]: 2026-12-01 12:54:30,515 [    INFO] mpv: cplayer:  ○ Subs   --sid=1  --slang=eng  'English [SDH]' (ass)
+[  196.494043] ashipaos cage[617]: 2026-12-01 12:54:34,911 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.497468] ashipaos cage[617]: 2026-12-01 12:54:34,912 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.497468] ashipaos cage[617]: 2026-12-01 12:54:34,913 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.497468] ashipaos cage[617]: 2026-12-01 12:54:34,914 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.498685] ashipaos cage[617]: 2026-12-01 12:54:34,915 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.500690] ashipaos cage[617]: 2026-12-01 12:54:34,917 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.502215] ashipaos cage[617]: 2026-12-01 12:54:34,919 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.502941] ashipaos cage[617]: 2026-12-01 12:54:34,920 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.504587] ashipaos cage[617]: 2026-12-01 12:54:34,921 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.506211] ashipaos cage[617]: 2026-12-01 12:54:34,923 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.507276] ashipaos cage[617]: 2026-12-01 12:54:34,924 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.508156] ashipaos cage[617]: 2026-12-01 12:54:34,925 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.509070] ashipaos cage[617]: 2026-12-01 12:54:34,926 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.509887] ashipaos cage[617]: 2026-12-01 12:54:34,927 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.510705] ashipaos cage[617]: 2026-12-01 12:54:34,927 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.511502] ashipaos cage[617]: 2026-12-01 12:54:34,928 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.544937] ashipaos cage[617]: 2026-12-01 12:54:34,962 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.545763] ashipaos cage[617]: 2026-12-01 12:54:34,963 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.546455] ashipaos cage[617]: 2026-12-01 12:54:34,963 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.547117] ashipaos cage[617]: 2026-12-01 12:54:34,964 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.547765] ashipaos cage[617]: 2026-12-01 12:54:34,965 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.550614] ashipaos cage[617]: 2026-12-01 12:54:34,967 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.552254] ashipaos cage[617]: 2026-12-01 12:54:34,969 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.553030] ashipaos cage[617]: 2026-12-01 12:54:34,970 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.556653] ashipaos cage[617]: 2026-12-01 12:54:34,973 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.560915] ashipaos cage[617]: 2026-12-01 12:54:34,978 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.563945] ashipaos cage[617]: 2026-12-01 12:54:34,978 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.563945] ashipaos cage[617]: 2026-12-01 12:54:34,980 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.564390] ashipaos cage[617]: 2026-12-01 12:54:34,981 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.564855] ashipaos cage[617]: 2026-12-01 12:54:34,982 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.565488] ashipaos cage[617]: 2026-12-01 12:54:34,982 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.566081] ashipaos cage[617]: 2026-12-01 12:54:34,983 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.594195] ashipaos cage[617]: 2026-12-01 12:54:35,010 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.595717] ashipaos cage[617]: 2026-12-01 12:54:35,012 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.597216] ashipaos cage[617]: 2026-12-01 12:54:35,014 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.597908] ashipaos cage[617]: 2026-12-01 12:54:35,015 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.598987] ashipaos cage[617]: 2026-12-01 12:54:35,015 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.600283] ashipaos cage[617]: 2026-12-01 12:54:35,017 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.601680] ashipaos cage[617]: 2026-12-01 12:54:35,018 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.602377] ashipaos cage[617]: 2026-12-01 12:54:35,019 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.603064] ashipaos cage[617]: 2026-12-01 12:54:35,020 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.603702] ashipaos cage[617]: 2026-12-01 12:54:35,021 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.604381] ashipaos cage[617]: 2026-12-01 12:54:35,021 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.605016] ashipaos cage[617]: 2026-12-01 12:54:35,022 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.605604] ashipaos cage[617]: 2026-12-01 12:54:35,022 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.606183] ashipaos cage[617]: 2026-12-01 12:54:35,023 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.606822] ashipaos cage[617]: 2026-12-01 12:54:35,024 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.607422] ashipaos cage[617]: 2026-12-01 12:54:35,024 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.638087] ashipaos cage[617]: 2026-12-01 12:54:35,055 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.638843] ashipaos cage[617]: 2026-12-01 12:54:35,056 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.639482] ashipaos cage[617]: 2026-12-01 12:54:35,056 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.640238] ashipaos cage[617]: 2026-12-01 12:54:35,057 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.642080] ashipaos cage[617]: 2026-12-01 12:54:35,058 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.643595] ashipaos cage[617]: 2026-12-01 12:54:35,060 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.644662] ashipaos cage[617]: 2026-12-01 12:54:35,061 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.645396] ashipaos cage[617]: 2026-12-01 12:54:35,062 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.646737] ashipaos cage[617]: 2026-12-01 12:54:35,063 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.647903] ashipaos cage[617]: 2026-12-01 12:54:35,064 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.649084] ashipaos cage[617]: 2026-12-01 12:54:35,066 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.649699] ashipaos cage[617]: 2026-12-01 12:54:35,067 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.650345] ashipaos cage[617]: 2026-12-01 12:54:35,067 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.650906] ashipaos cage[617]: 2026-12-01 12:54:35,068 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.651483] ashipaos cage[617]: 2026-12-01 12:54:35,068 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.652117] ashipaos cage[617]: 2026-12-01 12:54:35,069 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.685545] ashipaos cage[617]: 2026-12-01 12:54:35,102 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.686964] ashipaos cage[617]: 2026-12-01 12:54:35,103 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.688387] ashipaos cage[617]: 2026-12-01 12:54:35,105 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.689214] ashipaos cage[617]: 2026-12-01 12:54:35,106 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.690552] ashipaos cage[617]: 2026-12-01 12:54:35,107 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.691674] ashipaos cage[617]: 2026-12-01 12:54:35,108 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.693204] ashipaos cage[617]: 2026-12-01 12:54:35,110 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.693915] ashipaos cage[617]: 2026-12-01 12:54:35,111 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.694562] ashipaos cage[617]: 2026-12-01 12:54:35,111 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.695152] ashipaos cage[617]: 2026-12-01 12:54:35,112 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.695738] ashipaos cage[617]: 2026-12-01 12:54:35,113 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.698704] ashipaos cage[617]: 2026-12-01 12:54:35,113 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.698704] ashipaos cage[617]: 2026-12-01 12:54:35,114 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.698704] ashipaos cage[617]: 2026-12-01 12:54:35,115 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.698704] ashipaos cage[617]: 2026-12-01 12:54:35,115 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.698704] ashipaos cage[617]: 2026-12-01 12:54:35,116 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.729514] ashipaos cage[617]: 2026-12-01 12:54:35,145 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.731401] ashipaos cage[617]: 2026-12-01 12:54:35,148 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.732915] ashipaos cage[617]: 2026-12-01 12:54:35,149 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.733743] ashipaos cage[617]: 2026-12-01 12:54:35,151 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.735121] ashipaos cage[617]: 2026-12-01 12:54:35,151 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.736568] ashipaos cage[617]: 2026-12-01 12:54:35,153 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.737873] ashipaos cage[617]: 2026-12-01 12:54:35,155 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.738573] ashipaos cage[617]: 2026-12-01 12:54:35,155 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.739170] ashipaos cage[617]: 2026-12-01 12:54:35,156 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.739738] ashipaos cage[617]: 2026-12-01 12:54:35,157 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.740480] ashipaos cage[617]: 2026-12-01 12:54:35,157 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.741224] ashipaos cage[617]: 2026-12-01 12:54:35,158 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.741852] ashipaos cage[617]: 2026-12-01 12:54:35,159 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.742485] ashipaos cage[617]: 2026-12-01 12:54:35,159 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.743053] ashipaos cage[617]: 2026-12-01 12:54:35,160 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.743605] ashipaos cage[617]: 2026-12-01 12:54:35,161 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.773342] ashipaos cage[617]: 2026-12-01 12:54:35,190 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.775120] ashipaos cage[617]: 2026-12-01 12:54:35,191 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.776986] ashipaos cage[617]: 2026-12-01 12:54:35,193 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.778434] ashipaos cage[617]: 2026-12-01 12:54:35,195 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.779484] ashipaos cage[617]: 2026-12-01 12:54:35,196 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.781260] ashipaos cage[617]: 2026-12-01 12:54:35,197 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.782276] ashipaos cage[617]: 2026-12-01 12:54:35,199 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.782942] ashipaos cage[617]: 2026-12-01 12:54:35,200 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.783544] ashipaos cage[617]: 2026-12-01 12:54:35,200 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.784159] ashipaos cage[617]: 2026-12-01 12:54:35,201 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.784947] ashipaos cage[617]: 2026-12-01 12:54:35,202 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.785657] ashipaos cage[617]: 2026-12-01 12:54:35,203 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.786237] ashipaos cage[617]: 2026-12-01 12:54:35,203 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.786870] ashipaos cage[617]: 2026-12-01 12:54:35,204 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.787450] ashipaos cage[617]: 2026-12-01 12:54:35,204 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.788070] ashipaos cage[617]: 2026-12-01 12:54:35,205 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.817655] ashipaos cage[617]: 2026-12-01 12:54:35,234 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.819386] ashipaos cage[617]: 2026-12-01 12:54:35,236 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.820944] ashipaos cage[617]: 2026-12-01 12:54:35,237 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.821936] ashipaos cage[617]: 2026-12-01 12:54:35,239 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.822856] ashipaos cage[617]: 2026-12-01 12:54:35,239 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.824085] ashipaos cage[617]: 2026-12-01 12:54:35,241 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.826082] ashipaos cage[617]: 2026-12-01 12:54:35,242 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.826833] ashipaos cage[617]: 2026-12-01 12:54:35,244 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.827472] ashipaos cage[617]: 2026-12-01 12:54:35,244 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.828192] ashipaos cage[617]: 2026-12-01 12:54:35,245 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.829072] ashipaos cage[617]: 2026-12-01 12:54:35,246 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.829774] ashipaos cage[617]: 2026-12-01 12:54:35,247 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.830364] ashipaos cage[617]: 2026-12-01 12:54:35,247 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.831031] ashipaos cage[617]: 2026-12-01 12:54:35,248 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.831642] ashipaos cage[617]: 2026-12-01 12:54:35,249 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.832590] ashipaos cage[617]: 2026-12-01 12:54:35,249 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.862861] ashipaos cage[617]: 2026-12-01 12:54:35,279 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.864494] ashipaos cage[617]: 2026-12-01 12:54:35,281 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.865905] ashipaos cage[617]: 2026-12-01 12:54:35,283 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.866723] ashipaos cage[617]: 2026-12-01 12:54:35,283 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.867983] ashipaos cage[617]: 2026-12-01 12:54:35,284 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.870726] ashipaos cage[617]: 2026-12-01 12:54:35,287 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.871429] ashipaos cage[617]: 2026-12-01 12:54:35,288 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.872073] ashipaos cage[617]: 2026-12-01 12:54:35,289 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.872734] ashipaos cage[617]: 2026-12-01 12:54:35,290 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.873310] ashipaos cage[617]: 2026-12-01 12:54:35,290 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.873869] ashipaos cage[617]: 2026-12-01 12:54:35,291 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.874418] ashipaos cage[617]: 2026-12-01 12:54:35,291 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.875039] ashipaos cage[617]: 2026-12-01 12:54:35,292 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.875619] ashipaos cage[617]: 2026-12-01 12:54:35,293 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.876254] ashipaos cage[617]: 2026-12-01 12:54:35,293 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.877103] ashipaos cage[617]: 2026-12-01 12:54:35,294 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.906282] ashipaos cage[617]: 2026-12-01 12:54:35,323 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.908181] ashipaos cage[617]: 2026-12-01 12:54:35,324 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.909751] ashipaos cage[617]: 2026-12-01 12:54:35,326 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.910547] ashipaos cage[617]: 2026-12-01 12:54:35,327 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.911579] ashipaos cage[617]: 2026-12-01 12:54:35,328 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.912944] ashipaos cage[617]: 2026-12-01 12:54:35,329 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.914215] ashipaos cage[617]: 2026-12-01 12:54:35,331 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.914887] ashipaos cage[617]: 2026-12-01 12:54:35,332 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.915527] ashipaos cage[617]: 2026-12-01 12:54:35,332 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.916146] ashipaos cage[617]: 2026-12-01 12:54:35,333 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.916792] ashipaos cage[617]: 2026-12-01 12:54:35,334 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.917369] ashipaos cage[617]: 2026-12-01 12:54:35,334 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.917908] ashipaos cage[617]: 2026-12-01 12:54:35,335 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.918468] ashipaos cage[617]: 2026-12-01 12:54:35,335 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.919036] ashipaos cage[617]: 2026-12-01 12:54:35,336 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.919621] ashipaos cage[617]: 2026-12-01 12:54:35,337 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.950268] ashipaos cage[617]: 2026-12-01 12:54:35,367 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.952004] ashipaos cage[617]: 2026-12-01 12:54:35,368 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.953907] ashipaos cage[617]: 2026-12-01 12:54:35,370 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.954639] ashipaos cage[617]: 2026-12-01 12:54:35,371 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.955602] ashipaos cage[617]: 2026-12-01 12:54:35,372 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.957827] ashipaos cage[617]: 2026-12-01 12:54:35,374 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.959060] ashipaos cage[617]: 2026-12-01 12:54:35,376 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.959692] ashipaos cage[617]: 2026-12-01 12:54:35,377 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.960399] ashipaos cage[617]: 2026-12-01 12:54:35,377 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.961101] ashipaos cage[617]: 2026-12-01 12:54:35,378 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.961696] ashipaos cage[617]: 2026-12-01 12:54:35,379 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.962279] ashipaos cage[617]: 2026-12-01 12:54:35,379 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.962854] ashipaos cage[617]: 2026-12-01 12:54:35,380 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.963492] ashipaos cage[617]: 2026-12-01 12:54:35,380 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.964170] ashipaos cage[617]: 2026-12-01 12:54:35,381 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.964880] ashipaos cage[617]: 2026-12-01 12:54:35,382 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.994512] ashipaos cage[617]: 2026-12-01 12:54:35,411 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.996305] ashipaos cage[617]: 2026-12-01 12:54:35,413 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.998407] ashipaos cage[617]: 2026-12-01 12:54:35,414 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  196.999232] ashipaos cage[617]: 2026-12-01 12:54:35,416 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.000639] ashipaos cage[617]: 2026-12-01 12:54:35,417 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.002273] ashipaos cage[617]: 2026-12-01 12:54:35,419 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.003275] ashipaos cage[617]: 2026-12-01 12:54:35,420 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.003927] ashipaos cage[617]: 2026-12-01 12:54:35,421 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.004662] ashipaos cage[617]: 2026-12-01 12:54:35,422 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.005305] ashipaos cage[617]: 2026-12-01 12:54:35,422 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.005869] ashipaos cage[617]: 2026-12-01 12:54:35,423 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.006450] ashipaos cage[617]: 2026-12-01 12:54:35,423 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.007012] ashipaos cage[617]: 2026-12-01 12:54:35,424 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.007611] ashipaos cage[617]: 2026-12-01 12:54:35,424 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.008264] ashipaos cage[617]: 2026-12-01 12:54:35,425 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.009352] ashipaos cage[617]: 2026-12-01 12:54:35,426 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.038906] ashipaos cage[617]: 2026-12-01 12:54:35,455 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.040725] ashipaos cage[617]: 2026-12-01 12:54:35,457 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.042460] ashipaos cage[617]: 2026-12-01 12:54:35,459 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.043232] ashipaos cage[617]: 2026-12-01 12:54:35,460 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.044320] ashipaos cage[617]: 2026-12-01 12:54:35,461 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.046088] ashipaos cage[617]: 2026-12-01 12:54:35,462 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.047591] ashipaos cage[617]: 2026-12-01 12:54:35,464 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.048329] ashipaos cage[617]: 2026-12-01 12:54:35,465 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.049067] ashipaos cage[617]: 2026-12-01 12:54:35,466 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.049712] ashipaos cage[617]: 2026-12-01 12:54:35,467 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.050302] ashipaos cage[617]: 2026-12-01 12:54:35,467 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.050867] ashipaos cage[617]: 2026-12-01 12:54:35,468 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.051441] ashipaos cage[617]: 2026-12-01 12:54:35,468 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.052123] ashipaos cage[617]: 2026-12-01 12:54:35,469 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.052888] ashipaos cage[617]: 2026-12-01 12:54:35,470 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.053627] ashipaos cage[617]: 2026-12-01 12:54:35,470 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.083134] ashipaos cage[617]: 2026-12-01 12:54:35,500 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.085208] ashipaos cage[617]: 2026-12-01 12:54:35,501 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.086918] ashipaos cage[617]: 2026-12-01 12:54:35,503 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.087677] ashipaos cage[617]: 2026-12-01 12:54:35,504 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.088914] ashipaos cage[617]: 2026-12-01 12:54:35,505 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.090402] ashipaos cage[617]: 2026-12-01 12:54:35,507 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.091537] ashipaos cage[617]: 2026-12-01 12:54:35,508 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.092213] ashipaos cage[617]: 2026-12-01 12:54:35,509 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.092923] ashipaos cage[617]: 2026-12-01 12:54:35,510 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.093552] ashipaos cage[617]: 2026-12-01 12:54:35,510 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.094126] ashipaos cage[617]: 2026-12-01 12:54:35,511 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.094692] ashipaos cage[617]: 2026-12-01 12:54:35,512 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.095257] ashipaos cage[617]: 2026-12-01 12:54:35,512 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.095815] ashipaos cage[617]: 2026-12-01 12:54:35,513 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.096484] ashipaos cage[617]: 2026-12-01 12:54:35,513 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.097146] ashipaos cage[617]: 2026-12-01 12:54:35,514 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.127407] ashipaos cage[617]: 2026-12-01 12:54:35,544 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.129727] ashipaos cage[617]: 2026-12-01 12:54:35,545 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.131282] ashipaos cage[617]: 2026-12-01 12:54:35,548 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.131987] ashipaos cage[617]: 2026-12-01 12:54:35,549 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.133968] ashipaos cage[617]: 2026-12-01 12:54:35,550 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.135398] ashipaos cage[617]: 2026-12-01 12:54:35,552 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.136229] ashipaos cage[617]: 2026-12-01 12:54:35,553 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.136910] ashipaos cage[617]: 2026-12-01 12:54:35,554 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.137511] ashipaos cage[617]: 2026-12-01 12:54:35,554 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.138073] ashipaos cage[617]: 2026-12-01 12:54:35,555 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.138628] ashipaos cage[617]: 2026-12-01 12:54:35,556 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.139186] ashipaos cage[617]: 2026-12-01 12:54:35,556 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.139737] ashipaos cage[617]: 2026-12-01 12:54:35,557 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.141895] ashipaos cage[617]: 2026-12-01 12:54:35,557 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.141895] ashipaos cage[617]: 2026-12-01 12:54:35,558 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.141895] ashipaos cage[617]: 2026-12-01 12:54:35,559 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.171662] ashipaos cage[617]: 2026-12-01 12:54:35,588 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.172396] ashipaos cage[617]: 2026-12-01 12:54:35,589 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.173034] ashipaos cage[617]: 2026-12-01 12:54:35,590 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.173630] ashipaos cage[617]: 2026-12-01 12:54:35,591 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.174206] ashipaos cage[617]: 2026-12-01 12:54:35,591 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.174773] ashipaos cage[617]: 2026-12-01 12:54:35,592 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.175338] ashipaos cage[617]: 2026-12-01 12:54:35,592 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.175913] ashipaos cage[617]: 2026-12-01 12:54:35,593 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.177719] ashipaos cage[617]: 2026-12-01 12:54:35,594 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.179619] ashipaos cage[617]: 2026-12-01 12:54:35,596 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.180957] ashipaos cage[617]: 2026-12-01 12:54:35,598 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.182075] ashipaos cage[617]: 2026-12-01 12:54:35,599 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.183341] ashipaos cage[617]: 2026-12-01 12:54:35,600 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.184645] ashipaos cage[617]: 2026-12-01 12:54:35,601 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.186529] ashipaos cage[617]: 2026-12-01 12:54:35,603 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.186529] ashipaos cage[617]: 2026-12-01 12:54:35,603 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.222505] ashipaos cage[617]: 2026-12-01 12:54:35,638 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.224679] ashipaos cage[617]: 2026-12-01 12:54:35,641 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.225552] ashipaos cage[617]: 2026-12-01 12:54:35,642 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.226946] ashipaos cage[617]: 2026-12-01 12:54:35,643 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.228790] ashipaos cage[617]: 2026-12-01 12:54:35,645 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.229764] ashipaos cage[617]: 2026-12-01 12:54:35,647 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.230463] ashipaos cage[617]: 2026-12-01 12:54:35,647 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.231057] ashipaos cage[617]: 2026-12-01 12:54:35,648 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.231664] ashipaos cage[617]: 2026-12-01 12:54:35,649 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.232817] ashipaos cage[617]: 2026-12-01 12:54:35,649 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.233558] ashipaos cage[617]: 2026-12-01 12:54:35,650 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.234226] ashipaos cage[617]: 2026-12-01 12:54:35,651 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.234820] ashipaos cage[617]: 2026-12-01 12:54:35,652 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.235391] ashipaos cage[617]: 2026-12-01 12:54:35,652 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.235976] ashipaos cage[617]: 2026-12-01 12:54:35,653 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.237276] ashipaos cage[617]: 2026-12-01 12:54:35,654 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.266492] ashipaos cage[617]: 2026-12-01 12:54:35,683 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.268133] ashipaos cage[617]: 2026-12-01 12:54:35,684 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.269577] ashipaos cage[617]: 2026-12-01 12:54:35,686 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.270583] ashipaos cage[617]: 2026-12-01 12:54:35,687 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.271678] ashipaos cage[617]: 2026-12-01 12:54:35,688 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.273680] ashipaos cage[617]: 2026-12-01 12:54:35,690 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.274440] ashipaos cage[617]: 2026-12-01 12:54:35,691 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.275068] ashipaos cage[617]: 2026-12-01 12:54:35,692 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.275642] ashipaos cage[617]: 2026-12-01 12:54:35,693 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.276827] ashipaos cage[617]: 2026-12-01 12:54:35,693 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.277588] ashipaos cage[617]: 2026-12-01 12:54:35,694 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.278228] ashipaos cage[617]: 2026-12-01 12:54:35,695 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.278846] ashipaos cage[617]: 2026-12-01 12:54:35,696 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.279403] ashipaos cage[617]: 2026-12-01 12:54:35,696 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.279961] ashipaos cage[617]: 2026-12-01 12:54:35,697 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.281283] ashipaos cage[617]: 2026-12-01 12:54:35,698 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.310378] ashipaos cage[617]: 2026-12-01 12:54:35,726 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.312595] ashipaos cage[617]: 2026-12-01 12:54:35,729 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.313797] ashipaos cage[617]: 2026-12-01 12:54:35,731 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.314502] ashipaos cage[617]: 2026-12-01 12:54:35,731 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.315780] ashipaos cage[617]: 2026-12-01 12:54:35,732 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.317809] ashipaos cage[617]: 2026-12-01 12:54:35,734 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.318820] ashipaos cage[617]: 2026-12-01 12:54:35,736 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.319492] ashipaos cage[617]: 2026-12-01 12:54:35,736 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.320211] ashipaos cage[617]: 2026-12-01 12:54:35,737 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.320908] ashipaos cage[617]: 2026-12-01 12:54:35,738 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.321606] ashipaos cage[617]: 2026-12-01 12:54:35,738 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.322194] ashipaos cage[617]: 2026-12-01 12:54:35,739 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.322820] ashipaos cage[617]: 2026-12-01 12:54:35,740 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.323452] ashipaos cage[617]: 2026-12-01 12:54:35,740 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.324066] ashipaos cage[617]: 2026-12-01 12:54:35,741 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.324950] ashipaos cage[617]: 2026-12-01 12:54:35,742 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.354020] ashipaos cage[617]: 2026-12-01 12:54:35,771 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.355967] ashipaos cage[617]: 2026-12-01 12:54:35,772 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.360194] ashipaos cage[617]: 2026-12-01 12:54:35,774 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.360194] ashipaos cage[617]: 2026-12-01 12:54:35,776 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.362730] ashipaos cage[617]: 2026-12-01 12:54:35,777 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.364355] ashipaos cage[617]: 2026-12-01 12:54:35,781 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.365946] ashipaos cage[617]: 2026-12-01 12:54:35,783 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.367293] ashipaos cage[617]: 2026-12-01 12:54:35,784 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.368766] ashipaos cage[617]: 2026-12-01 12:54:35,785 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.370127] ashipaos cage[617]: 2026-12-01 12:54:35,787 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.371454] ashipaos cage[617]: 2026-12-01 12:54:35,788 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.376060] ashipaos cage[617]: 2026-12-01 12:54:35,790 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.376060] ashipaos cage[617]: 2026-12-01 12:54:35,791 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.376060] ashipaos cage[617]: 2026-12-01 12:54:35,791 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.376060] ashipaos cage[617]: 2026-12-01 12:54:35,792 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.376060] ashipaos cage[617]: 2026-12-01 12:54:35,793 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.398769] ashipaos cage[617]: 2026-12-01 12:54:35,815 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.401824] ashipaos cage[617]: 2026-12-01 12:54:35,817 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.403786] ashipaos cage[617]: 2026-12-01 12:54:35,820 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.405193] ashipaos cage[617]: 2026-12-01 12:54:35,822 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.406855] ashipaos cage[617]: 2026-12-01 12:54:35,823 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.409002] ashipaos cage[617]: 2026-12-01 12:54:35,825 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.409889] ashipaos cage[617]: 2026-12-01 12:54:35,827 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.410584] ashipaos cage[617]: 2026-12-01 12:54:35,827 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.411248] ashipaos cage[617]: 2026-12-01 12:54:35,828 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.411901] ashipaos cage[617]: 2026-12-01 12:54:35,829 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.413253] ashipaos cage[617]: 2026-12-01 12:54:35,830 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.414058] ashipaos cage[617]: 2026-12-01 12:54:35,831 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.414897] ashipaos cage[617]: 2026-12-01 12:54:35,832 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.415602] ashipaos cage[617]: 2026-12-01 12:54:35,832 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.416598] ashipaos cage[617]: 2026-12-01 12:54:35,833 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.417375] ashipaos cage[617]: 2026-12-01 12:54:35,834 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.443992] ashipaos cage[617]: 2026-12-01 12:54:35,861 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.447936] ashipaos cage[617]: 2026-12-01 12:54:35,864 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.450670] ashipaos cage[617]: 2026-12-01 12:54:35,867 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.452965] ashipaos cage[617]: 2026-12-01 12:54:35,869 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.453875] ashipaos cage[617]: 2026-12-01 12:54:35,871 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.454734] ashipaos cage[617]: 2026-12-01 12:54:35,872 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.455408] ashipaos cage[617]: 2026-12-01 12:54:35,872 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.456061] ashipaos cage[617]: 2026-12-01 12:54:35,873 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.456773] ashipaos cage[617]: 2026-12-01 12:54:35,874 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.457430] ashipaos cage[617]: 2026-12-01 12:54:35,874 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.458138] ashipaos cage[617]: 2026-12-01 12:54:35,875 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.458774] ashipaos cage[617]: 2026-12-01 12:54:35,876 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.459468] ashipaos cage[617]: 2026-12-01 12:54:35,876 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.462655] ashipaos cage[617]: 2026-12-01 12:54:35,877 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.462655] ashipaos cage[617]: 2026-12-01 12:54:35,879 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.462655] ashipaos cage[617]: 2026-12-01 12:54:35,879 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.491036] ashipaos cage[617]: 2026-12-01 12:54:35,907 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.493580] ashipaos cage[617]: 2026-12-01 12:54:35,910 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.494780] ashipaos cage[617]: 2026-12-01 12:54:35,911 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.498586] ashipaos cage[617]: 2026-12-01 12:54:35,913 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.499593] ashipaos cage[617]: 2026-12-01 12:54:35,916 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.500796] ashipaos cage[617]: 2026-12-01 12:54:35,917 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.501560] ashipaos cage[617]: 2026-12-01 12:54:35,918 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.502202] ashipaos cage[617]: 2026-12-01 12:54:35,919 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.502892] ashipaos cage[617]: 2026-12-01 12:54:35,920 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.503574] ashipaos cage[617]: 2026-12-01 12:54:35,920 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.504901] ashipaos cage[617]: 2026-12-01 12:54:35,921 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.505748] ashipaos cage[617]: 2026-12-01 12:54:35,923 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.506510] ashipaos cage[617]: 2026-12-01 12:54:35,923 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.507343] ashipaos cage[617]: 2026-12-01 12:54:35,924 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.508368] ashipaos cage[617]: 2026-12-01 12:54:35,925 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+[  197.509203] ashipaos cage[617]: 2026-12-01 12:54:35,926 [ WARNING] mpv: ffmpeg/video: h264_v4l2m2m: output POLLERR
+
+== jellyfin mpv shim config ==
+total 52
+drwx------ 7 ashipa ashipa 4096 Dec  1 12:54 .
+drwxr-xr-x 4 root   root   4096 Dec  1 12:06 ..
+drwx------ 7 ashipa ashipa 4096 Dec  1 12:17 cache
+-rw-r--r-- 1 ashipa ashipa 6097 Dec  1 12:54 conf.json
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 12:17 fonts
+-rw-r--r-- 1 ashipa ashipa    0 Dec  1 12:17 input.conf
+-rw------- 1 ashipa ashipa   39 Dec  1 12:51 instance.lock
+-rw------- 1 ashipa ashipa    0 Dec  1 12:17 instance.lock.guard
+-rw------- 1 ashipa ashipa  984 Dec  1 12:17 mpv.conf
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 12:17 offline
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 12:17 scripts
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 12:17 themes
+-rw------- 1 ashipa ashipa 1289 Dec  1 12:20 users.json
+-rw------- 1 ashipa ashipa 1289 Dec  1 12:20 users.json.bak
+
+== clock ==
+               Local time: Tue 2026-12-01 12:54:36 UTC
+           Universal time: Tue 2026-12-01 12:54:36 UTC
+                 RTC time: Tue 2026-12-01 12:54:36
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+== IR remote ==
+Found /sys/class/rc/rc1/ with:
+	Name: meson_g12a_ao_cec
+	Driver: cec
+	Default keymap: rc-cec
+	Input device: /dev/input/event1
+	Supported kernel protocols: cec 
+	Enabled kernel protocols: cec 
+	bus: 30, vendor/product: 0000:0000, version: 0x0001
+	Repeat delay: 0 ms, repeat period: 125 ms
+Found /sys/class/rc/rc0/ with:
+	Name: meson-ir
+	Driver: meson-ir
+	Default keymap: rc-empty
+	Input device: /dev/input/event0
+	LIRC device: /dev/lirc0
+	Attached BPF protocols: Operation not supported
+	Supported kernel protocols: lirc rc-5 rc-5-sz jvc sony nec sanyo mce_kbd rc-6 sharp xmp imon 
+	Enabled kernel protocols: lirc nec 
+	bus: 25, vendor/product: 0000:0000, version: 0x0000
+	Repeat delay: 500 ms, repeat period: 125 ms
+
+== IR remote: decoded presses this boot (scancode -> keycode) ==
+Dec 01 12:32:31 ashipaos systemd[1]: Started ashipaos-ir-log.service - AshipaOS: log decoded IR remote presses for diagnostics.
+
+== display/input/audio devices ==
+/dev/dri:
+total 0
+drwxr-xr-x 2 root root        100 Dec  1 12:32 by-path
+crw-rw---- 1 root video  226,   0 Dec  1 12:32 card0
+crw-rw---- 1 root video  226,   1 Dec  1 12:32 card1
+crw-rw---- 1 root render 226, 128 Dec  1 12:32 renderD128
+
+/dev/input:
+total 0
+drwxr-xr-x 2 root root     160 Dec  1 12:52 by-id
+drwxr-xr-x 2 root root     320 Dec  1 12:52 by-path
+crw-rw---- 1 root input 13, 64 Dec  1 12:32 event0
+crw-rw---- 1 root input 13, 65 Dec  1 12:32 event1
+crw-rw---- 1 root input 13, 66 Dec  1 12:52 event2
+crw-rw---- 1 root input 13, 67 Dec  1 12:52 event3
+crw-rw---- 1 root input 13, 68 Dec  1 12:52 event4
+crw-rw---- 1 root input 13, 69 Dec  1 12:52 event5
+crw-rw---- 1 root input 13, 70 Dec  1 12:52 event6
+crw-rw---- 1 root input 13, 63 Dec  1 12:32 mice
+crw-rw---- 1 root input 13, 32 Dec  1 12:52 mouse0
+
+/dev/snd:
+total 0
+drwxr-xr-x 2 root root       60 Dec  1 12:32 by-path
+crw-rw---- 1 root audio 116,  5 Dec  1 12:32 controlC0
+crw-rw---- 1 root audio 116,  2 Dec  1 12:32 pcmC0D0p
+crw-rw---- 1 root audio 116,  3 Dec  1 12:32 pcmC0D1p
+crw-rw---- 1 root audio 116,  4 Dec  1 12:32 pcmC0D2p
+crw-rw---- 1 root audio 116,  1 Dec  1 12:32 seq
+crw-rw---- 1 root audio 116, 33 Dec  1 12:32 timer
+
+== ALSA cards (/etc/asound.conf routes to card A95XF3AIR by name) ==
+ 0 [A95XF3AIR      ]: axg-sound-card - A95XF3-AIR
+                      A95XF3-AIR
+**** List of PLAYBACK Hardware Devices ****
+card 0: A95XF3AIR [A95XF3-AIR], device 0: fe.dai-link-0 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: A95XF3AIR [A95XF3-AIR], device 1: fe.dai-link-1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: A95XF3AIR [A95XF3-AIR], device 2: fe.dai-link-2 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+== ALSA named devices (iec958/spdif here would mean the card exposes compressed passthrough) ==
+null
+    Discard all samples (playback) or generate zero samples (capture)
+default
+hw:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+hw:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+hw:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+plughw:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+plughw:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+plughw:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+sysdefault:CARD=A95XF3AIR
+    A95XF3-AIR, 
+    Default Audio Device
+dmix:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Direct sample mixing device
+dmix:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Direct sample mixing device
+dmix:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Direct sample mixing device
+
+== hardware video decode (v4l2m2m for mpv's hwdec) ==
+crw-rw---- 1 root video 81, 0 Dec  1 12:32 /dev/video0
+
+== network ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+end0             DOWN           
+wlan0            UP             192.168.1.4/24 metric 1024 fe80::42aa:56ff:fe2b:da90/64 
+IDX LINK  TYPE     OPERATIONAL SETUP
+  1 lo    loopback carrier     unmanaged
+  2 end0  ether    no-carrier  configuring
+  3 wlan0 wlan     routable    configured
+
+3 links listed.
+
+== wi-fi ==
+sdio mmc2:0001:1: vendor=0x024c device=0xc822 class=0x07
+[  197.894437] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.898144] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.907311] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.916441] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.938987] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.942689] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.951858] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.960982] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.983844] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.987558] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.996730] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.005860] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.032799] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.036485] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.045675] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.054826] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.080363] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.084062] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.093252] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.102360] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.125098] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.128857] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.137961] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.147107] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.169601] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.173457] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.182508] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.191627] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.214377] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.218067] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.227230] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.236415] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.260602] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.264308] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.273475] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.282613] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.305757] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.309464] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.318626] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.327754] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+iwd networks configured: 2
+                            Devices in Station Mode[1;90m                            [0m
+[90m--------------------------------------------------------------------------------
+[0m[1;90m  Name                  State            Scanning
+[0m[90m--------------------------------------------------------------------------------
+[0m  wlan0                 connected                  
+
+Dec 01 12:32:31 ashipaos systemd[1]: Starting iwd.service - Wireless service...
+Dec 01 12:32:32 ashipaos iwd[484]: Wireless daemon version 3.8
+Dec 01 12:32:32 ashipaos iwd[484]: Loaded configuration from /etc/iwd/main.conf
+Dec 01 12:32:32 ashipaos systemd[1]: Started iwd.service - Wireless service.
+Dec 01 12:32:32 ashipaos iwd[484]: station: Network configuration is disabled.
+Dec 01 12:32:32 ashipaos iwd[484]: Wiphy: 0, Name: phy0
+Dec 01 12:32:32 ashipaos iwd[484]:         Permanent Address: 40:aa:56:2b:da:90
+Dec 01 12:32:32 ashipaos iwd[484]:         2.4GHz Band:
+Dec 01 12:32:32 ashipaos iwd[484]:                 Bitrates (non-HT):
+Dec 01 12:32:32 ashipaos iwd[484]:                          1.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                          2.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                          5.5 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         11.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                          6.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                          9.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         12.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         18.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         24.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         36.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         48.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         54.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                 HT Capabilities:
+Dec 01 12:32:32 ashipaos iwd[484]:                         HT40
+Dec 01 12:32:32 ashipaos iwd[484]:                         Short GI for 20Mhz
+Dec 01 12:32:32 ashipaos iwd[484]:                         Short GI for 40Mhz
+Dec 01 12:32:32 ashipaos iwd[484]:                 HT RX MCS indexes:
+Dec 01 12:32:32 ashipaos iwd[484]:                         0-15
+Dec 01 12:32:32 ashipaos iwd[484]:                         32
+Dec 01 12:32:32 ashipaos iwd[484]:         5GHz Band:
+Dec 01 12:32:32 ashipaos iwd[484]:                 Bitrates (non-HT):
+Dec 01 12:32:32 ashipaos iwd[484]:                          6.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                          9.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         12.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         18.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         24.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         36.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         48.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                         54.0 Mbps
+Dec 01 12:32:32 ashipaos iwd[484]:                 HT Capabilities:
+Dec 01 12:32:32 ashipaos iwd[484]:                         HT40
+Dec 01 12:32:32 ashipaos iwd[484]:                         Short GI for 20Mhz
+Dec 01 12:32:32 ashipaos iwd[484]:                         Short GI for 40Mhz
+Dec 01 12:32:32 ashipaos iwd[484]:                 HT RX MCS indexes:
+Dec 01 12:32:32 ashipaos iwd[484]:                         0-15
+Dec 01 12:32:32 ashipaos iwd[484]:                         32
+Dec 01 12:32:32 ashipaos iwd[484]:                 VHT Capabilities:
+Dec 01 12:32:32 ashipaos iwd[484]:                         Short GI for 80Mhz
+Dec 01 12:32:32 ashipaos iwd[484]:                         Max RX MCS: 0-9 for NSS: 2
+Dec 01 12:32:32 ashipaos iwd[484]:                         Max TX MCS: 0-9 for NSS: 2
+Dec 01 12:32:32 ashipaos iwd[484]:         Ciphers: BIP-CMAC-256 BIP-GMAC-256 BIP-GMAC-128 CCMP-256
+Dec 01 12:32:32 ashipaos iwd[484]:                  GCMP-256 GCMP-128 BIP-CMAC-128 CCMP-128
+Dec 01 12:32:32 ashipaos iwd[484]:                  TKIP
+Dec 01 12:32:32 ashipaos iwd[484]:         Supported iftypes: station
+Dec 01 12:32:32 ashipaos iwd[484]:         Driver Flags: DefaultInterface
+Dec 01 12:32:32 ashipaos iwd[484]: Wiphy phy0 will only use the default interface
+Dec 01 12:32:33 ashipaos iwd[484]: event: state, old: disconnected, new: autoconnect_quick
+Dec 01 12:32:34 ashipaos iwd[484]: event: connect-info, ssid: NXNEW, bss: 78:91:e9:07:46:8d, signal: -59, load: 0/255
+Dec 01 12:32:34 ashipaos iwd[484]: event: state, old: autoconnect_quick, new: connecting (auto)
+Dec 01 12:32:36 ashipaos iwd[484]: hardware_rekey not supported
+Dec 01 12:32:36 ashipaos iwd[484]: event: state, old: connecting (auto), new: connected
+
+== journal warnings (this boot) ==
+Dec 01 12:53:44 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:44 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:44 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:44 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:44 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:44 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:45 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:46 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:47 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:48 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:49 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:50 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:51 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:52 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:53 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:53:54 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:00 ashipaos python3[617]: pw.conf: can't load config client.conf: No such file or directory
+Dec 01 12:54:00 ashipaos python3[617]: pw.conf: can't load config client.conf: No such file or directory
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:29 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:30 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:34 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:34 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:35 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+Dec 01 12:54:36 ashipaos kernel: meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+
+== kernel log (tail) ==
+[  156.559244] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  156.562883] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  156.572137] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  156.581248] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  156.603651] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  156.607335] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  156.616521] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  156.625657] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  190.691153] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.694800] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.704041] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.713177] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  190.765979] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.769667] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.778971] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.788006] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  190.811676] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.815337] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.824536] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.833802] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  190.856929] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.860571] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.869775] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.878924] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  190.936928] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.940574] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.949804] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.958961] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  190.980834] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.984486] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  190.993708] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.002840] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.056239] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.059943] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.069133] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.078272] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.100523] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.104200] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.113367] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.122518] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.144533] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.148209] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.157369] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.166528] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.190682] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.194363] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.203544] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.212692] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.234768] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.238458] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.247621] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.256764] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.278977] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.282671] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.291823] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.300974] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.327145] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.330836] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.340031] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.349155] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.371623] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.375337] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.384492] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.393629] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.415716] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.419423] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.428590] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.437722] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.463665] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.467380] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.476556] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.485673] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.507845] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.511549] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.520721] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.529854] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.553835] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.557549] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.566691] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.575840] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.599159] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.602860] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.612051] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.621169] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.643201] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.646915] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.656081] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.665211] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.687626] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.691338] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.700505] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.709634] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.734045] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.737758] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.746920] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.756053] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.778331] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.782055] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.791205] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.800338] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.822543] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.826263] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.835413] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.844548] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.867941] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.871637] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.880819] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.889945] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.911957] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.915664] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.924827] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.933958] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  191.955991] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.959695] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.968863] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  191.978001] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  192.001982] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.005688] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.014873] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.023993] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  192.046294] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.050013] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.059165] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.068314] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  192.090477] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.094183] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.103350] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  192.112499] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.542411] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.546328] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.555701] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.564410] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.592067] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.596025] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.605331] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.614072] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.636889] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.640612] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.649769] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.658917] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.683749] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.687501] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.696581] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.705743] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.727736] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.731446] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.740609] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.749739] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.772046] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.775744] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.784904] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.794044] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.816251] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.819952] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.829107] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.838256] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.860391] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.864144] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.873277] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.882390] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.904462] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.908159] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.917341] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.926458] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.948590] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.952287] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.961452] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.970595] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  196.992744] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  196.996454] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.005608] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.014747] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.036957] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.040661] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.049814] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.058953] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.081174] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.084876] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.094028] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.103171] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.125326] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.128968] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.138205] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.147325] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.169549] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.173242] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.182412] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.191546] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.218595] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.222286] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.231433] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.240601] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.262641] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.266353] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.275519] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.284649] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.306798] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.310507] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.319671] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.328798] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.351401] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.355128] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.364259] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.373408] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.396080] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.399793] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.408964] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.418100] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.441128] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.444817] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.453995] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.463139] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.485881] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.489593] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.498760] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.507892] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.530943] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.534721] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.543867] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.552955] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.575419] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.579121] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.588282] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.597438] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.623498] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.627209] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.636364] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.645501] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.668702] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.673234] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.681613] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.690750] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.712988] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.716686] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.725887] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.735003] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.757519] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.761237] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.770402] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.779524] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.805285] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.809004] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.818161] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.827297] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.849776] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.853479] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.862664] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.871777] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.894437] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.898144] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.907311] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.916441] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.938987] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.942689] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.951858] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.960982] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  197.983844] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.987558] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  197.996730] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.005860] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.032799] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.036485] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.045675] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.054826] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.080363] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.084062] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.093252] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.102360] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.125098] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.128857] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.137961] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.147107] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.169601] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.173457] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.182508] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.191627] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.214377] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.218067] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.227230] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.236415] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.260602] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.264308] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.273475] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.282613] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.305757] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.309464] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.318626] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.327754] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.349984] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.353697] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.362842] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.371991] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.395224] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.398909] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.408114] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.417253] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
+[  198.441096] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.444818] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.453995] meson-vdec ff620000.video-decoder: firmware: failed to load meson/vdec/g12a_h264.bin (-2)
+[  198.463090] meson-vdec ff620000.video-decoder: Direct firmware load for meson/vdec/g12a_h264.bin failed with error -2
