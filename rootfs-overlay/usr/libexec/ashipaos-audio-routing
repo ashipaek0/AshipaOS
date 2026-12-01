@@ -1,0 +1,30 @@
+#!/bin/sh
+# Enables the ALSA mixer controls that gate audio from reaching HDMI on this
+# card (axg-sound-card, ID A95XF3AIR). Confirmed on the exact unit: playback
+# of 6-channel EAC3 content failed with no sound and no error from mpv
+# itself; the kernel logged "fe.dai-link-0: ASoC: no backend DAIs enabled
+# for fe.dai-link-0, possibly missing ALSA mixer-based routing or UCM
+# profile", and the boot report's amixer dump showed exactly that: both
+# 'TOHDMITX Switch' and 'TDMOUT_B Gain Enable Switch' default to off, with
+# no saved mixer state to restore (alsactl restore has nothing to restore
+# from on a fresh card). Nothing else in this ASoC topology's DAPM path
+# needs a manual set here -- the SRC SEL enums already default to the
+# plain passthrough routing (IN 0, I2S A) this box's single HDMI output needs.
+#
+# By exact control name, looked up fresh each boot rather than a hardcoded
+# numid (which is only an enumeration order, not guaranteed stable) or
+# amixer's "simple" name mangling (not guaranteed to match a MIXER-iface
+# control's own name).
+set -u
+card=A95XF3AIR
+
+enable() {
+    name="$1"
+    numid="$(amixer -c "$card" controls 2>/dev/null | sed -n "s/^numid=\([0-9]*\),iface=MIXER,name='$name'\$/\1/p" | head -n 1)"
+    [ -n "$numid" ] || return 0
+    amixer -c "$card" cset "numid=$numid" on >/dev/null 2>&1
+}
+
+enable 'TOHDMITX Switch'
+enable 'TDMOUT_B Gain Enable Switch'
+exit 0

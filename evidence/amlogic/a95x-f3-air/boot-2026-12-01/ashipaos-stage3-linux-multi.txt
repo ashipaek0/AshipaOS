@@ -1,0 +1,1409 @@
+== AshipaOS boot report (stage 3: Linux userspace) ==
+2026-12-01T14:47:47Z (may be wrong before NTP)
+uptime: 618.75 1727.29
+report written by: /usr/libexec/ashipaos-boot-report (rewritten 1, 3 and 10 minutes after boot)
+kernel: Linux ashipaos 6.12.107+deb13-arm64 #1 SMP Debian 6.12.107-1 (2026-08-29) aarch64 GNU/Linux
+cmdline: root=LABEL=RootFS-A rootwait rw console=ttyAML0,115200 console=tty0
+model: Shenzhen CYX Industrial Co., Ltd A95XF3-AIR
+
+== failed units ==
+
+== jellyfin mpv shim ==
+● ashipaos-jellyfin-mpv-shim.service - AshipaOS Jellyfin MPV Shim
+     Loaded: loaded (/etc/systemd/system/ashipaos-jellyfin-mpv-shim.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-01 14:35:20 UTC; 12min ago
+ Invocation: fb2132ab3f794d1aa70af70929f80c35
+   Main PID: 608 (cage)
+      Tasks: 49 (limit: 4207)
+     Memory: 1.2G (peak: 1.3G)
+        CPU: 8min 38.285s
+     CGroup: /system.slice/ashipaos-jellyfin-mpv-shim.service
+             ├─608 /usr/bin/cage -d -s -- /usr/libexec/ashipaos-jellyfin-mpv-shim
+             ├─618 /usr/bin/python3 -s -c "from jellyfin_mpv_shim.mpv_shim import main; main()"
+             └─654 /usr/bin/python3 -s -c "from multiprocessing.resource_tracker import main;main(19)"
+
+== jellyfin mpv shim log (this boot, all priorities) ==
+[  537.345529] ashipaos cage[618]: 2026-12-01 14:46:26,243 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  537.346408] ashipaos cage[618]: 2026-12-01 14:46:26,244 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  537.347264] ashipaos cage[618]: 2026-12-01 14:46:26,245 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.348224] ashipaos cage[618]: 2026-12-01 14:46:26,245 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.349115] ashipaos cage[618]: 2026-12-01 14:46:26,246 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  537.349989] ashipaos cage[618]: 2026-12-01 14:46:26,247 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  537.350825] ashipaos cage[618]: 2026-12-01 14:46:26,248 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.351655] ashipaos cage[618]: 2026-12-01 14:46:26,249 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.352530] ashipaos cage[618]: 2026-12-01 14:46:26,250 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  537.353377] ashipaos cage[618]: 2026-12-01 14:46:26,251 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  537.474817] ashipaos cage[618]: 2026-12-01 14:46:26,372 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.475519] ashipaos cage[618]: 2026-12-01 14:46:26,373 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.476468] ashipaos cage[618]: 2026-12-01 14:46:26,374 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  537.477299] ashipaos cage[618]: 2026-12-01 14:46:26,375 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  537.670122] ashipaos cage[618]: 2026-12-01 14:46:26,567 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.671104] ashipaos cage[618]: 2026-12-01 14:46:26,568 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.671967] ashipaos cage[618]: 2026-12-01 14:46:26,569 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  537.673359] ashipaos cage[618]: 2026-12-01 14:46:26,571 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  537.674233] ashipaos cage[618]: 2026-12-01 14:46:26,572 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.675105] ashipaos cage[618]: 2026-12-01 14:46:26,572 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.675953] ashipaos cage[618]: 2026-12-01 14:46:26,573 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  537.678484] ashipaos cage[618]: 2026-12-01 14:46:26,574 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  537.679585] ashipaos cage[618]: 2026-12-01 14:46:26,577 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.680953] ashipaos cage[618]: 2026-12-01 14:46:26,578 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  537.682701] ashipaos cage[618]: 2026-12-01 14:46:26,580 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  537.683776] ashipaos cage[618]: 2026-12-01 14:46:26,581 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  538.702499] ashipaos cage[618]: 2026-12-01 14:46:27,599 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.704788] ashipaos cage[618]: 2026-12-01 14:46:27,601 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.705427] ashipaos cage[618]: 2026-12-01 14:46:27,602 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  538.706256] ashipaos cage[618]: 2026-12-01 14:46:27,603 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  538.707278] ashipaos cage[618]: 2026-12-01 14:46:27,604 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.707847] ashipaos cage[618]: 2026-12-01 14:46:27,605 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.709744] ashipaos cage[618]: 2026-12-01 14:46:27,607 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  538.710990] ashipaos cage[618]: 2026-12-01 14:46:27,608 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  538.711839] ashipaos cage[618]: 2026-12-01 14:46:27,609 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.713191] ashipaos cage[618]: 2026-12-01 14:46:27,610 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.715317] ashipaos cage[618]: 2026-12-01 14:46:27,611 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  538.715317] ashipaos cage[618]: 2026-12-01 14:46:27,612 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  538.754740] ashipaos cage[618]: 2026-12-01 14:46:27,651 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.754740] ashipaos cage[618]: 2026-12-01 14:46:27,652 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  538.756711] ashipaos cage[618]: 2026-12-01 14:46:27,653 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  538.762844] ashipaos cage[618]: 2026-12-01 14:46:27,660 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  539.270539] ashipaos cage[618]: 2026-12-01 14:46:28,168 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.271453] ashipaos cage[618]: 2026-12-01 14:46:28,169 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.272368] ashipaos cage[618]: 2026-12-01 14:46:28,170 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  539.273243] ashipaos cage[618]: 2026-12-01 14:46:28,171 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  539.438256] ashipaos cage[618]: 2026-12-01 14:46:28,335 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.439308] ashipaos cage[618]: 2026-12-01 14:46:28,337 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.441133] ashipaos cage[618]: 2026-12-01 14:46:28,338 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  539.442254] ashipaos cage[618]: 2026-12-01 14:46:28,339 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  539.443188] ashipaos cage[618]: 2026-12-01 14:46:28,340 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.444642] ashipaos cage[618]: 2026-12-01 14:46:28,341 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.446390] ashipaos cage[618]: 2026-12-01 14:46:28,344 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  539.447297] ashipaos cage[618]: 2026-12-01 14:46:28,345 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  539.448428] ashipaos cage[618]: 2026-12-01 14:46:28,345 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.449393] ashipaos cage[618]: 2026-12-01 14:46:28,347 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  539.450361] ashipaos cage[618]: 2026-12-01 14:46:28,348 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  539.451287] ashipaos cage[618]: 2026-12-01 14:46:28,349 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  540.277911] ashipaos cage[618]: 2026-12-01 14:46:29,175 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.279574] ashipaos cage[618]: 2026-12-01 14:46:29,176 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.279923] ashipaos cage[618]: 2026-12-01 14:46:29,177 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  540.281322] ashipaos cage[618]: 2026-12-01 14:46:29,178 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  540.282388] ashipaos cage[618]: 2026-12-01 14:46:29,180 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.283275] ashipaos cage[618]: 2026-12-01 14:46:29,181 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.284257] ashipaos cage[618]: 2026-12-01 14:46:29,181 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  540.285498] ashipaos cage[618]: 2026-12-01 14:46:29,183 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  540.286463] ashipaos cage[618]: 2026-12-01 14:46:29,184 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.287328] ashipaos cage[618]: 2026-12-01 14:46:29,185 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.288515] ashipaos cage[618]: 2026-12-01 14:46:29,185 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  540.289787] ashipaos cage[618]: 2026-12-01 14:46:29,187 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  540.291435] ashipaos cage[618]: 2026-12-01 14:46:29,189 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.295090] ashipaos cage[618]: 2026-12-01 14:46:29,190 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  540.295090] ashipaos cage[618]: 2026-12-01 14:46:29,191 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  540.295090] ashipaos cage[618]: 2026-12-01 14:46:29,192 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  541.817816] ashipaos cage[618]: 2026-12-01 14:46:30,715 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  541.820431] ashipaos cage[618]: 2026-12-01 14:46:30,716 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  541.820431] ashipaos cage[618]: 2026-12-01 14:46:30,717 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  541.820431] ashipaos cage[618]: 2026-12-01 14:46:30,718 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  541.823632] ashipaos cage[618]: 2026-12-01 14:46:30,719 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  541.823632] ashipaos cage[618]: 2026-12-01 14:46:30,720 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  541.823632] ashipaos cage[618]: 2026-12-01 14:46:30,720 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  541.825022] ashipaos cage[618]: 2026-12-01 14:46:30,721 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  541.825022] ashipaos cage[618]: 2026-12-01 14:46:30,722 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  541.825961] ashipaos cage[618]: 2026-12-01 14:46:30,723 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  541.826852] ashipaos cage[618]: 2026-12-01 14:46:30,724 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  541.827762] ashipaos cage[618]: 2026-12-01 14:46:30,725 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  542.002498] ashipaos cage[618]: 2026-12-01 14:46:30,900 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.006454] ashipaos cage[618]: 2026-12-01 14:46:30,901 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.006454] ashipaos cage[618]: 2026-12-01 14:46:30,903 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  542.006454] ashipaos cage[618]: 2026-12-01 14:46:30,904 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  542.157939] ashipaos cage[618]: 2026-12-01 14:46:31,055 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.158781] ashipaos cage[618]: 2026-12-01 14:46:31,056 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.159639] ashipaos cage[618]: 2026-12-01 14:46:31,057 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  542.160553] ashipaos cage[618]: 2026-12-01 14:46:31,058 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  542.653913] ashipaos cage[618]: 2026-12-01 14:46:31,551 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.654789] ashipaos cage[618]: 2026-12-01 14:46:31,552 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.655640] ashipaos cage[618]: 2026-12-01 14:46:31,553 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  542.657171] ashipaos cage[618]: 2026-12-01 14:46:31,554 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  542.658142] ashipaos cage[618]: 2026-12-01 14:46:31,555 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.659136] ashipaos cage[618]: 2026-12-01 14:46:31,556 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.659993] ashipaos cage[618]: 2026-12-01 14:46:31,557 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  542.661058] ashipaos cage[618]: 2026-12-01 14:46:31,558 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  542.661930] ashipaos cage[618]: 2026-12-01 14:46:31,559 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.662763] ashipaos cage[618]: 2026-12-01 14:46:31,560 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  542.663586] ashipaos cage[618]: 2026-12-01 14:46:31,561 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  542.664514] ashipaos cage[618]: 2026-12-01 14:46:31,562 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  543.461932] ashipaos cage[618]: 2026-12-01 14:46:32,359 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.463744] ashipaos cage[618]: 2026-12-01 14:46:32,360 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.463744] ashipaos cage[618]: 2026-12-01 14:46:32,361 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  543.468249] ashipaos cage[618]: 2026-12-01 14:46:32,362 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  543.469206] ashipaos cage[618]: 2026-12-01 14:46:32,366 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.470133] ashipaos cage[618]: 2026-12-01 14:46:32,367 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.470957] ashipaos cage[618]: 2026-12-01 14:46:32,368 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  543.471773] ashipaos cage[618]: 2026-12-01 14:46:32,369 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  543.477076] ashipaos cage[618]: 2026-12-01 14:46:32,374 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.478489] ashipaos cage[618]: 2026-12-01 14:46:32,375 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.479710] ashipaos cage[618]: 2026-12-01 14:46:32,377 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  543.482090] ashipaos cage[618]: 2026-12-01 14:46:32,379 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  543.589739] ashipaos cage[618]: 2026-12-01 14:46:32,487 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.590578] ashipaos cage[618]: 2026-12-01 14:46:32,488 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.591419] ashipaos cage[618]: 2026-12-01 14:46:32,489 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  543.592296] ashipaos cage[618]: 2026-12-01 14:46:32,490 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  543.877965] ashipaos cage[618]: 2026-12-01 14:46:32,775 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.878595] ashipaos cage[618]: 2026-12-01 14:46:32,776 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  543.879415] ashipaos cage[618]: 2026-12-01 14:46:32,777 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  543.880698] ashipaos cage[618]: 2026-12-01 14:46:32,778 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  544.030310] ashipaos cage[618]: 2026-12-01 14:46:32,928 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.031165] ashipaos cage[618]: 2026-12-01 14:46:32,928 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.031933] ashipaos cage[618]: 2026-12-01 14:46:32,929 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  544.032986] ashipaos cage[618]: 2026-12-01 14:46:32,930 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  544.033933] ashipaos cage[618]: 2026-12-01 14:46:32,931 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.034695] ashipaos cage[618]: 2026-12-01 14:46:32,932 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.035422] ashipaos cage[618]: 2026-12-01 14:46:32,933 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  544.036216] ashipaos cage[618]: 2026-12-01 14:46:32,934 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  544.037561] ashipaos cage[618]: 2026-12-01 14:46:32,935 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.038727] ashipaos cage[618]: 2026-12-01 14:46:32,936 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.045185] ashipaos cage[618]: 2026-12-01 14:46:32,942 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  544.047956] ashipaos cage[618]: 2026-12-01 14:46:32,945 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  544.541909] ashipaos cage[618]: 2026-12-01 14:46:33,439 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.543629] ashipaos cage[618]: 2026-12-01 14:46:33,440 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.543883] ashipaos cage[618]: 2026-12-01 14:46:33,441 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  544.545196] ashipaos cage[618]: 2026-12-01 14:46:33,442 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  544.546106] ashipaos cage[618]: 2026-12-01 14:46:33,443 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.547200] ashipaos cage[618]: 2026-12-01 14:46:33,444 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.548056] ashipaos cage[618]: 2026-12-01 14:46:33,445 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  544.548957] ashipaos cage[618]: 2026-12-01 14:46:33,446 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  544.549779] ashipaos cage[618]: 2026-12-01 14:46:33,447 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.550595] ashipaos cage[618]: 2026-12-01 14:46:33,448 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.551385] ashipaos cage[618]: 2026-12-01 14:46:33,449 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  544.552627] ashipaos cage[618]: 2026-12-01 14:46:33,450 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  544.657736] ashipaos cage[618]: 2026-12-01 14:46:33,555 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.658705] ashipaos cage[618]: 2026-12-01 14:46:33,556 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  544.659593] ashipaos cage[618]: 2026-12-01 14:46:33,557 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  544.660629] ashipaos cage[618]: 2026-12-01 14:46:33,558 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.082152] ashipaos cage[618]: 2026-12-01 14:46:33,979 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.083075] ashipaos cage[618]: 2026-12-01 14:46:33,980 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.083953] ashipaos cage[618]: 2026-12-01 14:46:33,981 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.084990] ashipaos cage[618]: 2026-12-01 14:46:33,982 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.085851] ashipaos cage[618]: 2026-12-01 14:46:33,983 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.086661] ashipaos cage[618]: 2026-12-01 14:46:33,984 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.087476] ashipaos cage[618]: 2026-12-01 14:46:33,985 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.088400] ashipaos cage[618]: 2026-12-01 14:46:33,986 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.342206] ashipaos cage[618]: 2026-12-01 14:46:34,239 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.342971] ashipaos cage[618]: 2026-12-01 14:46:34,240 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.343840] ashipaos cage[618]: 2026-12-01 14:46:34,241 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.344771] ashipaos cage[618]: 2026-12-01 14:46:34,242 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.345616] ashipaos cage[618]: 2026-12-01 14:46:34,243 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.346428] ashipaos cage[618]: 2026-12-01 14:46:34,244 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.347225] ashipaos cage[618]: 2026-12-01 14:46:34,245 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.348056] ashipaos cage[618]: 2026-12-01 14:46:34,245 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.737772] ashipaos cage[618]: 2026-12-01 14:46:34,635 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.739562] ashipaos cage[618]: 2026-12-01 14:46:34,636 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.739562] ashipaos cage[618]: 2026-12-01 14:46:34,637 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.740578] ashipaos cage[618]: 2026-12-01 14:46:34,638 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.741440] ashipaos cage[618]: 2026-12-01 14:46:34,639 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.742387] ashipaos cage[618]: 2026-12-01 14:46:34,640 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.743262] ashipaos cage[618]: 2026-12-01 14:46:34,641 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.744139] ashipaos cage[618]: 2026-12-01 14:46:34,641 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.837762] ashipaos cage[618]: 2026-12-01 14:46:34,735 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.838660] ashipaos cage[618]: 2026-12-01 14:46:34,736 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.839497] ashipaos cage[618]: 2026-12-01 14:46:34,737 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.840768] ashipaos cage[618]: 2026-12-01 14:46:34,738 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  545.841759] ashipaos cage[618]: 2026-12-01 14:46:34,739 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.842702] ashipaos cage[618]: 2026-12-01 14:46:34,740 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  545.843609] ashipaos cage[618]: 2026-12-01 14:46:34,741 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  545.844918] ashipaos cage[618]: 2026-12-01 14:46:34,742 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.453794] ashipaos cage[618]: 2026-12-01 14:46:35,351 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.454719] ashipaos cage[618]: 2026-12-01 14:46:35,352 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.455574] ashipaos cage[618]: 2026-12-01 14:46:35,353 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.457077] ashipaos cage[618]: 2026-12-01 14:46:35,354 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.458028] ashipaos cage[618]: 2026-12-01 14:46:35,355 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.458910] ashipaos cage[618]: 2026-12-01 14:46:35,356 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.459760] ashipaos cage[618]: 2026-12-01 14:46:35,357 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.461386] ashipaos cage[618]: 2026-12-01 14:46:35,359 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.481706] ashipaos cage[618]: 2026-12-01 14:46:35,379 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.482586] ashipaos cage[618]: 2026-12-01 14:46:35,380 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.483456] ashipaos cage[618]: 2026-12-01 14:46:35,381 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.484931] ashipaos cage[618]: 2026-12-01 14:46:35,382 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.485860] ashipaos cage[618]: 2026-12-01 14:46:35,383 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.486731] ashipaos cage[618]: 2026-12-01 14:46:35,384 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.487559] ashipaos cage[618]: 2026-12-01 14:46:35,385 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.488777] ashipaos cage[618]: 2026-12-01 14:46:35,386 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.814300] ashipaos cage[618]: 2026-12-01 14:46:35,711 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.816126] ashipaos cage[618]: 2026-12-01 14:46:35,712 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.816456] ashipaos cage[618]: 2026-12-01 14:46:35,713 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.817371] ashipaos cage[618]: 2026-12-01 14:46:35,715 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.818266] ashipaos cage[618]: 2026-12-01 14:46:35,716 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.819293] ashipaos cage[618]: 2026-12-01 14:46:35,717 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.820818] ashipaos cage[618]: 2026-12-01 14:46:35,718 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.821830] ashipaos cage[618]: 2026-12-01 14:46:35,719 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.957905] ashipaos cage[618]: 2026-12-01 14:46:35,855 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.958848] ashipaos cage[618]: 2026-12-01 14:46:35,856 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.959689] ashipaos cage[618]: 2026-12-01 14:46:35,857 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.960634] ashipaos cage[618]: 2026-12-01 14:46:35,858 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  546.961486] ashipaos cage[618]: 2026-12-01 14:46:35,859 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.963422] ashipaos cage[618]: 2026-12-01 14:46:35,860 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  546.963422] ashipaos cage[618]: 2026-12-01 14:46:35,860 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  546.963868] ashipaos cage[618]: 2026-12-01 14:46:35,861 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  547.701883] ashipaos cage[618]: 2026-12-01 14:46:36,599 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.702835] ashipaos cage[618]: 2026-12-01 14:46:36,600 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.703706] ashipaos cage[618]: 2026-12-01 14:46:36,601 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  547.705163] ashipaos cage[618]: 2026-12-01 14:46:36,602 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  547.706229] ashipaos cage[618]: 2026-12-01 14:46:36,603 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.707208] ashipaos cage[618]: 2026-12-01 14:46:36,604 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.708642] ashipaos cage[618]: 2026-12-01 14:46:36,605 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  547.709635] ashipaos cage[618]: 2026-12-01 14:46:36,607 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  547.710595] ashipaos cage[618]: 2026-12-01 14:46:36,608 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.711543] ashipaos cage[618]: 2026-12-01 14:46:36,609 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.713046] ashipaos cage[618]: 2026-12-01 14:46:36,610 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  547.713944] ashipaos cage[618]: 2026-12-01 14:46:36,611 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  547.737790] ashipaos cage[618]: 2026-12-01 14:46:36,635 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.738667] ashipaos cage[618]: 2026-12-01 14:46:36,636 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.739647] ashipaos cage[618]: 2026-12-01 14:46:36,637 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  547.741151] ashipaos cage[618]: 2026-12-01 14:46:36,638 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  547.906136] ashipaos cage[618]: 2026-12-01 14:46:36,803 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.907924] ashipaos cage[618]: 2026-12-01 14:46:36,804 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  547.908356] ashipaos cage[618]: 2026-12-01 14:46:36,805 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  547.909290] ashipaos cage[618]: 2026-12-01 14:46:36,806 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.037975] ashipaos cage[618]: 2026-12-01 14:46:36,935 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.038693] ashipaos cage[618]: 2026-12-01 14:46:36,936 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.039542] ashipaos cage[618]: 2026-12-01 14:46:36,937 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.040580] ashipaos cage[618]: 2026-12-01 14:46:36,938 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.041408] ashipaos cage[618]: 2026-12-01 14:46:36,939 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.042281] ashipaos cage[618]: 2026-12-01 14:46:36,940 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.043124] ashipaos cage[618]: 2026-12-01 14:46:36,940 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.043961] ashipaos cage[618]: 2026-12-01 14:46:36,941 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.044889] ashipaos cage[618]: 2026-12-01 14:46:36,942 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.045696] ashipaos cage[618]: 2026-12-01 14:46:36,943 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.046495] ashipaos cage[618]: 2026-12-01 14:46:36,944 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.047318] ashipaos cage[618]: 2026-12-01 14:46:36,945 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.453829] ashipaos cage[618]: 2026-12-01 14:46:37,351 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.454747] ashipaos cage[618]: 2026-12-01 14:46:37,352 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.455589] ashipaos cage[618]: 2026-12-01 14:46:37,353 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.456622] ashipaos cage[618]: 2026-12-01 14:46:37,354 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.457466] ashipaos cage[618]: 2026-12-01 14:46:37,355 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.458320] ashipaos cage[618]: 2026-12-01 14:46:37,356 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.459224] ashipaos cage[618]: 2026-12-01 14:46:37,356 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.460180] ashipaos cage[618]: 2026-12-01 14:46:37,357 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.610238] ashipaos cage[618]: 2026-12-01 14:46:37,507 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.611254] ashipaos cage[618]: 2026-12-01 14:46:37,508 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.612349] ashipaos cage[618]: 2026-12-01 14:46:37,509 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.613432] ashipaos cage[618]: 2026-12-01 14:46:37,511 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.614502] ashipaos cage[618]: 2026-12-01 14:46:37,512 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.615971] ashipaos cage[618]: 2026-12-01 14:46:37,513 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.617696] ashipaos cage[618]: 2026-12-01 14:46:37,515 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.618787] ashipaos cage[618]: 2026-12-01 14:46:37,516 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.822361] ashipaos cage[618]: 2026-12-01 14:46:37,719 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.823277] ashipaos cage[618]: 2026-12-01 14:46:37,720 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.824580] ashipaos cage[618]: 2026-12-01 14:46:37,721 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.825516] ashipaos cage[618]: 2026-12-01 14:46:37,723 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.941917] ashipaos cage[618]: 2026-12-01 14:46:37,839 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.943723] ashipaos cage[618]: 2026-12-01 14:46:37,840 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.943723] ashipaos cage[618]: 2026-12-01 14:46:37,841 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.944967] ashipaos cage[618]: 2026-12-01 14:46:37,842 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.945899] ashipaos cage[618]: 2026-12-01 14:46:37,843 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.946734] ashipaos cage[618]: 2026-12-01 14:46:37,844 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.947542] ashipaos cage[618]: 2026-12-01 14:46:37,845 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.948839] ashipaos cage[618]: 2026-12-01 14:46:37,846 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  548.949809] ashipaos cage[618]: 2026-12-01 14:46:37,847 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.950639] ashipaos cage[618]: 2026-12-01 14:46:37,848 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  548.951452] ashipaos cage[618]: 2026-12-01 14:46:37,849 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  548.952458] ashipaos cage[618]: 2026-12-01 14:46:37,850 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.206035] ashipaos cage[618]: 2026-12-01 14:46:38,103 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.206928] ashipaos cage[618]: 2026-12-01 14:46:38,104 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.207829] ashipaos cage[618]: 2026-12-01 14:46:38,105 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.209429] ashipaos cage[618]: 2026-12-01 14:46:38,107 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.210338] ashipaos cage[618]: 2026-12-01 14:46:38,108 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.211295] ashipaos cage[618]: 2026-12-01 14:46:38,109 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.212496] ashipaos cage[618]: 2026-12-01 14:46:38,109 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.213518] ashipaos cage[618]: 2026-12-01 14:46:38,111 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.214527] ashipaos cage[618]: 2026-12-01 14:46:38,112 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.215547] ashipaos cage[618]: 2026-12-01 14:46:38,113 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.217063] ashipaos cage[618]: 2026-12-01 14:46:38,114 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.218255] ashipaos cage[618]: 2026-12-01 14:46:38,115 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.289789] ashipaos cage[618]: 2026-12-01 14:46:38,187 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.290632] ashipaos cage[618]: 2026-12-01 14:46:38,188 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.291471] ashipaos cage[618]: 2026-12-01 14:46:38,189 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.292500] ashipaos cage[618]: 2026-12-01 14:46:38,190 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.418495] ashipaos cage[618]: 2026-12-01 14:46:38,316 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.419572] ashipaos cage[618]: 2026-12-01 14:46:38,317 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.421364] ashipaos cage[618]: 2026-12-01 14:46:38,318 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.422431] ashipaos cage[618]: 2026-12-01 14:46:38,320 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.522972] ashipaos cage[618]: 2026-12-01 14:46:38,419 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.523332] ashipaos cage[618]: 2026-12-01 14:46:38,420 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.524075] ashipaos cage[618]: 2026-12-01 14:46:38,421 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.525624] ashipaos cage[618]: 2026-12-01 14:46:38,423 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.526528] ashipaos cage[618]: 2026-12-01 14:46:38,424 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.527396] ashipaos cage[618]: 2026-12-01 14:46:38,425 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.528625] ashipaos cage[618]: 2026-12-01 14:46:38,426 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.529523] ashipaos cage[618]: 2026-12-01 14:46:38,427 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.530359] ashipaos cage[618]: 2026-12-01 14:46:38,428 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.531166] ashipaos cage[618]: 2026-12-01 14:46:38,428 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.531959] ashipaos cage[618]: 2026-12-01 14:46:38,429 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.532974] ashipaos cage[618]: 2026-12-01 14:46:38,430 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.701846] ashipaos cage[618]: 2026-12-01 14:46:38,599 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.702716] ashipaos cage[618]: 2026-12-01 14:46:38,600 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.703560] ashipaos cage[618]: 2026-12-01 14:46:38,601 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.704838] ashipaos cage[618]: 2026-12-01 14:46:38,602 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.782078] ashipaos cage[618]: 2026-12-01 14:46:38,679 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.782806] ashipaos cage[618]: 2026-12-01 14:46:38,680 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.783677] ashipaos cage[618]: 2026-12-01 14:46:38,681 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.784749] ashipaos cage[618]: 2026-12-01 14:46:38,682 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.785647] ashipaos cage[618]: 2026-12-01 14:46:38,683 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.786466] ashipaos cage[618]: 2026-12-01 14:46:38,684 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.787298] ashipaos cage[618]: 2026-12-01 14:46:38,685 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.788155] ashipaos cage[618]: 2026-12-01 14:46:38,685 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  549.789047] ashipaos cage[618]: 2026-12-01 14:46:38,686 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.789854] ashipaos cage[618]: 2026-12-01 14:46:38,687 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  549.790674] ashipaos cage[618]: 2026-12-01 14:46:38,688 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  549.791469] ashipaos cage[618]: 2026-12-01 14:46:38,689 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.014102] ashipaos cage[618]: 2026-12-01 14:46:38,911 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.017116] ashipaos cage[618]: 2026-12-01 14:46:38,912 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.017116] ashipaos cage[618]: 2026-12-01 14:46:38,913 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.018130] ashipaos cage[618]: 2026-12-01 14:46:38,915 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.018899] ashipaos cage[618]: 2026-12-01 14:46:38,916 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.020083] ashipaos cage[618]: 2026-12-01 14:46:38,917 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.021701] ashipaos cage[618]: 2026-12-01 14:46:38,919 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.023134] ashipaos cage[618]: 2026-12-01 14:46:38,920 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.090119] ashipaos cage[618]: 2026-12-01 14:46:38,987 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.090997] ashipaos cage[618]: 2026-12-01 14:46:38,988 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.091863] ashipaos cage[618]: 2026-12-01 14:46:38,989 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.093272] ashipaos cage[618]: 2026-12-01 14:46:38,990 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.094029] ashipaos cage[618]: 2026-12-01 14:46:38,991 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.094848] ashipaos cage[618]: 2026-12-01 14:46:38,992 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.095681] ashipaos cage[618]: 2026-12-01 14:46:38,993 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.096718] ashipaos cage[618]: 2026-12-01 14:46:38,994 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.253833] ashipaos cage[618]: 2026-12-01 14:46:39,151 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.254726] ashipaos cage[618]: 2026-12-01 14:46:39,152 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.255577] ashipaos cage[618]: 2026-12-01 14:46:39,153 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.256607] ashipaos cage[618]: 2026-12-01 14:46:39,154 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.257464] ashipaos cage[618]: 2026-12-01 14:46:39,155 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.258305] ashipaos cage[618]: 2026-12-01 14:46:39,156 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.259135] ashipaos cage[618]: 2026-12-01 14:46:39,156 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.260064] ashipaos cage[618]: 2026-12-01 14:46:39,157 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.260952] ashipaos cage[618]: 2026-12-01 14:46:39,158 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.261776] ashipaos cage[618]: 2026-12-01 14:46:39,159 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.262583] ashipaos cage[618]: 2026-12-01 14:46:39,160 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.263390] ashipaos cage[618]: 2026-12-01 14:46:39,161 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.362495] ashipaos cage[618]: 2026-12-01 14:46:39,259 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.363177] ashipaos cage[618]: 2026-12-01 14:46:39,260 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.364114] ashipaos cage[618]: 2026-12-01 14:46:39,261 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.365033] ashipaos cage[618]: 2026-12-01 14:46:39,262 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.685773] ashipaos cage[618]: 2026-12-01 14:46:39,583 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.686723] ashipaos cage[618]: 2026-12-01 14:46:39,584 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.687589] ashipaos cage[618]: 2026-12-01 14:46:39,585 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.689113] ashipaos cage[618]: 2026-12-01 14:46:39,586 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.690004] ashipaos cage[618]: 2026-12-01 14:46:39,587 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.690843] ashipaos cage[618]: 2026-12-01 14:46:39,588 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.691672] ashipaos cage[618]: 2026-12-01 14:46:39,589 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.692969] ashipaos cage[618]: 2026-12-01 14:46:39,590 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.693916] ashipaos cage[618]: 2026-12-01 14:46:39,591 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.694733] ashipaos cage[618]: 2026-12-01 14:46:39,592 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.695546] ashipaos cage[618]: 2026-12-01 14:46:39,593 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.696793] ashipaos cage[618]: 2026-12-01 14:46:39,594 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.697742] ashipaos cage[618]: 2026-12-01 14:46:39,595 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.698562] ashipaos cage[618]: 2026-12-01 14:46:39,596 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.699388] ashipaos cage[618]: 2026-12-01 14:46:39,597 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.700385] ashipaos cage[618]: 2026-12-01 14:46:39,598 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.785803] ashipaos cage[618]: 2026-12-01 14:46:39,683 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.786688] ashipaos cage[618]: 2026-12-01 14:46:39,684 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.787543] ashipaos cage[618]: 2026-12-01 14:46:39,685 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.788750] ashipaos cage[618]: 2026-12-01 14:46:39,686 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.789680] ashipaos cage[618]: 2026-12-01 14:46:39,687 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.790499] ashipaos cage[618]: 2026-12-01 14:46:39,688 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.791332] ashipaos cage[618]: 2026-12-01 14:46:39,689 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.792768] ashipaos cage[618]: 2026-12-01 14:46:39,689 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.793816] ashipaos cage[618]: 2026-12-01 14:46:39,691 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.794665] ashipaos cage[618]: 2026-12-01 14:46:39,692 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.795481] ashipaos cage[618]: 2026-12-01 14:46:39,693 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.796780] ashipaos cage[618]: 2026-12-01 14:46:39,694 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.818091] ashipaos cage[618]: 2026-12-01 14:46:39,715 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.819507] ashipaos cage[618]: 2026-12-01 14:46:39,717 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.821751] ashipaos cage[618]: 2026-12-01 14:46:39,718 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.823711] ashipaos cage[618]: 2026-12-01 14:46:39,720 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.926831] ashipaos cage[618]: 2026-12-01 14:46:39,824 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.927900] ashipaos cage[618]: 2026-12-01 14:46:39,825 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.928978] ashipaos cage[618]: 2026-12-01 14:46:39,826 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.929992] ashipaos cage[618]: 2026-12-01 14:46:39,827 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.930827] ashipaos cage[618]: 2026-12-01 14:46:39,828 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.931607] ashipaos cage[618]: 2026-12-01 14:46:39,829 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.932486] ashipaos cage[618]: 2026-12-01 14:46:39,830 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.933320] ashipaos cage[618]: 2026-12-01 14:46:39,831 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.934126] ashipaos cage[618]: 2026-12-01 14:46:39,831 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.934909] ashipaos cage[618]: 2026-12-01 14:46:39,832 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.935689] ashipaos cage[618]: 2026-12-01 14:46:39,833 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.936747] ashipaos cage[618]: 2026-12-01 14:46:39,834 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  550.937503] ashipaos cage[618]: 2026-12-01 14:46:39,835 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.938354] ashipaos cage[618]: 2026-12-01 14:46:39,836 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  550.939140] ashipaos cage[618]: 2026-12-01 14:46:39,836 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  550.939922] ashipaos cage[618]: 2026-12-01 14:46:39,837 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.190015] ashipaos cage[618]: 2026-12-01 14:46:40,087 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.191673] ashipaos cage[618]: 2026-12-01 14:46:40,088 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.191673] ashipaos cage[618]: 2026-12-01 14:46:40,089 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.192555] ashipaos cage[618]: 2026-12-01 14:46:40,090 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.193420] ashipaos cage[618]: 2026-12-01 14:46:40,091 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.194227] ashipaos cage[618]: 2026-12-01 14:46:40,092 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.195009] ashipaos cage[618]: 2026-12-01 14:46:40,092 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.195812] ashipaos cage[618]: 2026-12-01 14:46:40,093 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.196713] ashipaos cage[618]: 2026-12-01 14:46:40,094 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.197510] ashipaos cage[618]: 2026-12-01 14:46:40,095 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.198296] ashipaos cage[618]: 2026-12-01 14:46:40,096 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.199081] ashipaos cage[618]: 2026-12-01 14:46:40,096 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.199850] ashipaos cage[618]: 2026-12-01 14:46:40,097 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.200749] ashipaos cage[618]: 2026-12-01 14:46:40,098 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.201693] ashipaos cage[618]: 2026-12-01 14:46:40,099 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.202500] ashipaos cage[618]: 2026-12-01 14:46:40,100 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.337820] ashipaos cage[618]: 2026-12-01 14:46:40,235 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.338699] ashipaos cage[618]: 2026-12-01 14:46:40,236 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.339540] ashipaos cage[618]: 2026-12-01 14:46:40,237 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.341959] ashipaos cage[618]: 2026-12-01 14:46:40,238 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.341959] ashipaos cage[618]: 2026-12-01 14:46:40,239 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.342489] ashipaos cage[618]: 2026-12-01 14:46:40,240 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.343045] ashipaos cage[618]: 2026-12-01 14:46:40,240 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.343863] ashipaos cage[618]: 2026-12-01 14:46:40,241 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.453977] ashipaos cage[618]: 2026-12-01 14:46:40,351 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.454719] ashipaos cage[618]: 2026-12-01 14:46:40,352 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.455609] ashipaos cage[618]: 2026-12-01 14:46:40,353 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.457001] ashipaos cage[618]: 2026-12-01 14:46:40,354 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.457957] ashipaos cage[618]: 2026-12-01 14:46:40,355 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.458786] ashipaos cage[618]: 2026-12-01 14:46:40,356 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.459729] ashipaos cage[618]: 2026-12-01 14:46:40,357 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.461287] ashipaos cage[618]: 2026-12-01 14:46:40,359 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.569954] ashipaos cage[618]: 2026-12-01 14:46:40,467 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.570836] ashipaos cage[618]: 2026-12-01 14:46:40,468 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.571652] ashipaos cage[618]: 2026-12-01 14:46:40,469 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.573032] ashipaos cage[618]: 2026-12-01 14:46:40,470 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.573978] ashipaos cage[618]: 2026-12-01 14:46:40,471 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.574792] ashipaos cage[618]: 2026-12-01 14:46:40,472 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.575630] ashipaos cage[618]: 2026-12-01 14:46:40,473 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.577040] ashipaos cage[618]: 2026-12-01 14:46:40,474 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.649862] ashipaos cage[618]: 2026-12-01 14:46:40,547 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.650803] ashipaos cage[618]: 2026-12-01 14:46:40,548 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.651657] ashipaos cage[618]: 2026-12-01 14:46:40,549 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.653158] ashipaos cage[618]: 2026-12-01 14:46:40,550 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.654100] ashipaos cage[618]: 2026-12-01 14:46:40,551 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.654919] ashipaos cage[618]: 2026-12-01 14:46:40,552 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.655719] ashipaos cage[618]: 2026-12-01 14:46:40,553 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.657226] ashipaos cage[618]: 2026-12-01 14:46:40,554 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.797947] ashipaos cage[618]: 2026-12-01 14:46:40,695 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.798692] ashipaos cage[618]: 2026-12-01 14:46:40,696 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.799552] ashipaos cage[618]: 2026-12-01 14:46:40,697 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.800581] ashipaos cage[618]: 2026-12-01 14:46:40,698 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.857926] ashipaos cage[618]: 2026-12-01 14:46:40,755 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.858864] ashipaos cage[618]: 2026-12-01 14:46:40,756 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.859721] ashipaos cage[618]: 2026-12-01 14:46:40,757 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.861275] ashipaos cage[618]: 2026-12-01 14:46:40,758 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.862146] ashipaos cage[618]: 2026-12-01 14:46:40,759 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.862999] ashipaos cage[618]: 2026-12-01 14:46:40,760 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.863806] ashipaos cage[618]: 2026-12-01 14:46:40,761 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.864819] ashipaos cage[618]: 2026-12-01 14:46:40,762 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  551.865668] ashipaos cage[618]: 2026-12-01 14:46:40,763 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.866488] ashipaos cage[618]: 2026-12-01 14:46:40,764 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  551.867272] ashipaos cage[618]: 2026-12-01 14:46:40,765 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  551.868115] ashipaos cage[618]: 2026-12-01 14:46:40,765 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.025217] ashipaos cage[618]: 2026-12-01 14:46:40,920 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.025217] ashipaos cage[618]: 2026-12-01 14:46:40,921 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.025217] ashipaos cage[618]: 2026-12-01 14:46:40,922 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.025217] ashipaos cage[618]: 2026-12-01 14:46:40,923 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.078049] ashipaos cage[618]: 2026-12-01 14:46:40,975 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.078731] ashipaos cage[618]: 2026-12-01 14:46:40,976 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.079604] ashipaos cage[618]: 2026-12-01 14:46:40,977 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.081009] ashipaos cage[618]: 2026-12-01 14:46:40,978 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.081943] ashipaos cage[618]: 2026-12-01 14:46:40,979 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.082798] ashipaos cage[618]: 2026-12-01 14:46:40,980 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.083618] ashipaos cage[618]: 2026-12-01 14:46:40,981 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.085053] ashipaos cage[618]: 2026-12-01 14:46:40,982 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.153992] ashipaos cage[618]: 2026-12-01 14:46:41,051 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.154934] ashipaos cage[618]: 2026-12-01 14:46:41,052 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.155782] ashipaos cage[618]: 2026-12-01 14:46:41,053 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.156728] ashipaos cage[618]: 2026-12-01 14:46:41,054 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.269862] ashipaos cage[618]: 2026-12-01 14:46:41,167 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.271473] ashipaos cage[618]: 2026-12-01 14:46:41,168 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.271712] ashipaos cage[618]: 2026-12-01 14:46:41,169 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.272923] ashipaos cage[618]: 2026-12-01 14:46:41,170 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.273844] ashipaos cage[618]: 2026-12-01 14:46:41,171 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.274670] ashipaos cage[618]: 2026-12-01 14:46:41,172 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.275509] ashipaos cage[618]: 2026-12-01 14:46:41,173 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.276801] ashipaos cage[618]: 2026-12-01 14:46:41,174 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.337976] ashipaos cage[618]: 2026-12-01 14:46:41,235 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.338657] ashipaos cage[618]: 2026-12-01 14:46:41,236 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.339517] ashipaos cage[618]: 2026-12-01 14:46:41,237 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.340832] ashipaos cage[618]: 2026-12-01 14:46:41,238 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.341831] ashipaos cage[618]: 2026-12-01 14:46:41,239 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.342716] ashipaos cage[618]: 2026-12-01 14:46:41,240 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.343620] ashipaos cage[618]: 2026-12-01 14:46:41,241 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.344830] ashipaos cage[618]: 2026-12-01 14:46:41,242 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.517872] ashipaos cage[618]: 2026-12-01 14:46:41,415 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.518915] ashipaos cage[618]: 2026-12-01 14:46:41,416 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.519913] ashipaos cage[618]: 2026-12-01 14:46:41,417 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.521123] ashipaos cage[618]: 2026-12-01 14:46:41,418 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.561836] ashipaos cage[618]: 2026-12-01 14:46:41,459 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.562739] ashipaos cage[618]: 2026-12-01 14:46:41,460 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.563587] ashipaos cage[618]: 2026-12-01 14:46:41,461 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.565074] ashipaos cage[618]: 2026-12-01 14:46:41,462 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.566039] ashipaos cage[618]: 2026-12-01 14:46:41,463 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.566867] ashipaos cage[618]: 2026-12-01 14:46:41,464 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.567671] ashipaos cage[618]: 2026-12-01 14:46:41,465 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.568631] ashipaos cage[618]: 2026-12-01 14:46:41,466 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.569921] ashipaos cage[618]: 2026-12-01 14:46:41,467 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.570876] ashipaos cage[618]: 2026-12-01 14:46:41,468 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.571753] ashipaos cage[618]: 2026-12-01 14:46:41,469 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.572755] ashipaos cage[618]: 2026-12-01 14:46:41,470 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.777939] ashipaos cage[618]: 2026-12-01 14:46:41,675 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.778813] ashipaos cage[618]: 2026-12-01 14:46:41,676 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.779926] ashipaos cage[618]: 2026-12-01 14:46:41,677 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.781643] ashipaos cage[618]: 2026-12-01 14:46:41,679 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.782495] ashipaos cage[618]: 2026-12-01 14:46:41,680 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.783333] ashipaos cage[618]: 2026-12-01 14:46:41,681 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.784750] ashipaos cage[618]: 2026-12-01 14:46:41,681 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.785769] ashipaos cage[618]: 2026-12-01 14:46:41,683 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.809874] ashipaos cage[618]: 2026-12-01 14:46:41,707 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.810768] ashipaos cage[618]: 2026-12-01 14:46:41,708 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.811582] ashipaos cage[618]: 2026-12-01 14:46:41,709 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.813083] ashipaos cage[618]: 2026-12-01 14:46:41,710 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  552.814075] ashipaos cage[618]: 2026-12-01 14:46:41,711 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.814898] ashipaos cage[618]: 2026-12-01 14:46:41,712 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  552.815727] ashipaos cage[618]: 2026-12-01 14:46:41,713 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  552.817321] ashipaos cage[618]: 2026-12-01 14:46:41,715 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  553.062093] ashipaos cage[618]: 2026-12-01 14:46:41,959 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.062835] ashipaos cage[618]: 2026-12-01 14:46:41,960 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.063715] ashipaos cage[618]: 2026-12-01 14:46:41,961 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  553.064639] ashipaos cage[618]: 2026-12-01 14:46:41,962 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  553.065501] ashipaos cage[618]: 2026-12-01 14:46:41,963 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.066309] ashipaos cage[618]: 2026-12-01 14:46:41,964 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.067095] ashipaos cage[618]: 2026-12-01 14:46:41,964 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  553.067890] ashipaos cage[618]: 2026-12-01 14:46:41,965 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  553.069598] ashipaos cage[618]: 2026-12-01 14:46:41,967 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.070498] ashipaos cage[618]: 2026-12-01 14:46:41,968 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.071324] ashipaos cage[618]: 2026-12-01 14:46:41,969 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  553.072773] ashipaos cage[618]: 2026-12-01 14:46:41,969 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  553.897891] ashipaos cage[618]: 2026-12-01 14:46:42,795 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.899582] ashipaos cage[618]: 2026-12-01 14:46:42,796 [   ERROR] mpv: ffmpeg/video: h264: non-existing PPS 0 referenced
+[  553.899582] ashipaos cage[618]: 2026-12-01 14:46:42,797 [   ERROR] mpv: ffmpeg/video: h264: decode_slice_header error
+[  553.901028] ashipaos cage[618]: 2026-12-01 14:46:42,798 [   ERROR] mpv: ffmpeg/video: h264: no frame!
+[  554.082693] ashipaos cage[618]: 2026-12-01 14:46:42,980 [    INFO] mpv: cplayer: ● Video  --vid=1               (h264 1280x720 50 fps)
+[  554.083582] ashipaos cage[618]: 2026-12-01 14:46:42,981 [    INFO] mpv: cplayer: ● Audio  --aid=1  --alang=eng  (aac 2ch 48000 Hz 196 kbps)
+[  554.183161] ashipaos cage[618]: 2026-12-01 14:46:43,080 [    INFO] player: Finished waiting for media duration.
+[  554.192377] ashipaos cage[618]: 2026-12-01 14:46:43,090 [   ERROR] mpv: ao/alsa: Unable to set hw-parameters: Invalid argument
+[  554.193377] ashipaos cage[618]: 2026-12-01 14:46:43,091 [ WARNING] mpv: ao/alsa: Attempting to work around even more ALSA bugs...
+[  554.194240] ashipaos cage[618]: 2026-12-01 14:46:43,092 [   ERROR] mpv: ao/alsa: Unable to set hw-parameters: Invalid argument
+[  554.195255] ashipaos cage[618]: 2026-12-01 14:46:43,093 [   ERROR] mpv: ao: Failed to initialize audio driver 'alsa'
+[  554.196749] ashipaos cage[618]: 2026-12-01 14:46:43,094 [   ERROR] mpv: cplayer: Could not open/initialize audio device -> no sound.
+[  554.198340] ashipaos cage[618]: 2026-12-01 14:46:43,095 [    INFO] mpv: cplayer: Audio: no audio
+[  554.201391] ashipaos cage[618]: 2026-12-01 14:46:43,099 [    INFO] player: PlayerManager::play selecting subtitle stream (none)
+[  554.202593] ashipaos cage[618]: 2026-12-01 14:46:43,100 [    INFO] mpv: cplayer: Track switched:
+[  554.203776] ashipaos cage[618]: 2026-12-01 14:46:43,101 [    INFO] mpv: cplayer:  ● Video  --vid=1               (h264 1280x720 50 fps)
+[  554.204887] ashipaos cage[618]: 2026-12-01 14:46:43,102 [    INFO] mpv: cplayer:  ○ Audio  --aid=1  --alang=eng  (aac [LC] 2ch 48000 Hz 196 kbps)
+[  554.327523] ashipaos cage[618]: 2026-12-01 14:46:43,225 [    INFO] mpv: vd: Using hardware decoding (v4l2m2m-copy).
+[  554.329657] ashipaos cage[618]: 2026-12-01 14:46:43,227 [    INFO] mpv: cplayer: VO: [gpu] 1280x720 nv12
+[  557.257614] ashipaos cage[618]: 2026-12-01 14:46:46,155 [    INFO] trickplay: Collecting trickplay images...
+[  557.553032] ashipaos cage[618]: 2026-12-01 14:46:46,450 [ WARNING] trickplay: No trickplay data available
+[  557.553627] ashipaos cage[618]: 2026-12-01 14:46:46,451 [    INFO] trickplay: No chapters available
+[  569.225404] ashipaos cage[618]: 2026-12-01 14:46:58,122 [    INFO] player: stop_to_browser: stopping playback, keeping the window
+[  569.227910] ashipaos cage[618]: 2026-12-01 14:46:58,124 [    INFO] player: PlayerManager::stop stopping playback of <jellyfin_mpv_shim.media.Video object at 0xffff58260a50>
+[  569.235328] ashipaos cage[618]: 2026-12-01 14:46:58,132 [    INFO] window: browse=on (alive=1 video=0 loading=0 mpvtk=1 bg=0) <- jellyfin_mpv_shim.mpvtk_browser.gateway.playback.on_browse_enter:29
+[  569.253195] ashipaos cage[618]: 2026-12-01 14:46:58,150 [    INFO] window: colorspace hint parked at no (was False) <- jellyfin_mpv_shim.player_window.set_browse_window:739
+[  569.280867] ashipaos cage[618]: 2026-12-01 14:46:58,177 [    INFO] window: browse=on (alive=1 video=0 loading=0 mpvtk=1 bg=1) <- jellyfin_mpv_shim.player.stop_to_browser:4112
+[  569.363014] ashipaos cage[618]: 2026-12-01 14:46:58,260 [    INFO] mpv: thumbfast: Clearing trickplay.
+[  569.907713] ashipaos cage[618]: 2026-12-01 14:46:58,805 [    INFO] window: browse=on (alive=1 video=0 loading=0 mpvtk=1 bg=1) <- jellyfin_mpv_shim.mpvtk_browser.gateway.playback.on_browse_enter:29
+[  588.785610] ashipaos cage[618]: 2026-12-01 14:47:17,683 [    INFO] media: Bandwidth: local=False, bitrate=None, force=False
+[  589.391802] ashipaos cage[618]: 2026-12-01 14:47:18,289 [    INFO] media: Using direct url.
+[  589.396291] ashipaos cage[618]: 2026-12-01 14:47:18,293 [    INFO] window: colorspace hint restored to False <- jellyfin_mpv_shim.player._play_media:3096
+[  589.400068] ashipaos cage[618]: 2026-12-01 14:47:18,297 [    INFO] mpv: thumbfast: Clearing trickplay.
+[  596.197782] ashipaos cage[618]: 2026-12-01 14:47:25,095 [    INFO] mpv: cplayer: ● Video  --vid=1               (h264 1920x1080 50 fps)
+[  596.199621] ashipaos cage[618]: 2026-12-01 14:47:25,096 [    INFO] mpv: cplayer: ● Audio  --aid=1  --alang=eng  (aac 2ch 48000 Hz)
+[  596.368883] ashipaos cage[618]: 2026-12-01 14:47:25,265 [    INFO] player: Finished waiting for media duration.
+[  596.374464] ashipaos cage[618]: 2026-12-01 14:47:25,272 [   ERROR] mpv: ao/alsa: Unable to set hw-parameters: Invalid argument
+[  596.375449] ashipaos cage[618]: 2026-12-01 14:47:25,273 [ WARNING] mpv: ao/alsa: Attempting to work around even more ALSA bugs...
+[  596.380388] ashipaos cage[618]: 2026-12-01 14:47:25,278 [   ERROR] mpv: ao/alsa: Unable to set hw-parameters: Invalid argument
+[  596.381730] ashipaos cage[618]: 2026-12-01 14:47:25,279 [   ERROR] mpv: ao: Failed to initialize audio driver 'alsa'
+[  596.382987] ashipaos cage[618]: 2026-12-01 14:47:25,280 [   ERROR] mpv: cplayer: Could not open/initialize audio device -> no sound.
+[  596.383654] ashipaos cage[618]: 2026-12-01 14:47:25,281 [    INFO] mpv: cplayer: Audio: no audio
+[  596.387920] ashipaos cage[618]: 2026-12-01 14:47:25,285 [    INFO] player: PlayerManager::play selecting subtitle stream (none)
+[  596.503643] ashipaos cage[618]: 2026-12-01 14:47:25,401 [    INFO] mpv: vd: Using hardware decoding (v4l2m2m-copy).
+[  596.505613] ashipaos cage[618]: 2026-12-01 14:47:25,403 [    INFO] mpv: cplayer: VO: [gpu] 1920x1080 nv12
+[  599.455826] ashipaos cage[618]: 2026-12-01 14:47:28,353 [    INFO] trickplay: Collecting trickplay images...
+[  600.291655] ashipaos cage[618]: 2026-12-01 14:47:29,189 [ WARNING] trickplay: No trickplay data available
+[  600.292216] ashipaos cage[618]: 2026-12-01 14:47:29,189 [    INFO] trickplay: No chapters available
+[  606.237060] ashipaos cage[618]: 2026-12-01 14:47:35,134 [ WARNING] mpv: ffmpeg/demuxer: mpegts: Packet corrupt (stream = 0, dts = 1680258600).
+[  606.239141] ashipaos cage[618]: 2026-12-01 14:47:35,135 [ WARNING] mpv: ffmpeg/demuxer: hls: Packet corrupt (stream = 0, dts = 1680256800).
+
+== jellyfin mpv shim config ==
+total 52
+drwx------ 7 ashipa ashipa 4096 Dec  1 14:43 .
+drwxr-xr-x 4 root   root   4096 Dec  1 14:35 ..
+drwx------ 7 ashipa ashipa 4096 Dec  1 14:35 cache
+-rw-r--r-- 1 ashipa ashipa 6100 Dec  1 14:43 conf.json
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 14:35 fonts
+-rw-r--r-- 1 ashipa ashipa    0 Dec  1 14:35 input.conf
+-rw------- 1 ashipa ashipa   39 Dec  1 14:35 instance.lock
+-rw------- 1 ashipa ashipa    0 Dec  1 14:35 instance.lock.guard
+-rw------- 1 ashipa ashipa  984 Dec  1 14:35 mpv.conf
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 14:35 offline
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 14:35 scripts
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  1 14:35 themes
+-rw------- 1 ashipa ashipa 1289 Dec  1 14:39 users.json
+-rw------- 1 ashipa ashipa 1289 Dec  1 14:39 users.json.bak
+
+== clock ==
+               Local time: Tue 2026-12-01 14:47:48 UTC
+           Universal time: Tue 2026-12-01 14:47:48 UTC
+                 RTC time: Tue 2026-12-01 14:47:48
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+== IR remote ==
+Found /sys/class/rc/rc1/ with:
+	Name: meson_g12a_ao_cec
+	Driver: cec
+	Default keymap: rc-cec
+	Input device: /dev/input/event9
+	Supported kernel protocols: cec 
+	Enabled kernel protocols: cec 
+	bus: 30, vendor/product: 0000:0000, version: 0x0001
+	Repeat delay: 0 ms, repeat period: 125 ms
+Found /sys/class/rc/rc0/ with:
+	Name: meson-ir
+	Driver: meson-ir
+	Default keymap: rc-empty
+	Input device: /dev/input/event8
+	LIRC device: /dev/lirc0
+	Attached BPF protocols: Operation not supported
+	Supported kernel protocols: lirc rc-5 rc-5-sz jvc sony nec sanyo mce_kbd rc-6 sharp xmp imon 
+	Enabled kernel protocols: lirc nec 
+	bus: 25, vendor/product: 0000:0000, version: 0x0000
+	Repeat delay: 500 ms, repeat period: 125 ms
+
+== IR remote: decoded presses this boot (scancode -> keycode) ==
+Dec 01 14:35:17 ashipaos systemd[1]: Started ashipaos-ir-log.service - AshipaOS: log decoded IR remote presses for diagnostics.
+
+== display/input/audio devices ==
+/dev/dri:
+total 0
+drwxr-xr-x 2 root root        100 Dec  1 14:35 by-path
+crw-rw---- 1 root video  226,   0 Dec  1 14:35 card0
+crw-rw---- 1 root video  226,   1 Dec  1 14:35 card1
+crw-rw---- 1 root render 226, 128 Dec  1 14:35 renderD128
+
+/dev/input:
+total 0
+drwxr-xr-x 2 root root     200 Dec  1 14:35 by-id
+drwxr-xr-x 2 root root     400 Dec  1 14:35 by-path
+crw-rw---- 1 root input 13, 64 Dec  1 14:35 event0
+crw-rw---- 1 root input 13, 65 Dec  1 14:35 event1
+crw-rw---- 1 root input 13, 66 Dec  1 14:35 event2
+crw-rw---- 1 root input 13, 67 Dec  1 14:35 event3
+crw-rw---- 1 root input 13, 68 Dec  1 14:35 event4
+crw-rw---- 1 root input 13, 69 Dec  1 14:35 event5
+crw-rw---- 1 root input 13, 70 Dec  1 14:35 event6
+crw-rw---- 1 root input 13, 71 Dec  1 14:35 event7
+crw-rw---- 1 root input 13, 72 Dec  1 14:35 event8
+crw-rw---- 1 root input 13, 73 Dec  1 14:35 event9
+crw-rw---- 1 root input 13, 63 Dec  1 14:35 mice
+crw-rw---- 1 root input 13, 32 Dec  1 14:35 mouse0
+
+/dev/snd:
+total 0
+drwxr-xr-x 2 root root       60 Dec  1 14:35 by-path
+crw-rw---- 1 root audio 116,  5 Dec  1 14:35 controlC0
+crw-rw---- 1 root audio 116,  2 Dec  1 14:35 pcmC0D0p
+crw-rw---- 1 root audio 116,  3 Dec  1 14:35 pcmC0D1p
+crw-rw---- 1 root audio 116,  4 Dec  1 14:35 pcmC0D2p
+crw-rw---- 1 root audio 116,  1 Dec  1 14:35 seq
+crw-rw---- 1 root audio 116, 33 Dec  1 14:35 timer
+
+== ALSA cards (/etc/asound.conf routes to card A95XF3AIR by name) ==
+ 0 [A95XF3AIR      ]: axg-sound-card - A95XF3-AIR
+                      A95XF3-AIR
+**** List of PLAYBACK Hardware Devices ****
+card 0: A95XF3AIR [A95XF3-AIR], device 0: fe.dai-link-0 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: A95XF3AIR [A95XF3-AIR], device 1: fe.dai-link-1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: A95XF3AIR [A95XF3-AIR], device 2: fe.dai-link-2 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+== ALSA named devices (iec958/spdif here would mean the card exposes compressed passthrough) ==
+null
+    Discard all samples (playback) or generate zero samples (capture)
+default
+hw:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+hw:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+hw:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+plughw:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+plughw:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+plughw:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+sysdefault:CARD=A95XF3AIR
+    A95XF3-AIR, 
+    Default Audio Device
+dmix:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Direct sample mixing device
+dmix:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Direct sample mixing device
+dmix:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Direct sample mixing device
+
+== ALSA mixer controls on card A95XF3AIR (DPCM front-end/back-end routing lives here, not in aplay -l; a backend route disabled/off here would explain audio failing with no error from mpv itself) ==
+numid=13,iface=MIXER,name='FRDDR_A SINK 1 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=14,iface=MIXER,name='FRDDR_A SINK 2 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=15,iface=MIXER,name='FRDDR_A SINK 3 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=10,iface=MIXER,name='FRDDR_A SRC 1 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=11,iface=MIXER,name='FRDDR_A SRC 2 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=12,iface=MIXER,name='FRDDR_A SRC 3 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=19,iface=MIXER,name='FRDDR_B SINK 1 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=20,iface=MIXER,name='FRDDR_B SINK 2 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=21,iface=MIXER,name='FRDDR_B SINK 3 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=16,iface=MIXER,name='FRDDR_B SRC 1 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=17,iface=MIXER,name='FRDDR_B SRC 2 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=18,iface=MIXER,name='FRDDR_B SRC 3 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=25,iface=MIXER,name='FRDDR_C SINK 1 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=26,iface=MIXER,name='FRDDR_C SINK 2 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=27,iface=MIXER,name='FRDDR_C SINK 3 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=22,iface=MIXER,name='FRDDR_C SRC 1 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=23,iface=MIXER,name='FRDDR_C SRC 2 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=24,iface=MIXER,name='FRDDR_C SRC 3 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=5,iface=MIXER,name='TDMOUT_B Gain Enable Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1,iface=MIXER,name='TDMOUT_B Lane 0 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=2,iface=MIXER,name='TDMOUT_B Lane 1 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=3,iface=MIXER,name='TDMOUT_B Lane 2 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=4,iface=MIXER,name='TDMOUT_B Lane 3 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=31,iface=MIXER,name='TDMOUT_B SRC SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'IN 0'
+  ; Item #1 'IN 1'
+  ; Item #2 'IN 2'
+  ; Item #3 'IN 3'
+  ; Item #4 'IN 4'
+  : values=0
+numid=28,iface=MIXER,name='TOHDMITX I2S SRC'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'I2S A'
+  ; Item #1 'I2S B'
+  ; Item #2 'I2S C'
+  : values=0
+numid=30,iface=MIXER,name='TOHDMITX SPDIF SRC'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'SPDIF A'
+  ; Item #1 'SPDIF B'
+  : values=0
+numid=29,iface=MIXER,name='TOHDMITX Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=9,iface=PCM,name='ELD',device=5
+  ; type=BYTES,access=r--v----,values=128
+  : values=0x10,0x00,0x07,0x00,0x67,0x12,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x22,0xf0,0x89,0x28,0x48,0x50,0x20,0x32,0x30,0x31,0x30,0x09,0x07,0x07,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=8,iface=PCM,name='IEC958 Playback Default',device=5
+  ; type=IEC958,access=rw------,values=1
+  : values=[AES0=0x04 AES1=0x00 AES2=0x00 AES3=0x01]
+numid=7,iface=PCM,name='IEC958 Playback Mask',device=5
+  ; type=IEC958,access=r-------,values=1
+  : values=[AES0=0xff AES1=0xff AES2=0xff AES3=0xff]
+numid=6,iface=PCM,name='Playback Channel Map',device=5
+  ; type=INTEGER,access=r--v-R--,values=8,min=0,max=36,step=0
+  : values=0,0,0,0,0,0,0,0
+  | container
+    | chmap-fixed=FL,FR
+
+== hardware video decode (v4l2m2m for mpv's hwdec) ==
+crw-rw---- 1 root video 81, 0 Dec  1 14:35 /dev/video0
+
+== USB devices and storage (a drive plugged in after this report last wrote won't appear here) ==
+1-1: NOVATEK USB Keyboard (idVendor=0461 idProduct=0010)
+1-2: Microsoft Microsoft® Nano Transceiver v1.0 (idVendor=045e idProduct=07b2)
+usb1: Linux 6.12.107+deb13-arm64 xhci-hcd xHCI Host Controller (idVendor=1d6b idProduct=0002)
+usb2: Linux 6.12.107+deb13-arm64 xhci-hcd xHCI Host Controller (idVendor=1d6b idProduct=0003)
+NAME          SIZE FSTYPE LABEL    MOUNTPOINT
+mmcblk0      29.1G                 
+├─mmcblk0p1   256M vfat   A95XBOOT /boot/firmware
+├─mmcblk0p2     2G ext4   RootFS-A /
+├─mmcblk0p3     2G ext4   RootFS-B 
+└─mmcblk0p4  24.9G ext4   STORAGE  /storage
+mmcblk1      57.9G                 
+mmcblk1boot0    4M                 
+mmcblk1boot1    4M                 
+
+== network ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+end0             DOWN           
+wlan0            UP             192.168.1.4/24 metric 1024 fe80::42aa:56ff:fe2b:da90/64 
+IDX LINK  TYPE     OPERATIONAL SETUP
+  1 lo    loopback carrier     unmanaged
+  2 end0  ether    no-carrier  configuring
+  3 wlan0 wlan     routable    configured
+
+3 links listed.
+
+== wi-fi ==
+sdio mmc2:0001:1: vendor=0x024c device=0xc822 class=0x07
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[   10.264611] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   14.838833] rtw_8822cs mmc2:0001:1: WOW Firmware version 9.9.4, H2C version 15
+[   14.855128] rtw_8822cs mmc2:0001:1: Firmware version 9.9.15, H2C version 15
+[   19.009966] wlan0: No basic rates, using min rate instead
+[   19.840097] wlan0: authenticate with 78:91:e9:07:46:8d (local address=40:aa:56:2b:da:90)
+[   20.248130] wlan0: send auth to 78:91:e9:07:46:8d (try 1/3)
+[   20.802492] wlan0: send auth to 78:91:e9:07:46:8d (try 2/3)
+[   20.820532] wlan0: authenticated
+[   20.824175] wlan0: associate with 78:91:e9:07:46:8d (try 1/3)
+[   20.840709] wlan0: RX AssocResp from 78:91:e9:07:46:8d (capab=0x411 status=0 aid=2)
+[   20.842755] wlan0: No basic rates, using min rate instead
+[   20.863658] wlan0: associated
+[  225.855807] firmware failed to ack driver for entering Deep Power mode
+iwd networks configured: 2
+                            Devices in Station Mode[1;90m                            [0m
+[90m--------------------------------------------------------------------------------
+[0m[1;90m  Name                  State            Scanning
+[0m[90m--------------------------------------------------------------------------------
+[0m  wlan0                 connected                  
+
+Dec 01 14:35:18 ashipaos systemd[1]: Starting iwd.service - Wireless service...
+Dec 01 14:35:19 ashipaos iwd[497]: Wireless daemon version 3.8
+Dec 01 14:35:19 ashipaos iwd[497]: Loaded configuration from /etc/iwd/main.conf
+Dec 01 14:35:19 ashipaos systemd[1]: Started iwd.service - Wireless service.
+Dec 01 14:35:19 ashipaos iwd[497]: station: Network configuration is disabled.
+Dec 01 14:35:19 ashipaos iwd[497]: Wiphy: 0, Name: phy0
+Dec 01 14:35:19 ashipaos iwd[497]:         Permanent Address: 40:aa:56:2b:da:90
+Dec 01 14:35:19 ashipaos iwd[497]:         2.4GHz Band:
+Dec 01 14:35:19 ashipaos iwd[497]:                 Bitrates (non-HT):
+Dec 01 14:35:19 ashipaos iwd[497]:                          1.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                          2.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                          5.5 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         11.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                          6.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                          9.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         12.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         18.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         24.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         36.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         48.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         54.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                 HT Capabilities:
+Dec 01 14:35:19 ashipaos iwd[497]:                         HT40
+Dec 01 14:35:19 ashipaos iwd[497]:                         Short GI for 20Mhz
+Dec 01 14:35:19 ashipaos iwd[497]:                         Short GI for 40Mhz
+Dec 01 14:35:19 ashipaos iwd[497]:                 HT RX MCS indexes:
+Dec 01 14:35:19 ashipaos iwd[497]:                         0-15
+Dec 01 14:35:19 ashipaos iwd[497]:                         32
+Dec 01 14:35:19 ashipaos iwd[497]:         5GHz Band:
+Dec 01 14:35:19 ashipaos iwd[497]:                 Bitrates (non-HT):
+Dec 01 14:35:19 ashipaos iwd[497]:                          6.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                          9.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         12.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         18.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         24.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         36.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         48.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                         54.0 Mbps
+Dec 01 14:35:19 ashipaos iwd[497]:                 HT Capabilities:
+Dec 01 14:35:19 ashipaos iwd[497]:                         HT40
+Dec 01 14:35:19 ashipaos iwd[497]:                         Short GI for 20Mhz
+Dec 01 14:35:19 ashipaos iwd[497]:                         Short GI for 40Mhz
+Dec 01 14:35:19 ashipaos iwd[497]:                 HT RX MCS indexes:
+Dec 01 14:35:19 ashipaos iwd[497]:                         0-15
+Dec 01 14:35:19 ashipaos iwd[497]:                         32
+Dec 01 14:35:19 ashipaos iwd[497]:                 VHT Capabilities:
+Dec 01 14:35:19 ashipaos iwd[497]:                         Short GI for 80Mhz
+Dec 01 14:35:19 ashipaos iwd[497]:                         Max RX MCS: 0-9 for NSS: 2
+Dec 01 14:35:19 ashipaos iwd[497]:                         Max TX MCS: 0-9 for NSS: 2
+Dec 01 14:35:19 ashipaos iwd[497]:         Ciphers: BIP-CMAC-256 BIP-GMAC-256 BIP-GMAC-128 CCMP-256
+Dec 01 14:35:19 ashipaos iwd[497]:                  GCMP-256 GCMP-128 BIP-CMAC-128 CCMP-128
+Dec 01 14:35:19 ashipaos iwd[497]:                  TKIP
+Dec 01 14:35:19 ashipaos iwd[497]:         Supported iftypes: station
+Dec 01 14:35:19 ashipaos iwd[497]:         Driver Flags: DefaultInterface
+Dec 01 14:35:19 ashipaos iwd[497]: Wiphy phy0 will only use the default interface
+Dec 01 14:35:19 ashipaos iwd[497]: event: state, old: disconnected, new: autoconnect_quick
+Dec 01 14:35:20 ashipaos iwd[497]: event: connect-info, ssid: NXNEW, bss: 78:91:e9:07:46:8d, signal: -63, load: 0/255
+Dec 01 14:35:20 ashipaos iwd[497]: event: state, old: autoconnect_quick, new: connecting (auto)
+Dec 01 14:35:22 ashipaos iwd[497]: hardware_rekey not supported
+Dec 01 14:35:22 ashipaos iwd[497]: event: state, old: connecting (auto), new: connected
+
+== journal warnings (this boot) ==
+Dec 01 14:35:12 ashipaos kernel: KASLR disabled due to lack of seed
+Dec 01 14:35:12 ashipaos kernel: dwc2 ff400000.usb: supply vusb_d not found, using dummy regulator
+Dec 01 14:35:12 ashipaos kernel: dwc2 ff400000.usb: supply vusb_a not found, using dummy regulator
+Dec 01 14:35:13 ashipaos systemd-journald[277]: File /var/log/journal/7c5ad897483847ecb8963840a26efdcf/system.journal corrupted or uncleanly shut down, renaming and replacing.
+Dec 01 14:35:13 ashipaos systemd-udevd[325]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 01 14:35:13 ashipaos systemd-udevd[325]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.
+Dec 01 14:35:13 ashipaos systemd-udevd[325]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 01 14:35:13 ashipaos systemd-udevd[325]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.
+Dec 01 14:35:15 ashipaos kernel: meson-pwm ff802000.pwm: using obsolete compatible, please consider updating dt
+Dec 01 14:35:15 ashipaos kernel: meson-gx-mmc ffe03000.mmc: card claims to support voltages below defined range
+Dec 01 14:35:15 ashipaos kernel: debugfs: Directory 'ff800280.cec' with parent 'regmap' already present!
+Dec 01 14:35:15 ashipaos kernel: meson-drm ff900000.vpu: DSI transceiver device is disabled
+Dec 01 14:35:15 ashipaos kernel: panfrost ffe40000.gpu: error -ENODEV: _opp_set_regulators: no regulator (mali) found
+Dec 01 14:35:15 ashipaos kernel: meson_vdec: module is from the staging directory, the quality is unknown, you have been warned.
+Dec 01 14:35:16 ashipaos kernel: FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 01 14:35:16 ashipaos (udev-worker)[357]: controlC0: Process '/usr/sbin/alsactl -E HOME=/run/alsa -E XDG_RUNTIME_DIR=/run/alsa/runtime restore 0' failed with exit code 99.
+Dec 01 14:35:22 ashipaos kernel: rtw_8822cs mmc2:0001:1: failed to send h2c command
+Dec 01 14:40:16 ashipaos kernel:  fe.dai-link-0: ASoC: no backend DAIs enabled for fe.dai-link-0, possibly missing ALSA mixer-based routing or UCM profile
+Dec 01 14:41:08 ashipaos python3[618]: pw.conf: can't load config client.conf: No such file or directory
+Dec 01 14:41:08 ashipaos python3[618]: pw.conf: can't load config client.conf: No such file or directory
+Dec 01 14:41:14 ashipaos kernel: ------------[ cut here ]------------
+Dec 01 14:41:14 ashipaos kernel: firmware failed to ack driver for entering Deep Power mode
+Dec 01 14:41:14 ashipaos kernel: WARNING: CPU: 0 PID: 40 at drivers/net/wireless/realtek/rtw88/ps.c:105 rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 01 14:41:15 ashipaos kernel: Modules linked in: aes_ce_ccm algif_aead des_generic libdes algif_skcipher md4 algif_hash af_alg binfmt_misc rtw88_8822cs rtw88_8822c rtw88_sdio rtw88_core mac80211 ir_nec_decoder libarc4 snd_soc_hdmi_codec aes_ce_blk dw_hdmi_i2s_audio aes_ce_cipher crct10dif_ce polyval_ce polyval_generic snd_soc_meson_axg_sound_card ghash_ce snd_soc_meson_g12a_tohdmitx snd_soc_meson_axg_tdm_interface snd_soc_meson_card_utils gf128mul snd_soc_meson_axg_tdmout snd_soc_meson_axg_frddr meson_vdec(C) snd_soc_meson_axg_fifo panfrost snd_soc_meson_codec_glue snd_soc_meson_axg_tdm_formatter sha2_ce snd_soc_core sha256_arm64 videobuf2_dma_contig gpu_sched v4l2_mem2mem sha1_ce drm_shmem_helper videobuf2_memops meson_saradc meson_drm snd_compress videobuf2_v4l2 nls_ascii meson_dw_hdmi snd_pcm_dmaengine ao_cec_g12a nls_cp437 videodev dw_hdmi snd_pcm industrialio vfat cec snd_timer drm_display_helper pwm_meson drm_dma_helper videobuf2_common fat snd mc meson_ir display_connector rc_core meson_rng drm_kms_helper soundcore cpufreq_dt
+Dec 01 14:41:15 ashipaos kernel:  joydev evdev cfg80211 rfkill drm pkcs8_key_parser efi_pstore configfs nfnetlink ip_tables x_tables autofs4 hid_generic usbhid hid ext4 mbcache jbd2 crc32c_generic xhci_plat_hcd xhci_hcd dwc2 dwc3 meson_gxl udc_core smsc dwmac_generic crc16 usbcore ulpi dwmac_meson8b stmmac_platform stmmac pcs_xpcs phylink mdio_mux_meson_g12a dwc3_meson_g12a axg_audio mdio_devres usb_common mdio_mux reset_meson_audio_arb sclk_div of_mdio clk_phase meson_canvas fixed_phy rtc_meson_vrtc meson_gxbb_wdt meson_gx_mmc fwnode_mdio libphy clk_pwm nvmem_meson_efuse pwm_regulator fixed
+Dec 01 14:41:15 ashipaos kernel: CPU: 0 UID: 0 PID: 40 Comm: kworker/u16:3 Tainted: G         C         6.12.107+deb13-arm64 #1  Debian 6.12.107-1
+Dec 01 14:41:15 ashipaos kernel: Tainted: [C]=CRAP
+Dec 01 14:41:15 ashipaos kernel: Hardware name: Shenzhen CYX Industrial Co., Ltd A95XF3-AIR (DT)
+Dec 01 14:41:15 ashipaos kernel: Workqueue: phy0 rtw_watch_dog_work [rtw88_core]
+Dec 01 14:41:15 ashipaos kernel: pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+Dec 01 14:41:15 ashipaos kernel: pc : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 01 14:41:15 ashipaos kernel: lr : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 01 14:41:15 ashipaos kernel: sp : ffff80008266bcb0
+Dec 01 14:41:15 ashipaos kernel: x29: ffff80008266bcb0 x28: ffff00000038dd80 x27: 0000000000000000
+Dec 01 14:41:15 ashipaos kernel: x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+Dec 01 14:41:15 ashipaos kernel: x23: 0000000000000001 x22: 0000000000000001 x21: 0000000000000000
+Dec 01 14:41:15 ashipaos kernel: x20: 0000000000000000 x19: ffff00003fae2020 x18: 0000000000000006
+Dec 01 14:41:15 ashipaos kernel: x17: ffff0000002b30c0 x16: 0000000000000fa5 x15: ffff80008266b86f
+Dec 01 14:41:15 ashipaos kernel: x14: 0000000000000000 x13: 65646f6d20726577 x12: ffff8000820c2070
+Dec 01 14:41:15 ashipaos kernel: x11: ffff80008206a0c8 x10: ffff8000820c20c8 x9 : ffff800080268310
+Dec 01 14:41:15 ashipaos kernel: x8 : 0000000000000001 x7 : 0000000000017fe8 x6 : c0000000ffffefff
+Dec 01 14:41:15 ashipaos kernel: x5 : ffff0000e476d488 x4 : 0000000000000000 x3 : 0000000000000000
+Dec 01 14:41:15 ashipaos kernel: x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0000003c2500
+Dec 01 14:41:15 ashipaos kernel: Call trace:
+Dec 01 14:41:15 ashipaos kernel:  rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 01 14:41:15 ashipaos kernel:  rtw_sdio_deep_ps+0x98/0xe0 [rtw88_sdio]
+Dec 01 14:41:15 ashipaos kernel:  rtw_enter_lps+0xf4/0x140 [rtw88_core]
+Dec 01 14:41:15 ashipaos kernel:  rtw_watch_dog_work+0x29c/0x2b8 [rtw88_core]
+Dec 01 14:41:15 ashipaos kernel:  process_one_work+0x178/0x3e0
+Dec 01 14:41:15 ashipaos kernel:  worker_thread+0x1b8/0x3a0
+Dec 01 14:41:15 ashipaos kernel:  kthread+0xe8/0xf8
+Dec 01 14:41:15 ashipaos kernel:  ret_from_fork+0x10/0x20
+Dec 01 14:41:15 ashipaos kernel: ---[ end trace 0000000000000000 ]---
+
+== kernel log (tail) ==
+[    0.959428] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.963528] Serial: AMBA driver
+[    0.964826] ff803000.serial: ttyAML0 at MMIO 0xff803000 (irq = 14, base_baud = 1500000) is a meson_uart
+[    0.964890] printk: legacy console [ttyAML0] enabled
+[    2.150264] msm_serial: driver initialized
+[    2.153575] SuperH (H)SCI(F) driver initialized
+[    2.162958] mousedev: PS/2 mouse device common for all mice
+[    2.169418] meson-sm: secure-monitor enabled
+[    2.174522] NET: Registered PF_INET6 protocol family
+[    2.201796] Segment Routing with IPv6
+[    2.201948] In-situ OAM (IOAM) with IPv6
+[    2.203871] mip6: Mobile IPv6
+[    2.206807] NET: Registered PF_PACKET protocol family
+[    2.211925] mpls_gso: MPLS GSO support
+[    2.226953] registered taskstats version 1
+[    2.227431] Loading compiled-in X.509 certificates
+[    2.335302] Loaded X.509 cert 'Build time autogenerated kernel key: 3ab51d028bcd3a6bc9dcb3bd39fe728d90affb15'
+[    2.351563] Demotion targets for Node 0: null
+[    2.352293] Key type .fscrypt registered
+[    2.354208] Key type fscrypt-provisioning registered
+[    2.482163] Key type encrypted registered
+[    2.482232] AppArmor: AppArmor sha256 policy hashing enabled
+[    2.486267] ima: No TPM chip found, activating TPM-bypass!
+[    2.491681] ima: Allocated hash algorithm: sha256
+[    2.496398] ima: No architecture policies found
+[    2.500970] evm: Initialising EVM extended attributes:
+[    2.505971] evm: security.selinux
+[    2.509262] evm: security.SMACK64 (disabled)
+[    2.513508] evm: security.SMACK64EXEC (disabled)
+[    2.518102] evm: security.SMACK64TRANSMUTE (disabled)
+[    2.523127] evm: security.SMACK64MMAP (disabled)
+[    2.527721] evm: security.apparmor
+[    2.531100] evm: security.ima
+[    2.534050] evm: security.capability
+[    2.537601] evm: HMAC attrs: 0x1
+[    2.640380] clk: Disabling unused clocks
+[    2.640672] PM: genpd: Disabling unused power domains
+[    2.675399] Freeing unused kernel memory: 3136K
+[    2.734681] Checked W+X mappings: passed, no W+X pages found
+[    2.734763] Run /init as init process
+[    2.738384]   with arguments:
+[    2.738395]     /init
+[    2.738403]   with environment:
+[    2.738410]     HOME=/
+[    2.738417]     TERM=linux
+[    4.152506] meson-gx-mmc ffe05000.mmc: Got CD GPIO
+[    4.154099] meson-gx-mmc ffe07000.mmc: allocated mmc-pwrseq
+[    4.183890] meson-vrtc ff8000a8.rtc: registered as rtc0
+[    4.183978] meson-vrtc ff8000a8.rtc: setting system clock to 1970-01-01T00:00:04 UTC (4)
+[    4.321621] dwc3-meson-g12a ffe09000.usb: USB2 ports: 2
+[    4.321685] dwc3-meson-g12a ffe09000.usb: USB3 ports: 1
+[    4.340957] mmc0: new high speed SDHC card at address 0001
+[    4.342357] mmcblk0: mmc0:0001 SD16G 29.1 GiB
+[    4.351404]  mmcblk0: p1 p2 p3 p4
+[    4.391897] mmc1: new HS200 MMC card at address 0001
+[    4.395789] mmcblk1: mmc1:0001 SGY3XD 57.9 GiB
+[    4.399799] mmcblk1boot0: mmc1:0001 SGY3XD 4.00 MiB
+[    4.404915] mmcblk1boot1: mmc1:0001 SGY3XD 4.00 MiB
+[    4.410273] mmcblk1rpmb: mmc1:0001 SGY3XD 4.00 MiB, chardev (238:0)
+[    4.512946] meson8b-dwmac ff3f0000.ethernet: IRQ eth_wake_irq not found
+[    4.513959] meson8b-dwmac ff3f0000.ethernet: IRQ sfty not found
+[    4.520015] meson8b-dwmac ff3f0000.ethernet: PTP uses main clock
+[    4.527194] meson8b-dwmac ff3f0000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[    4.533199] meson8b-dwmac ff3f0000.ethernet: 	DWMAC1000
+[    4.538198] meson8b-dwmac ff3f0000.ethernet: DMA HW capability register supported
+[    4.545621] meson8b-dwmac ff3f0000.ethernet: RX Checksum Offload Engine supported
+[    4.553166] meson8b-dwmac ff3f0000.ethernet: COE Type 2
+[    4.558265] meson8b-dwmac ff3f0000.ethernet: TX Checksum insertion supported
+[    4.565299] meson8b-dwmac ff3f0000.ethernet: Wake-Up On Lan supported
+[    4.572468] meson8b-dwmac ff3f0000.ethernet: Normal descriptors
+[    4.577622] meson8b-dwmac ff3f0000.ethernet: Ring mode enabled
+[    4.583412] meson8b-dwmac ff3f0000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    4.637455] usbcore: registered new interface driver usbfs
+[    4.637562] usbcore: registered new interface driver hub
+[    4.642817] usbcore: registered new device driver usb
+[    4.673136] meson8b-dwmac ff3f0000.ethernet end0: renamed from eth0
+[    4.765527] dwc2 ff400000.usb: supply vusb_d not found, using dummy regulator
+[    4.767306] dwc2 ff400000.usb: supply vusb_a not found, using dummy regulator
+[    4.774561] dwc2 ff400000.usb: EPs: 7, dedicated fifos, 712 entries in SPRAM
+[    4.893175] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    4.893271] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[    4.900882] xhci-hcd xhci-hcd.1.auto: hcc params 0x0228fe6c hci version 0x110 quirks 0x0000808000000010
+[    4.910147] xhci-hcd xhci-hcd.1.auto: irq 20, io mem 0xff500000
+[    4.916178] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    4.921439] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 2
+[    4.929058] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.0 SuperSpeed
+[    4.935747] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    4.943805] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.950990] usb usb1: Product: xHCI Host Controller
+[    4.955810] usb usb1: Manufacturer: Linux 6.12.107+deb13-arm64 xhci-hcd
+[    4.962402] usb usb1: SerialNumber: xhci-hcd.1.auto
+[    4.968159] hub 1-0:1.0: USB hub found
+[    4.971102] hub 1-0:1.0: 2 ports detected
+[    4.975764] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    4.983369] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[    4.991293] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.998456] usb usb2: Product: xHCI Host Controller
+[    5.003320] usb usb2: Manufacturer: Linux 6.12.107+deb13-arm64 xhci-hcd
+[    5.009887] usb usb2: SerialNumber: xhci-hcd.1.auto
+[    5.015629] hub 2-0:1.0: USB hub found
+[    5.018619] hub 2-0:1.0: 1 port detected
+[    5.249947] usb 1-1: new low-speed USB device number 2 using xhci-hcd
+[    5.401197] usb 1-1: New USB device found, idVendor=0461, idProduct=0010, bcdDevice= 1.04
+[    5.403770] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    5.410931] usb 1-1: Product: USB Keyboard
+[    5.414967] usb 1-1: Manufacturer: NOVATEK
+[    5.517582] hid: raw HID events driver (C) Jiri Kosina
+[    5.560270] usb 1-2: new full-speed USB device number 3 using xhci-hcd
+[    5.560355] usbcore: registered new interface driver usbhid
+[    5.566802] usbhid: USB HID core driver
+[    5.605960] input: NOVATEK USB Keyboard as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-1/1-1:1.0/0003:0461:0010.0001/input/input0
+[    5.703699] usb 1-2: New USB device found, idVendor=045e, idProduct=07b2, bcdDevice= 7.04
+[    5.706300] usb 1-2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    5.713390] usb 1-2: Product: Microsoft® Nano Transceiver v1.0
+[    5.719279] usb 1-2: Manufacturer: Microsoft
+[    5.728546] hid-generic 0003:0461:0010.0001: input,hidraw0: USB HID v1.10 Keyboard [NOVATEK USB Keyboard] on usb-xhci-hcd.1.auto-1/input0
+[    5.736634] input: NOVATEK USB Keyboard System Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-1/1-1:1.1/0003:0461:0010.0002/input/input1
+[    5.771726] input: Microsoft Microsoft® Nano Transceiver v1.0 as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.0/0003:045E:07B2.0003/input/input3
+[    5.804393] input: NOVATEK USB Keyboard Consumer Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-1/1-1:1.1/0003:0461:0010.0002/input/input2
+[    5.916538] hid-generic 0003:045E:07B2.0003: input,hidraw1: USB HID v1.11 Keyboard [Microsoft Microsoft® Nano Transceiver v1.0] on usb-xhci-hcd.1.auto-2/input0
+[    5.916738] hid-generic 0003:0461:0010.0002: input,hidraw2: USB HID v1.10 Device [NOVATEK USB Keyboard] on usb-xhci-hcd.1.auto-1/input1
+[    5.936858] input: Microsoft Microsoft® Nano Transceiver v1.0 Mouse as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.1/0003:045E:07B2.0004/input/input4
+[    5.954427] input: Microsoft Microsoft® Nano Transceiver v1.0 Consumer Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.1/0003:045E:07B2.0004/input/input5
+[    5.971689] hid-generic 0003:045E:07B2.0004: input,hidraw3: USB HID v1.11 Mouse [Microsoft Microsoft® Nano Transceiver v1.0] on usb-xhci-hcd.1.auto-2/input1
+[    5.995787] input: Microsoft Microsoft® Nano Transceiver v1.0 Consumer Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.2/0003:045E:07B2.0005/input/input6
+[    6.060510] input: Microsoft Microsoft® Nano Transceiver v1.0 System Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.2/0003:045E:07B2.0005/input/input8
+[    6.072812] hid-generic 0003:045E:07B2.0005: input,hiddev0,hidraw4: USB HID v1.11 Device [Microsoft Microsoft® Nano Transceiver v1.0] on usb-xhci-hcd.1.auto-2/input2
+[    6.839275] EXT4-fs (mmcblk0p2): recovery complete
+[    6.840997] EXT4-fs (mmcblk0p2): mounted filesystem ba2d7303-6bb4-4c2b-be9f-29e9bb44924b r/w with ordered data mode. Quota mode: none.
+[    7.165446] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[    7.950331] systemd[1]: System time advanced to timestamp on /var/lib/systemd/timesync/clock: Tue 2026-12-01 14:35:09 UTC
+[    8.058737] systemd[1]: Inserted module 'autofs4'
+[    8.245117] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    8.273899] systemd[1]: Detected architecture arm64.
+[    8.309866] systemd[1]: Hostname set to <ashipaos>.
+[    8.911534] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[    9.751273] systemd[1]: Queued start job for default target graphical.target.
+[    9.841627] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    9.847620] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    9.856071] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[    9.864920] systemd[1]: Created slice system-systemd\x2dgrowfs.slice - Slice /system/systemd-growfs.
+[    9.873278] systemd[1]: Created slice user.slice - User and Session Slice.
+[    9.878336] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    9.889138] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    9.900514] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[    9.911722] systemd[1]: Expecting device dev-disk-by\x2dlabel-A95XBOOT.device - /dev/disk/by-label/A95XBOOT...
+[    9.921518] systemd[1]: Expecting device dev-disk-by\x2dlabel-STORAGE.device - /dev/disk/by-label/STORAGE...
+[    9.931285] systemd[1]: Expecting device dev-ttyAML0.device - /dev/ttyAML0...
+[    9.938655] systemd[1]: Reached target paths.target - Path Units.
+[    9.944509] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    9.951662] systemd[1]: Reached target slices.target - Slice Units.
+[    9.957976] systemd[1]: Reached target swap.target - Swaps.
+[    9.969658] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    9.973659] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    9.982595] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    9.991449] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    9.998967] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[   10.006485] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.018076] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.030406] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[   10.038611] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[   10.054326] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[   10.063046] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[   10.072810] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[   10.084967] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   10.095657] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[   10.156610] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[   10.170462] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   10.185621] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[   10.205439] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   10.233642] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[   10.257449] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[   10.264611] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   10.291849] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   10.309312] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   10.329382] systemd[1]: Starting systemd-network-generator.service - Generate Network Units from Kernel Command Line...
+[   10.335115] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.363426] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   10.372960] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.399485] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   10.419595] Asymmetric key parser 'pkcs8' registered
+[   10.483326] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   10.494384] systemd-journald[277]: Collecting audit messages is disabled.
+[   10.509033] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[   10.512202] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   10.520094] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   10.527811] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   10.534848] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   10.542816] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[   10.550448] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   10.559459] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   10.580864] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[   10.587038] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   10.592409] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   10.600197] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   10.606470] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   10.616030] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   10.621388] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   10.630391] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   10.638391] systemd[1]: Finished systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[   10.652368] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   10.659358] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   10.671358] systemd[1]: Started systemd-journald.service - Journal Service.
+[   10.895167] systemd-journald[277]: Received client request to flush runtime journal.
+[   10.902417] systemd-journald[277]: File /var/log/journal/7c5ad897483847ecb8963840a26efdcf/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[   12.152181] random: crng init done
+[   12.698972] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   12.736353] Loaded X.509 cert 'benh@debian.org: 577e021cb980e0e820821ba7b54b4961b8b4fadf'
+[   12.739665] Loaded X.509 cert 'romain.perier@gmail.com: 3abbc6ec146e09d1b6016ab9d6cf71dd233f0328'
+[   12.748845] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   12.754226] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   13.196436] meson8b-dwmac ff3f0000.ethernet end0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[   13.288906] meson8b-dwmac ff3f0000.ethernet end0: PHY [mdio_mux-0.1:08] driver [Meson G12A Internal PHY] (irq=19)
+[   13.312317] meson8b-dwmac ff3f0000.ethernet end0: No Safety Features support found
+[   13.314290] meson8b-dwmac ff3f0000.ethernet end0: PTP not supported by HW
+[   13.332617] meson8b-dwmac ff3f0000.ethernet end0: configuring for phy/rmii link mode
+[   13.378939] Registered IR keymap rc-empty
+[   13.379143] rc rc0: meson-ir as /devices/platform/soc/ff800000.bus/ff808000.ir/rc/rc0
+[   13.385841] mc: Linux media interface: v0.10
+[   13.402476] rc rc0: lirc_dev: driver meson-ir registered at minor = 0, raw IR receiver, no transmitter
+[   13.407021] input: meson-ir as /devices/platform/soc/ff800000.bus/ff808000.ir/rc/rc0/input9
+[   13.416355] rc rc0: sw decoder init
+[   13.418030] meson-ir ff808000.ir: receiver initialized
+[   13.494245] meson-pwm ff802000.pwm: using obsolete compatible, please consider updating dt
+[   13.590193] meson-gx-mmc ffe03000.mmc: allocated mmc-pwrseq
+[   13.638930] meson-gx-mmc ffe03000.mmc: card claims to support voltages below defined range
+[   13.663548] videodev: Linux video capture interface: v2.00
+[   13.672463] debugfs: Directory 'ff800280.cec' with parent 'regmap' already present!
+[   13.680592] Registered IR keymap rc-cec
+[   13.680842] rc rc1: meson_g12a_ao_cec as /devices/platform/soc/ff800000.bus/ff800280.cec/rc/rc1
+[   13.687804] input: meson_g12a_ao_cec as /devices/platform/soc/ff800000.bus/ff800280.cec/rc/rc1/input10
+[   13.720366] mmc2: new ultra high speed SDR104 SDIO card at address 0001
+[   13.759753] meson-drm ff900000.vpu: Queued 2 outputs on vpu
+[   13.788303] meson-dw-hdmi ff600000.hdmi-tx: Detected HDMI TX controller v2.01a with HDCP (meson_dw_hdmi_phy)
+[   13.794025] meson-dw-hdmi ff600000.hdmi-tx: registered DesignWare HDMI I2C bus driver
+[   13.800950] meson-drm ff900000.vpu: bound ff600000.hdmi-tx (ops meson_dw_hdmi_ops [meson_dw_hdmi])
+[   13.809419] meson-drm ff900000.vpu: DSI transceiver device is disabled
+[   13.817016] [drm] Initialized meson 1.0.0 for ff900000.vpu on minor 0
+[   13.941906] panfrost ffe40000.gpu: clock rate = 24000000
+[   13.942027] panfrost ffe40000.gpu: error -ENODEV: _opp_set_regulators: no regulator (mali) found
+[   13.955010] panfrost ffe40000.gpu: mali-g31 id 0x7093 major 0x0 minor 0x0 status 0x0
+[   13.958133] panfrost ffe40000.gpu: features: 00000000,000027f7, issues: 00000000,00000400
+[   13.961507] meson_vdec: module is from the staging directory, the quality is unknown, you have been warned.
+[   13.966261] panfrost ffe40000.gpu: Features: L2:0x07100206 Shader:0x00000000 Tiler:0x00000209 Mem:0x1 MMU:0x00002821 AS:0xff JS:0x7
+[   13.966281] panfrost ffe40000.gpu: shader_present=0x1 l2_present=0x1
+[   14.032156] [drm] Initialized panfrost 1.2.0 for ffe40000.gpu on minor 1
+[   14.062865] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[   14.591142] IR NEC protocol handler initialized
+[   14.664974] Console: switching to colour frame buffer device 200x56
+[   14.692136] meson-drm ff900000.vpu: [drm] fb0: mesondrmfb frame buffer device
+[   14.838833] rtw_8822cs mmc2:0001:1: WOW Firmware version 9.9.4, H2C version 15
+[   14.855128] rtw_8822cs mmc2:0001:1: Firmware version 9.9.15, H2C version 15
+[   15.432740] EXT4-fs (mmcblk0p4): mounted filesystem 80103601-584b-4cb4-9c7f-359434dc1589 r/w with ordered data mode. Quota mode: none.
+[   15.534792] EXT4-fs (mmcblk0p4): resizing filesystem from 6518272 to 6518272 blocks
+[   16.475128] NET: Registered PF_ALG protocol family
+[   16.571986] alg: No test for hmac(md4) (hmac(md4-generic))
+[   19.009966] wlan0: No basic rates, using min rate instead
+[   19.840097] wlan0: authenticate with 78:91:e9:07:46:8d (local address=40:aa:56:2b:da:90)
+[   20.248130] wlan0: send auth to 78:91:e9:07:46:8d (try 1/3)
+[   20.802492] wlan0: send auth to 78:91:e9:07:46:8d (try 2/3)
+[   20.820532] wlan0: authenticated
+[   20.824175] wlan0: associate with 78:91:e9:07:46:8d (try 1/3)
+[   20.840709] wlan0: RX AssocResp from 78:91:e9:07:46:8d (capab=0x411 status=0 aid=2)
+[   20.842755] wlan0: No basic rates, using min rate instead
+[   20.859795] rtw_8822cs mmc2:0001:1: failed to send h2c command
+[   20.863658] wlan0: associated
+[  168.083013]  fe.dai-link-0: ASoC: no backend DAIs enabled for fe.dai-link-0, possibly missing ALSA mixer-based routing or UCM profile
+[  225.855756] ------------[ cut here ]------------
+[  225.855807] firmware failed to ack driver for entering Deep Power mode
+[  225.861353] WARNING: CPU: 0 PID: 40 at drivers/net/wireless/realtek/rtw88/ps.c:105 rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  225.872871] Modules linked in: aes_ce_ccm algif_aead des_generic libdes algif_skcipher md4 algif_hash af_alg binfmt_misc rtw88_8822cs rtw88_8822c rtw88_sdio rtw88_core mac80211 ir_nec_decoder libarc4 snd_soc_hdmi_codec aes_ce_blk dw_hdmi_i2s_audio aes_ce_cipher crct10dif_ce polyval_ce polyval_generic snd_soc_meson_axg_sound_card ghash_ce snd_soc_meson_g12a_tohdmitx snd_soc_meson_axg_tdm_interface snd_soc_meson_card_utils gf128mul snd_soc_meson_axg_tdmout snd_soc_meson_axg_frddr meson_vdec(C) snd_soc_meson_axg_fifo panfrost snd_soc_meson_codec_glue snd_soc_meson_axg_tdm_formatter sha2_ce snd_soc_core sha256_arm64 videobuf2_dma_contig gpu_sched v4l2_mem2mem sha1_ce drm_shmem_helper videobuf2_memops meson_saradc meson_drm snd_compress videobuf2_v4l2 nls_ascii meson_dw_hdmi snd_pcm_dmaengine ao_cec_g12a nls_cp437 videodev dw_hdmi snd_pcm industrialio vfat cec snd_timer drm_display_helper pwm_meson drm_dma_helper videobuf2_common fat snd mc meson_ir display_connector rc_core meson_rng drm_kms_helper soundcore cpufreq_dt
+[  225.873091]  joydev evdev cfg80211 rfkill drm pkcs8_key_parser efi_pstore configfs nfnetlink ip_tables x_tables autofs4 hid_generic usbhid hid ext4 mbcache jbd2 crc32c_generic xhci_plat_hcd xhci_hcd dwc2 dwc3 meson_gxl udc_core smsc dwmac_generic crc16 usbcore ulpi dwmac_meson8b stmmac_platform stmmac pcs_xpcs phylink mdio_mux_meson_g12a dwc3_meson_g12a axg_audio mdio_devres usb_common mdio_mux reset_meson_audio_arb sclk_div of_mdio clk_phase meson_canvas fixed_phy rtc_meson_vrtc meson_gxbb_wdt meson_gx_mmc fwnode_mdio libphy clk_pwm nvmem_meson_efuse pwm_regulator fixed
+[  226.013014] CPU: 0 UID: 0 PID: 40 Comm: kworker/u16:3 Tainted: G         C         6.12.107+deb13-arm64 #1  Debian 6.12.107-1
+[  226.024277] Tainted: [C]=CRAP
+[  226.027223] Hardware name: Shenzhen CYX Industrial Co., Ltd A95XF3-AIR (DT)
+[  226.034158] Workqueue: phy0 rtw_watch_dog_work [rtw88_core]
+[  226.039703] pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  226.046635] pc : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  226.052529] lr : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  226.058423] sp : ffff80008266bcb0
+[  226.061715] x29: ffff80008266bcb0 x28: ffff00000038dd80 x27: 0000000000000000
+[  226.068822] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[  226.075928] x23: 0000000000000001 x22: 0000000000000001 x21: 0000000000000000
+[  226.083035] x20: 0000000000000000 x19: ffff00003fae2020 x18: 0000000000000006
+[  226.090142] x17: ffff0000002b30c0 x16: 0000000000000fa5 x15: ffff80008266b86f
+[  226.097248] x14: 0000000000000000 x13: 65646f6d20726577 x12: ffff8000820c2070
+[  226.104355] x11: ffff80008206a0c8 x10: ffff8000820c20c8 x9 : ffff800080268310
+[  226.111462] x8 : 0000000000000001 x7 : 0000000000017fe8 x6 : c0000000ffffefff
+[  226.118568] x5 : ffff0000e476d488 x4 : 0000000000000000 x3 : 0000000000000000
+[  226.125675] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0000003c2500
+[  226.132783] Call trace:
+[  226.135210]  rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  226.140757]  rtw_sdio_deep_ps+0x98/0xe0 [rtw88_sdio]
+[  226.145695]  rtw_enter_lps+0xf4/0x140 [rtw88_core]
+[  226.150463]  rtw_watch_dog_work+0x29c/0x2b8 [rtw88_core]
+[  226.155749]  process_one_work+0x178/0x3e0
+[  226.159735]  worker_thread+0x1b8/0x3a0
+[  226.163462]  kthread+0xe8/0xf8
+[  226.166495]  ret_from_fork+0x10/0x20
+[  226.170050] ---[ end trace 0000000000000000 ]---

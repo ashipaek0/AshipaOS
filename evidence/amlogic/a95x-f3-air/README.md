@@ -85,8 +85,13 @@ on this file (6-channel EAC3).
   firmware) are all in Debian's `firmware-misc-nonfree`, not yet installed
   at the time of either boot in this entry.
 - Software-decode "very choppy" was 4K 10-bit HEVC specifically (the same
-  clip hardware decode failed on); a 480p H.264 file at 0.3 Mbps played
-  with 0 dropped frames in Jellyfin's own playback-info panel.
+  clip hardware decode failed on). A 480p H.264 file at 0.3 Mbps showed
+  0 dropped frames in Jellyfin's own playback-info panel at the time, which
+  read as a clean, working playback -- corrected by the sixth boot below:
+  it was in fact a black screen throughout. That panel's position/buffering
+  counters are driven by the demuxer and audio clock, not confirmed video
+  frames, so they kept advancing normally while h264_v4l2m2m sat in the same
+  firmware-missing POLLERR loop as the H.264 test above, producing nothing.
 - Audio failure on the 6-channel EAC3 clip: `ao/alsa: Unable to set
   hw-parameters: Invalid argument`, and the kernel logged `fe.dai-link-0:
   ASoC: no backend DAIs enabled ... possibly missing ALSA mixer-based
@@ -105,3 +110,35 @@ on this file (6-channel EAC3).
   boot) is not explained by either report: both capture a boot that had
   already settled, with an empty "failed units" section and only one
   "Started" line for the service in that boot's own journal window.
+
+## Sixth boot (2026-12-01, image from commit 88616a1, firmware-misc-nonfree installed)
+
+Log in `boot-2026-12-01/ashipaos-stage3-linux-multi.txt`, from one boot
+across four clips. Owner report: a 480p H.264 clip played fine; a 720p
+HEVC clip was a black screen; a 4K HEVC clip was choppy; a 4K H.264
+DTS/EAC clip showed picture artifacting.
+
+- Hardware H.264 decode is now confirmed working: `vd: Using hardware
+  decoding (v4l2m2m-copy).` for both a 720p and a 1080p H.264 clip, each
+  followed by `VO: [gpu] ... nv12` -- the firmware fix above was the fix.
+- A new, separate decode bug on the 4K H.264/DTS-EAC clip, matching the
+  reported artifacting: `h264: decode_slice_header error`, `h264: no
+  frame!` and `h264: non-existing PPS 0 referenced`, repeating for the
+  rest of the captured window. This looks like the hardware decoder losing
+  bitstream sync under this clip's bitrate/complexity rather than anything
+  the firmware fix touches; not yet root-caused further.
+- The 720p and 4K HEVC results are not in this log at all: a single boot
+  testing four clips filled the (then) 600-line journal capture entirely
+  with the 4K H.264 clip's own repeating errors, pushing every earlier
+  clip's lines out of the window. Fixed by widening the capture to 4000
+  lines; still needs a repeat test to actually see the HEVC attempts.
+- The ALSA mixer dump (added after the fifth boot) found the actual audio
+  root cause: `TOHDMITX Switch` and `TDMOUT_B Gain Enable Switch` both
+  read `off`, with no saved mixer state to restore on a fresh card --
+  exactly matching "no backend DAIs enabled" from the fifth boot. Fixed
+  by `ashipaos-audio-routing.service`, which enables both by exact control
+  name (looked up fresh each boot, not a hardcoded numid) before the app
+  starts; not yet confirmed on hardware.
+- A harmless `rtw88` WARNING ("firmware failed to ack driver for entering
+  Deep Power mode") appeared once; Wi-Fi stayed connected throughout, and
+  nothing else in the log suggests it mattered.

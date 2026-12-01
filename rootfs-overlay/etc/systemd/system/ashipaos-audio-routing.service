@@ -1,0 +1,17 @@
+# Enables the ALSA mixer controls that gate audio from reaching HDMI on this
+# card (confirmed on the exact unit: TOHDMITX Switch and TDMOUT_B Gain
+# Enable Switch both default to off, and nothing restores a saved mixer
+# state on a fresh card -- see ashipaos-audio-routing's own comment). Runs
+# once, before the app plays anything.
+[Unit]
+Description=AshipaOS: enable the ALSA mixer routes HDMI audio needs
+After=sound.target
+Before=ashipaos-jellyfin-mpv-shim.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/ashipaos-audio-routing
+
+[Install]
+WantedBy=multi-user.target

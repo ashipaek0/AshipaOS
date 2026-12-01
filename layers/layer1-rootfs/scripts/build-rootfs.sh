@@ -242,6 +242,12 @@ configure_system() {
     # dmix, which failed to open its slave on the exact unit (silent
     # playback every time); see rootfs-overlay/etc/asound.conf.
     install -D -m 0644 "$OVERLAY_DIR/etc/asound.conf" "$ROOTFS/etc/asound.conf"
+    # ASoC mixer routing HDMI audio needs but the card does not default to;
+    # see ashipaos-audio-routing's own comment.
+    install -D -m 0755 "$OVERLAY_DIR/usr/libexec/ashipaos-audio-routing" "$ROOTFS/usr/libexec/ashipaos-audio-routing"
+    install -D -m 0644 "$OVERLAY_DIR/etc/systemd/system/ashipaos-audio-routing.service" \
+        "$ROOTFS/etc/systemd/system/ashipaos-audio-routing.service"
+    in_rootfs systemctl enable ashipaos-audio-routing.service
 
     # STORAGE partition (settings/app state, survives an OS update): grown to
     # fill the SD card on first boot, before it is ever mounted; see

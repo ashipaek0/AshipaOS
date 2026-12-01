@@ -18,7 +18,11 @@ tmp="$report.partial"
     echo; echo "== failed units =="; systemctl --failed --no-pager --no-legend
     echo; echo "== jellyfin mpv shim =="; systemctl status ashipaos-jellyfin-mpv-shim.service --no-pager -l -n 0
     echo; echo "== jellyfin mpv shim log (this boot, all priorities) =="
-    journalctl -b -u ashipaos-jellyfin-mpv-shim.service --no-pager -o short-monotonic -n 600
+    # 4000, not 600: a single testing session trying several clips in a row
+    # can fill 600 lines from one clip's own repeated decoder errors alone
+    # (evidence/amlogic/a95x-f3-air/boot-2026-12-01/), pushing every earlier
+    # clip's log out of the window entirely.
+    journalctl -b -u ashipaos-jellyfin-mpv-shim.service --no-pager -o short-monotonic -n 4000
     echo; echo "== jellyfin mpv shim config =="; ls -la /storage/jellyfin-mpv-shim 2>&1
     echo; echo "== clock =="; timedatectl 2>&1
     echo; echo "== IR remote =="; ir-keytable 2>&1 | head -n 20
