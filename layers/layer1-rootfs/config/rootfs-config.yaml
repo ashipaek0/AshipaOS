@@ -40,6 +40,9 @@ packages:
   # unit, silent playback every time; /etc/asound.conf routes around it).
   application_runtime: [python3, libmpv2, libgl1-mesa-dri, libegl-mesa0, libgbm1, fonts-dejavu-core, alsa-utils]
   # Kiosk compositor for the app (input via libinput) and its seat manager.
-  kiosk: [cage, seatd]
+  # wl-clipboard: jellyfin_mpv_shim's renderer shells out to wl-copy/wl-paste
+  # for clipboard support under Wayland (confirmed on the exact unit: "Clipboard
+  # not available. Install the wl-clipboard package" in its own log without it).
+  kiosk: [cage, seatd, wl-clipboard]
 hostname: ashipaos
 service_user: ashipa
