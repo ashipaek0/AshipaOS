@@ -18,13 +18,13 @@
 set -u
 card=A95XF3AIR
 
-enable() {
+enable_control() {
     name="$1"
     numid="$(amixer -c "$card" controls 2>/dev/null | sed -n "s/^numid=\([0-9]*\),iface=MIXER,name='$name'\$/\1/p" | head -n 1)"
     [ -n "$numid" ] || return 0
     amixer -c "$card" cset "numid=$numid" on >/dev/null 2>&1
 }
 
-enable 'TOHDMITX Switch'
-enable 'TDMOUT_B Gain Enable Switch'
+enable_control 'TOHDMITX Switch'
+enable_control 'TDMOUT_B Gain Enable Switch'
 exit 0
