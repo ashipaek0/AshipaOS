@@ -51,16 +51,17 @@ packages:
   # wl-clipboard: jellyfin_mpv_shim's renderer shells out to wl-copy/wl-paste
   # for clipboard support under Wayland (confirmed on the exact unit: "Clipboard
   # not available. Install the wl-clipboard package" in its own log without it).
-  # wvkbd: jellyfin_mpv_shim has no on-screen keyboard of its own -- it expects
-  # the Wayland compositor to supply one via text-input-v3, the same mechanism
-  # desktop IMEs use (confirmed in the pinned source: renderer.lua's own
-  # comment on "IME-committed strings ... Wayland text-input-v3"). Without a
-  # physical/USB keyboard there is no way to type into a text field (the
-  # reported "no popup software keyboard ... not possible to use a mouse").
-  # wvkbd-mobintl is the lightest on-screen keyboard built for this exact
-  # wlroots-kiosk scenario. Launched alongside cage by the app launcher; see
-  # that file's own comment for the one thing this can't verify without real
-  # hardware -- whether cage's protocol support actually displays it.
-  kiosk: [cage, seatd, wl-clipboard, wvkbd]
+  #
+  # No on-screen keyboard: jellyfin_mpv_shim has none of its own and expects
+  # the Wayland compositor to supply one via text-input-v3. wvkbd-mobintl was
+  # tried and removed -- confirmed on the exact unit it cannot display under
+  # cage at all (evidence/amlogic/a95x-f3-air/boot-2026-12-03/: the process
+  # starts, prints "layer_shell not available", and exits; cage is a minimal
+  # single-app kiosk compositor and does not implement wlr-layer-shell, which
+  # is the only protocol wvkbd knows how to position itself with -- not a
+  # config issue, an architectural one). Decision: use a USB keyboard for the
+  # one-time Jellyfin server/login setup; day-to-day remote-control playback
+  # needs no further text entry.
+  kiosk: [cage, seatd, wl-clipboard]
 hostname: ashipaos
 service_user: ashipa

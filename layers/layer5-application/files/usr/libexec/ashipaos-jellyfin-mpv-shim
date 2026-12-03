@@ -53,22 +53,6 @@ expected_hash="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))
 actual_hash="$(sha256sum "$BUNDLE/bin/$EXPECTED_NAME" | awk '{print $1}')"
 [[ "$actual_hash" == "$expected_hash" ]] || error "bundle executable does not match its manifest hash"
 
-# On-screen keyboard: jellyfin-mpv-shim has none of its own (it expects a
-# Wayland IME, see rootfs-config.yaml's wvkbd comment for the appliance has no
-# physical keyboard by default). Backgrounded, not exec'd, so it runs as a
-# second client inside cage's one compositor instance rather than replacing
-# this process; it inherits WAYLAND_DISPLAY from cage (its parent) the same
-# way this script does. systemd's default KillMode (control-group) stops it
-# along with the rest of this service, so nothing is left to clean up here.
-# EXPERIMENTAL: cage is an intentionally minimal kiosk compositor, and
-# whether its protocol support actually displays a second, layer-shell-based
-# client like this is unconfirmed on real hardware -- if it never appears,
-# that compatibility gap, not this wiring, is the next thing to look at.
-if command -v wvkbd-mobintl >/dev/null; then
-    wvkbd-mobintl -L 220 &
-    disown
-fi
-
 # Seed new installs and migrate only byte-identical old appliance defaults.
 # This happens after bundle validation, before the app reads its settings.
 exec python3 "$DEFAULTS/configure.py" "$CONFIG" "$BUNDLE/bin/$EXPECTED_NAME" "$@"

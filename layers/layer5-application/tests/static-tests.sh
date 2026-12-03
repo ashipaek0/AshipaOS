@@ -44,11 +44,11 @@ for field in schema name version executable sha256 python_tag abi_tag platform_t
 done
 grep -q 'dependency_status.*RESOLVED' "$LAUNCHER" || fail "launcher requires a RESOLVED bundle"
 ! grep -q 'python3-mpv' "$SCRIPT" "$LAUNCHER" || fail "Debian python3-mpv must not be used"
-# The on-screen keyboard is launched in the background (a second Wayland
-# client inside cage), never exec'd in place of the app it is meant to sit
-# alongside, and only when actually installed.
-grep -q 'command -v wvkbd-mobintl' "$LAUNCHER" || fail "launcher does not guard the on-screen keyboard on its own presence"
-grep -q 'wvkbd-mobintl.*&$' "$LAUNCHER" || fail "the on-screen keyboard must be backgrounded, not exec'd"
+# wvkbd was tried and removed: confirmed on real hardware that it cannot
+# display under cage (evidence/amlogic/a95x-f3-air/boot-2026-12-03/, cage
+# does not implement wlr-layer-shell). A USB keyboard covers the one-time
+# login/setup text entry instead.
+! grep -q 'wvkbd' "$LAUNCHER" || fail "wvkbd was removed as a confirmed dead end under cage; do not re-add it here"
 grep -Fqx 'exec python3 "$DEFAULTS/configure.py" "$CONFIG" "$BUNDLE/bin/$EXPECTED_NAME" "$@"' "$LAUNCHER" ||
     fail "the launcher must still end by exec'ing the app itself"
 ! grep -Eq 'pip install|urllib|curl|wget' "$SCRIPT" || fail "bundle installation must not access the network"
