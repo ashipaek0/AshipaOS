@@ -1,15 +1,30 @@
 #!/bin/sh
 # Enables the ALSA mixer controls that gate audio from reaching HDMI on this
 # card (axg-sound-card, ID A95XF3AIR). Confirmed on the exact unit: playback
-# of 6-channel EAC3 content failed with no sound and no error from mpv
+# of 6-channel AC3/EAC3 content failed with no sound and no error from mpv
 # itself; the kernel logged "fe.dai-link-0: ASoC: no backend DAIs enabled
 # for fe.dai-link-0, possibly missing ALSA mixer-based routing or UCM
 # profile", and the boot report's amixer dump showed exactly that: both
 # 'TOHDMITX Switch' and 'TDMOUT_B Gain Enable Switch' default to off, with
 # no saved mixer state to restore (alsactl restore has nothing to restore
-# from on a fresh card). Nothing else in this ASoC topology's DAPM path
-# needs a manual set here -- the SRC SEL enums already default to the
-# plain passthrough routing (IN 0, I2S A) this box's single HDMI output needs.
+# from on a fresh card).
+#
+# Enabling just those two was NOT enough (evidence/amlogic/a95x-f3-air/
+# boot-2026-12-03/: same kernel message, same mpv failure, after confirming
+# both read "on"). Reading the actual mainline driver source
+# (sound/soc/meson/axg-frddr.c) found a third static gate of the same kind:
+# 'FRDDR_<A|B|C> SRC 1 EN Switch' is a DAPM switch wired straight from the
+# PCM "Playback" stream with no default-powered path, same as the two
+# above. FRDDR_A/B/C are three front-end FIFOs (one can back any of this
+# card's fe.dai-link-0/1/2 ALSA devices depending on how the DPCM link gets
+# set up at stream-open time, not fixed by name); SRC 1/2/3 on each are
+# parallel fan-out taps of that FIFO's one stream, not per-channel paths, so
+# only SRC 1 is needed, and enabling all three FRDDRs' is a correctness
+# no-op -- nothing drives the two FRDDRs not actually in use, so enabling
+# their switches anyway connects a tap with no source. Not yet confirmed on
+# hardware. The SRC SEL enums already default to the plain passthrough
+# routing (IN 0, I2S A) this box's single HDMI output needs, so nothing
+# else here does.
 #
 # By exact control name, looked up fresh each boot rather than a hardcoded
 # numid (which is only an enumeration order, not guaranteed stable) or
@@ -27,4 +42,7 @@ enable_control() {
 
 enable_control 'TOHDMITX Switch'
 enable_control 'TDMOUT_B Gain Enable Switch'
+enable_control 'FRDDR_A SRC 1 EN Switch'
+enable_control 'FRDDR_B SRC 1 EN Switch'
+enable_control 'FRDDR_C SRC 1 EN Switch'
 exit 0

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # E2E: ashipaos-audio-routing's real control-lookup logic against a fake
-# `amixer` shaped exactly like the real card's output (boot-2026-12-01/,
-# where TOHDMITX Switch and TDMOUT_B Gain Enable Switch were both off) --
-# proves the script finds the right numid by name and enables it, and
-# that it never touches a control it was not told to enable.
+# `amixer` shaped exactly like the real card's output (boot-2026-12-03/,
+# where TOHDMITX Switch, TDMOUT_B Gain Enable Switch and all three FRDDR
+# SRC 1 EN Switches were off) -- proves the script finds the right numid by
+# name and enables it, and that it never touches a control it was not told
+# to enable.
 set -Eeuo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SCRIPT="$ROOT/rootfs-overlay/usr/libexec/ashipaos-audio-routing"
@@ -30,6 +31,9 @@ numid=13,iface=MIXER,name='FRDDR_A SINK 1 SEL'
 numid=29,iface=MIXER,name='TOHDMITX Switch'
 numid=5,iface=MIXER,name='TDMOUT_B Gain Enable Switch'
 numid=31,iface=MIXER,name='TDMOUT_B SRC SEL'
+numid=10,iface=MIXER,name='FRDDR_A SRC 1 EN Switch'
+numid=16,iface=MIXER,name='FRDDR_B SRC 1 EN Switch'
+numid=22,iface=MIXER,name='FRDDR_C SRC 1 EN Switch'
 LIST
     ;;
   cset)
@@ -43,7 +47,10 @@ AMIXER_LOG="$LOG" PATH="$TMP/bin:$PATH" bash "$SCRIPT" || fail "the script itsel
 [[ -f "$LOG" ]] || fail "amixer cset was never called"
 grep -qx 'cset numid=29 on' "$LOG" || fail "TOHDMITX Switch (numid=29) was not enabled"
 grep -qx 'cset numid=5 on' "$LOG" || fail "TDMOUT_B Gain Enable Switch (numid=5) was not enabled"
-[[ "$(wc -l <"$LOG")" -eq 2 ]] || fail "exactly two controls should be touched, got: $(cat "$LOG")"
+grep -qx 'cset numid=10 on' "$LOG" || fail "FRDDR_A SRC 1 EN Switch (numid=10) was not enabled"
+grep -qx 'cset numid=16 on' "$LOG" || fail "FRDDR_B SRC 1 EN Switch (numid=16) was not enabled"
+grep -qx 'cset numid=22 on' "$LOG" || fail "FRDDR_C SRC 1 EN Switch (numid=22) was not enabled"
+[[ "$(wc -l <"$LOG")" -eq 5 ]] || fail "exactly five controls should be touched, got: $(cat "$LOG")"
 
 # A control that does not exist on this card must not crash the script
 # (every device-tree variant of this ASoC topology, or a kernel without

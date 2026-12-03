@@ -142,3 +142,45 @@ DTS/EAC clip showed picture artifacting.
 - A harmless `rtw88` WARNING ("firmware failed to ack driver for entering
   Deep Power mode") appeared once; Wi-Fi stayed connected throughout, and
   nothing else in the log suggests it mattered.
+
+## Seventh boot (2026-12-03, image from commit c2ca417, audio-routing + wvkbd)
+
+Log in `boot-2026-12-03/ashipaos-stage3-linux.txt`. Owner report: the
+on-screen keyboard never appeared; some playback was fine, a 4K clip was
+choppy.
+
+- **wvkbd is confirmed not to work under cage, and the reason is
+  architectural, not a config mistake**: `cage[640]: layer_shell not
+  available` (the child process started, printed that one line, and exited
+  -- it never appears again in the log or in the service's later CGroup
+  listing). `wvkbd-mobintl` only knows how to position itself via
+  `wlr-layer-shell-unstable-v1`. Cage, as a single-application kiosk
+  compositor, implements `xdg_wm_base` for its one managed client and does
+  not implement `wlr-layer-shell` at all -- there's no second surface role
+  for a second client to attach to. This isn't something to retry or tune;
+  wvkbd cannot display under cage as currently built. Open question for the
+  owner: accept a USB keyboard for the one-time Jellyfin login (already
+  confirmed working) and drop this, or move the kiosk compositor to one that
+  implements layer-shell (a substantially larger change).
+- **The audio-routing fix (`TOHDMITX Switch` / `TDMOUT_B Gain Enable
+  Switch`, both now confirmed `on` in this boot's mixer dump) was necessary
+  but not sufficient.** Playing 6-channel AC3 and EAC3 clips, the kernel
+  still logged the exact same `fe.dai-link-0: ASoC: no backend DAIs enabled
+  for fe.dai-link-0, possibly missing ALSA mixer-based routing or UCM
+  profile` it logged before that fix, and mpv's ALSA output failed the same
+  way (`Unable to set hw-parameters: Invalid argument`, no sound). The
+  mixer dump shows a further 9 boolean controls still `off`: `FRDDR_A SRC
+  1/2/3 EN Switch`, `FRDDR_B SRC 1/2/3 EN Switch`, `FRDDR_C SRC 1/2/3 EN
+  Switch` -- the only other DAPM-path switches on this card, and the next
+  thing to investigate (likely the actual front-end DMA enable gates, with
+  FRDDR_A backing `fe.dai-link-0`, the device `/etc/asound.conf` opens).
+  Not yet fixed; root-causing the exact semantics of these switches before
+  changing anything.
+- Both clips tested were 480p H.264 (854x480 and 640x480), both using
+  confirmed hardware decode (`v4l2m2m-copy`); no video complaint on either.
+  The owner's separately-reported "4K was choppy" result is not in this log
+  at all -- this report was last rewritten at the 3-minute mark (uptime
+  197s) and the service that rewrites it exited at the 10-minute mark,
+  before (apparently) the 4K clip was tried. Fixed going forward: the
+  service now keeps rewriting the report every 5 minutes for as long as the
+  box stays up, instead of stopping after 10 minutes.
