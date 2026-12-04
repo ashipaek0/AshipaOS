@@ -8,7 +8,24 @@ debian:
   # the same commit always resolves the same package versions. Bump it
   # deliberately (e.g. for security fixes) and review the package diff in
   # output/evidence/layer1-packages.tsv.
-  snapshot: 20260901T000000Z
+  #
+  # Bumped from 20260901T000000Z for linux-image-arm64 6.12.107-1 -> 6.12.117-1
+  # (first available at this snapshot; confirmed via snapshot.debian.org's own
+  # Packages.gz at several dates). Carries two meson/vdec (this SoC's hardware
+  # video decoder) upstream stable fixes relevant to this box's open bugs:
+  # 6.12.117 fixes get_output_size() sizing capture-plane buffers from the raw
+  # width/height instead of the aligned canvas the hardware actually writes
+  # ("media: meson: vdec: size capture planes from the aligned canvas",
+  # upstream b3a805dd5a83), which the fix's own commit message describes as
+  # exactly this symptom: "the decoder writes past the buffer... e.g. Kodi
+  # plays the sound over a black screen" -- a strong match for this box's own
+  # unresolved 4K H.264/DTS-EAC artifacting (evidence/amlogic/a95x-f3-air/
+  # boot-2026-12-01/: "h264: decode_slice_header error", "non-existing PPS 0
+  # referenced"), though not yet confirmed on hardware. 6.12.110 fixes an
+  # unrelated NULL-pointer-deref hardening issue in the same driver. No other
+  # package this image depends on (libmpv2, python3, cage, seatd) changed
+  # version between the old and new snapshot.
+  snapshot: 20261123T000000Z
   mirror: http://snapshot.debian.org/archive/debian/{snapshot}
   security_mirror: http://snapshot.debian.org/archive/debian-security/{snapshot}
   keyring: /usr/share/keyrings/debian-archive-keyring.gpg

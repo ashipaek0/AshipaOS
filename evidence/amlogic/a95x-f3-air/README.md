@@ -270,3 +270,30 @@ first log to actually contain any of that testing.
   effectively unavailable, since IEC61937 passthrough was never enabled
   either) -- not yet confirmed on hardware, including whether even
   2-channel audio actually reaches HDMI on this card.
+
+## Kernel snapshot bump (2026-12-04, no new boot report)
+
+Before any further hardware testing, checked whether a later Debian trixie
+point release of `linux-image-arm64` already carries an upstream fix for
+either open video-decode bug, rather than guessing at a driver patch
+ourselves. It does: `linux-image-arm64` moved from 6.12.107-1 to 6.12.117-1
+between the `20260901T000000Z` and `20261123T000000Z` snapshots (first
+available at 20261123, confirmed by walking `Packages.gz` at several
+dates), and the stable changelog for 6.12.117 includes `media: meson:
+vdec: size capture planes from the aligned canvas` (upstream `b3a805dd5a83`):
+the driver sizes capture-plane buffers from the raw width/height instead of
+the `ALIGN(*, 32)` canvas the hardware actually writes, so the decoder
+writes past an undersized buffer -- the fix's own commit message describes
+this as "the decoder writes past the buffer... e.g. Kodi plays the sound
+over a black screen", which reads as a strong match for this box's own
+unresolved 4K H.264/DTS-EAC artifacting from the sixth boot
+(`h264: decode_slice_header error`, `non-existing PPS 0 referenced`) --
+corrupted memory downstream of an overrun buffer is at least as plausible
+an explanation as bitstream desync. 6.12.110 also picked up an unrelated
+NULL-pointer-deref hardening fix in the same driver. No other package this
+image depends on changed version between the two snapshots. Bumped the
+pin to `20261123T000000Z`; not yet confirmed on hardware, and this does
+*not* claim to fix the CMA-allocation-failure bug from the ninth boot --
+that is a different failure mode (allocation itself failing, not an
+undersized buffer once allocated), already addressed separately by
+`cma=384M`.
