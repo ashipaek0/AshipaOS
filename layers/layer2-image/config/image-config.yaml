@@ -58,4 +58,15 @@ boot:
   # to the other slot after this many attempts, entirely inside U-Boot: it
   # works even if the new kernel never reaches Linux at all.
   max_boot_tries: 3
-  bootargs: "rootwait rw console=ttyAML0,115200 console=tty0"
+  # cma=384M: the SM1 family's default CMA pool (256MiB, inherited from
+  # meson-g12-common.dtsi) fragments badly under this appliance's actual
+  # workload. Confirmed on the exact unit (evidence/amlogic/a95x-f3-air/
+  # boot-2026-12-04/): every 4K H.264 hardware-decode attempt failed with
+  # "cma: __cma_alloc: linux,cma: alloc failed" for a ~6MB buffer, even
+  # though the pool nominally had ~14MB free -- the kernel's own free-page
+  # dump showed the largest contiguous run was only ~2MB. 384M (used
+  # without issue by at least one other mainline Amlogic 4K build) gives
+  # this fragmentation pattern much more room to still find a large enough
+  # run; it is not a guaranteed fix, since the fragmentation itself is not
+  # eliminated, only given a bigger pool to fragment within.
+  bootargs: "rootwait rw console=ttyAML0,115200 console=tty0 cma=384M"

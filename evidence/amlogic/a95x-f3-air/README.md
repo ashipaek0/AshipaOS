@@ -215,3 +215,58 @@ several 4K file playbacks; none of it is in this log.
   of the one before it. Not acted on without evidence; a repeat test with
   the 1-minute report will likely settle it (if the box is still on the
   boot it was on when the report was last written, it didn't crash).
+
+## Ninth boot (2026-12-04, same day, image from commit dddf074, 1-minute report)
+
+Log in `boot-2026-12-04-pm/ashipaos-stage3-linux.txt`, one continuous boot
+(uptime 126s through 1114s+, no reboot -- settles the crash question from
+the eighth boot: it did not crash) across several 4K clips. Owner report:
+tried several 4K files. The 1-minute report cadence worked: this is the
+first log to actually contain any of that testing.
+
+- **4K H.264 (3840x1608/1600, four separate attempts): hardware decode
+  never produces a frame**, and the actual cause is new this boot:
+  `cma: __cma_alloc: linux,cma: alloc failed, req-size: 1520 pages, ret:
+  -12` every time, for a ~6MB decoder buffer. The kernel's own free-page
+  dump in the same lines shows why: of a 256MiB CMA pool (65536 pages,
+  matching the SM1 family's `meson-g12-common.dtsi` default), only ~3700-
+  4100 pages (~14-16MB) were free, fragmented into runs no larger than
+  ~550 pages (~2.2MB) -- nowhere near the ~1520-page contiguous block the
+  decoder needs, even though the pool isn't nominally full. This is CMA
+  fragmentation, not a too-small pool in principle, but raising the pool
+  size is still the standard mitigation (a larger pool fragments into
+  larger holes too). Fixed: `cma=384M` added to `bootargs` (was the
+  256MiB family default, implicit); not yet confirmed on hardware.
+- **4K HEVC (two attempts, both HDR 10-bit): hardware decode is not
+  available on this kernel at all**, and it looks structural, not a bug
+  on this image: `hevc_v4l2m2m: Could not find a valid device` /
+  `can't configure decoder`, immediately and cleanly (no firmware-missing
+  message, no POLLERR loop -- those were the symptoms of the firmware gap
+  already fixed; this is different). A 2026 mainline patch series
+  (lkml, media: meson: vdec) describes HEVC support for this driver as
+  still unmerged as of that series ("the unmerged H265 codec also plays
+  well... with minor artefacts"), while H.264 support's own max_width/
+  max_height are explicitly set to 3840x2160 in the merged driver code --
+  consistent with exactly this split (H.264 hardware-attempts at all,
+  HEVC never does). mpv correctly falls back to software decode for HEVC
+  (`VO: [gpu] ... yuv420p10` appears afterward), which is why this reads
+  as "choppy" rather than broken: this SoC's CPU is not fast enough to
+  software-decode 4K 10-bit HEVC in real time, and there is currently no
+  way to hardware-accelerate it on mainline Linux. Not fixable from this
+  image without an out-of-tree kernel -- the same trade-off already
+  declined when the vendor/downstream-kernel question came up.
+- **Audio: still broken, on every single clip (AC3, EAC3, AAC, all
+  6-channel), and this finally rules out the DAPM-switch theory.** The
+  mixer dump at the end of this ~18-minute session shows `TOHDMITX
+  Switch`, `TDMOUT_B Gain Enable Switch` and all three `FRDDR_<A|B|C> SRC
+  1 EN Switch` still reading `on` -- so the switches are not the problem,
+  and enabling more of them is not going to be either. The kernel logs
+  the identical `fe.dai-link-0: ASoC: no backend DAIs enabled` on every
+  attempt regardless. Read as: this card's DPCM front end does not accept
+  a 6-channel PCM request at all, full stop -- not a route left
+  unpowered. Fixed by a different mechanism: `audio-channels=stereo` in
+  `mpv.conf`, forcing mpv to downmix before ALSA ever sees more than 2
+  channels. Trade-off: gives up 5.1/Atmos passthrough entirely (already
+  effectively unavailable, since IEC61937 passthrough was never enabled
+  either) -- not yet confirmed on hardware, including whether even
+  2-channel audio actually reaches HDMI on this card.
