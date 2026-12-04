@@ -1,0 +1,984 @@
+== AshipaOS boot report (stage 3: Linux userspace) ==
+2026-12-04T08:03:59Z (may be wrong before NTP)
+uptime: 197.25 662.47
+report written by: /usr/libexec/ashipaos-boot-report (rewritten 1, 3 and 10 minutes after boot)
+kernel: Linux ashipaos 6.12.107+deb13-arm64 #1 SMP Debian 6.12.107-1 (2026-08-29) aarch64 GNU/Linux
+cmdline: root=LABEL=RootFS-A rootwait rw console=ttyAML0,115200 console=tty0
+model: Shenzhen CYX Industrial Co., Ltd A95XF3-AIR
+
+== failed units ==
+
+== jellyfin mpv shim ==
+● ashipaos-jellyfin-mpv-shim.service - AshipaOS Jellyfin MPV Shim
+     Loaded: loaded (/etc/systemd/system/ashipaos-jellyfin-mpv-shim.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-04 07:59:47 UTC; 4min 11s ago
+ Invocation: 97a9748116e647ecade674c2d7f1fb02
+   Main PID: 636 (cage)
+      Tasks: 40 (limit: 4207)
+     Memory: 429.3M (peak: 461.5M)
+        CPU: 30.769s
+     CGroup: /system.slice/ashipaos-jellyfin-mpv-shim.service
+             ├─636 /usr/bin/cage -d -s -- /usr/libexec/ashipaos-jellyfin-mpv-shim
+             ├─646 /usr/bin/python3 -s -c "from jellyfin_mpv_shim.mpv_shim import main; main()"
+             └─681 /usr/bin/python3 -s -c "from multiprocessing.resource_tracker import main;main(19)"
+
+== jellyfin mpv shim log (this boot, all priorities) ==
+[   17.262048] ashipaos systemd[1]: Started ashipaos-jellyfin-mpv-shim.service - AshipaOS Jellyfin MPV Shim.
+[   22.614480] ashipaos cage[636]: 00:00:04.563 [ERROR] [EGL] command: eglQueryDeviceStringEXT, error: EGL_BAD_PARAMETER (0x300c), message: "eglQueryDeviceStringEXT"
+[   22.616088] ashipaos cage[636]: 00:00:04.564 [ERROR] [EGL] command: eglQueryDeviceStringEXT, error: EGL_BAD_PARAMETER (0x300c), message: "eglQueryDeviceStringEXT"
+[   28.627257] ashipaos cage[646]: 2026-12-04 07:59:59,292 [    INFO] root: text shaping: raqm=yes
+[   34.979661] ashipaos cage[646]: 2026-12-04 08:01:17,180 [    INFO] player: Using libmpv playback backend.
+[   34.986308] ashipaos cage[646]: 2026-12-04 08:01:17,187 [    INFO] window: CREATE mpv (first) <- jellyfin_mpv_shim.player.__init__:962
+[   35.959677] ashipaos cage[646]: 2026-12-04 08:01:18,160 [    INFO] player: This mpv cannot give up its window on request (needs 0.41+); minimizing will quit mpv instead.
+[   36.546224] ashipaos cage[646]: 2026-12-04 08:01:18,744 [    INFO] mpris: MPRIS media controls unavailable.
+[   36.546224] ashipaos cage[646]: Traceback (most recent call last):
+[   36.546224] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/jellyfin_mpv_shim/mpris.py", line 620, in start
+[   36.546224] ashipaos cage[646]:     bus.start()
+[   36.546224] ashipaos cage[646]:     ~~~~~~~~~^^
+[   36.546224] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/jellyfin_mpv_shim/mpris.py", line 432, in start
+[   36.546224] ashipaos cage[646]:     import gi
+[   36.546224] ashipaos cage[646]: ModuleNotFoundError: No module named 'gi'
+[   38.851558] ashipaos cage[682]: Failed to import pystray: No module named 'pystray'
+[   38.874666] ashipaos cage[646]: 2026-12-04 08:01:21,075 [ WARNING] tray: System tray is unavailable (missing pystray/AppIndicator).
+[   38.940712] ashipaos cage[646]: 2026-12-04 08:01:21,141 [    INFO] mpvtk_browser.app: theme: Default (accent 00a4dc, glow False)
+[   38.944369] ashipaos cage[646]: 2026-12-04 08:01:21,145 [    INFO] window: browse=on (alive=1 video=0 loading=0 mpvtk=1 bg=0) <- jellyfin_mpv_shim.mpvtk_browser.gateway.playback.on_browse_enter:29
+[   38.946641] ashipaos cage[646]: 2026-12-04 08:01:21,147 [    INFO] window: colorspace hint parked at no (was False) <- jellyfin_mpv_shim.player_window.set_browse_window:739
+[   38.978313] ashipaos cage[646]: 2026-12-04 08:01:21,179 [    INFO] mpvtk: UI scale: 1.25x
+[   38.981838] ashipaos cage[646]: 2026-12-04 08:01:21,182 [ WARNING] mpvtk_browser.ui: mpvtk browser: no servers configured; showing login
+[   39.122789] ashipaos cage[646]: 2026-12-04 08:01:21,323 [    INFO] mpvtk: mpvtk metrics: measured DejaVu Sans (\fs stretch 1.000)
+[   40.110853] ashipaos cage[646]: 2026-12-04 08:01:22,311 [    INFO] JELLYFIN.jellyfin_apiclient_python.discovery: Found Servers: []
+[   40.279019] ashipaos cage[646]: 2026-12-04 08:01:22,480 [    INFO] mpvtk: mpvtk metrics: 221 kerning pairs
+[   73.260426] ashipaos cage[646]: 2026-12-04 08:01:55,461 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[   75.354352] ashipaos cage[646]: 2026-12-04 08:01:57,553 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: connect_to_address https://remux.ashipaek0.com.ng succeeded
+[   75.356189] ashipaos cage[646]: 2026-12-04 08:01:57,556 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: begin connect_to_server
+[   75.356189] ashipaos cage[646]: 2026-12-04 08:01:57,556 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[   78.499206] ashipaos cage[646]: 2026-12-04 08:02:00,697 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: calling onSuccessfulConnection with server None
+[   78.501289] ashipaos cage[646]: 2026-12-04 08:02:00,701 [    INFO] JELLYFIN.jellyfin_apiclient_python.credentials: {}
+[   78.501289] ashipaos cage[646]: 2026-12-04 08:02:00,702 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Trying to login to https://remux.ashipaek0.com.ng/Users/AuthenticateByName as ashipa
+[   78.501289] ashipaos cage[646]: 2026-12-04 08:02:00,702 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending post request to Users/AuthenticateByName
+[   80.670771] ashipaos cage[646]: 2026-12-04 08:02:02,871 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: Succesfully logged in as ashipa
+[   80.720194] ashipaos cage[646]: 2026-12-04 08:02:02,921 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: Begin connect
+[   80.720677] ashipaos cage[646]: 2026-12-04 08:02:02,922 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: Begin getAvailableServers
+[   80.721189] ashipaos cage[646]: 2026-12-04 08:02:02,922 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: connect has 1 servers
+[   80.721594] ashipaos cage[646]: 2026-12-04 08:02:02,923 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: begin connect_to_server
+[   80.722128] ashipaos cage[646]: 2026-12-04 08:02:02,923 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[   85.601298] ashipaos cage[646]: 2026-12-04 08:02:07,800 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: calling onSuccessfulConnection with server InfiniteMedia
+[   85.602940] ashipaos cage[646]: 2026-12-04 08:02:07,803 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info
+[   91.205754] ashipaos cage[646]: 2026-12-04 08:02:13,406 [   ERROR] JELLYFIN.jellyfin_apiclient_python.connection_manager: Traceback (most recent call last):
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+[   91.205754] ashipaos cage[646]:     self._validate_conn(conn)
+[   91.205754] ashipaos cage[646]:     ~~~~~~~~~~~~~~~~~~~^^^^^^
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+[   91.205754] ashipaos cage[646]:     conn.connect()
+[   91.205754] ashipaos cage[646]:     ~~~~~~~~~~~~^^
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connection.py", line 878, in connect
+[   91.205754] ashipaos cage[646]:     wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+[   91.205754] ashipaos cage[646]:                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[   91.205754] ashipaos cage[646]:         sock=sock,
+[   91.205754] ashipaos cage[646]:         ^^^^^^^^^^
+[   91.205754] ashipaos cage[646]:     ...<14 lines>...
+[   91.205754] ashipaos cage[646]:         assert_fingerprint=self.assert_fingerprint,
+[   91.205754] ashipaos cage[646]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   91.205754] ashipaos cage[646]:     )
+[   91.205754] ashipaos cage[646]:     ^
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+[   91.205754] ashipaos cage[646]:     ssl_sock = ssl_wrap_socket(
+[   91.205754] ashipaos cage[646]:         sock=sock,
+[   91.205754] ashipaos cage[646]:     ...<8 lines>...
+[   91.205754] ashipaos cage[646]:         tls_in_tls=tls_in_tls,
+[   91.205754] ashipaos cage[646]:     )
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+[   91.205754] ashipaos cage[646]:     ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+[   91.205754] ashipaos cage[646]:     return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+[   91.205754] ashipaos cage[646]:            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/python3.13/ssl.py", line 455, in wrap_socket
+[   91.205754] ashipaos cage[646]:     return self.sslsocket_class._create(
+[   91.205754] ashipaos cage[646]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[   91.205754] ashipaos cage[646]:         sock=sock,
+[   91.205754] ashipaos cage[646]:         ^^^^^^^^^^
+[   91.205754] ashipaos cage[646]:     ...<5 lines>...
+[   91.205754] ashipaos cage[646]:         session=session
+[   91.205754] ashipaos cage[646]:         ^^^^^^^^^^^^^^^
+[   91.205754] ashipaos cage[646]:     )
+[   91.205754] ashipaos cage[646]:     ^
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/python3.13/ssl.py", line 1076, in _create
+[   91.205754] ashipaos cage[646]:     self.do_handshake()
+[   91.205754] ashipaos cage[646]:     ~~~~~~~~~~~~~~~~~^^
+[   91.205754] ashipaos cage[646]:   File "/usr/lib/python3.13/ssl.py", line 1372, in do_handshake
+[   91.213145] ashipaos cage[646]:     self._sslobj.do_handshake()
+[   91.213145] ashipaos cage[646]:     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[   91.213145] ashipaos cage[646]: TimeoutError: _ssl.c:1012: The handshake operation timed out
+[   91.213145] ashipaos cage[646]: The above exception was the direct cause of the following exception:
+[   91.213145] ashipaos cage[646]: Traceback (most recent call last):
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/requests/adapters.py", line 696, in send
+[   91.213145] ashipaos cage[646]:     resp = conn.urlopen(
+[   91.213145] ashipaos cage[646]:         method=request.method,
+[   91.213145] ashipaos cage[646]:     ...<9 lines>...
+[   91.213145] ashipaos cage[646]:         chunked=chunked,
+[   91.213145] ashipaos cage[646]:     )
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+[   91.213145] ashipaos cage[646]:     retries = retries.increment(
+[   91.213145] ashipaos cage[646]:         method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+[   91.213145] ashipaos cage[646]:     )
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/util/retry.py", line 510, in increment
+[   91.213145] ashipaos cage[646]:     raise reraise(type(error), error, _stacktrace)
+[   91.213145] ashipaos cage[646]:           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/util/util.py", line 39, in reraise
+[   91.213145] ashipaos cage[646]:     raise value
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+[   91.213145] ashipaos cage[646]:     response = self._make_request(
+[   91.213145] ashipaos cage[646]:         conn,
+[   91.213145] ashipaos cage[646]:     ...<10 lines>...
+[   91.213145] ashipaos cage[646]:         **response_kw,
+[   91.213145] ashipaos cage[646]:     )
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+[   91.213145] ashipaos cage[646]:     raise new_e
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connectionpool.py", line 472, in _make_request
+[   91.213145] ashipaos cage[646]:     self._raise_timeout(err=e, url=url, timeout_value=conn.timeout)
+[   91.213145] ashipaos cage[646]:     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   91.213145] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+[   91.213145] ashipaos cage[646]:     raise ReadTimeoutError(
+[   91.213145] ashipaos cage[646]:         self, url, f"Read timed out. (read timeout={timeout_value})"
+[   91.213145] ashipaos cage[646]:     ) from err
+[   91.213145] ashipaos cage[646]: urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='remux.ashipaek0.com.ng', port=443): Read timed out. (read timeout=5)
+[   91.213145] ashipaos cage[646]: During handling of the above exception, another exception occurred:
+[   91.218764] ashipaos cage[646]: Traceback (most recent call last):
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/jellyfin_apiclient_python/connection_manager.py", line 234, in connect_to_server
+[   91.218764] ashipaos cage[646]:     return self._after_connect_validated(server, credentials, result, True, options)
+[   91.218764] ashipaos cage[646]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/jellyfin_apiclient_python/connection_manager.py", line 348, in _after_connect_validated
+[   91.218764] ashipaos cage[646]:     system_info = self.API.validate_authentication_token(server, self.session)
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/jellyfin_apiclient_python/api.py", line 1806, in validate_authentication_token
+[   91.218764] ashipaos cage[646]:     response = self.send_request(server['address'], "system/info", headers=headers, session=session)
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/jellyfin_apiclient_python/api.py", line 1687, in send_request
+[   91.218764] ashipaos cage[646]:     return request_method(url, **request_settings)
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/requests/api.py", line 87, in get
+[   91.218764] ashipaos cage[646]:     return request("get", url, params=params, **kwargs)
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/requests/api.py", line 71, in request
+[   91.218764] ashipaos cage[646]:     return session.request(method=method, url=url, **kwargs)
+[   91.218764] ashipaos cage[646]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/requests/sessions.py", line 651, in request
+[   91.218764] ashipaos cage[646]:     resp = self.send(prep, **send_kwargs)
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/requests/sessions.py", line 784, in send
+[   91.218764] ashipaos cage[646]:     r = adapter.send(request, **kwargs)
+[   91.218764] ashipaos cage[646]:   File "/usr/lib/ashipaos/apps/jellyfin-mpv-shim/site-packages/requests/adapters.py", line 742, in send
+[   91.218764] ashipaos cage[646]:     raise ReadTimeout(e, request=request)
+[   91.218764] ashipaos cage[646]: requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='remux.ashipaek0.com.ng', port=443): Read timed out. (read timeout=5)
+[   91.222044] ashipaos cage[646]: 2026-12-04 08:02:13,407 [   ERROR] JELLYFIN.jellyfin_apiclient_python.connection_manager: Failing server connection. ERROR msg: HTTPSConnectionPool(host='remux.ashipaek0.com.ng', port=443): Read timed out. (read timeout=5)
+[   91.222044] ashipaos cage[646]: 2026-12-04 08:02:13,408 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[   92.250234] ashipaos cage[646]: 2026-12-04 08:02:14,448 [    INFO] clients: Server InfiniteMedia did not connect (signed_out).
+[  104.776719] ashipaos cage[646]: 2026-12-04 08:02:26,977 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[  112.112582] ashipaos cage[646]: 2026-12-04 08:02:34,313 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: connect_to_address https://remux.ashipaek0.com.ng: server unreachable (HTTPSConnectionPool(host='remux.ashipaek0.com.ng', port=443): Read timed out. (read timeout=5))
+[  112.114562] ashipaos cage[646]: 2026-12-04 08:02:34,314 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Trying to login to https://remux.ashipaek0.com.ng/Users/AuthenticateByName as ashipa
+[  112.114562] ashipaos cage[646]: 2026-12-04 08:02:34,315 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending post request to Users/AuthenticateByName
+[  118.198691] ashipaos cage[646]: 2026-12-04 08:02:40,399 [   ERROR] JELLYFIN.jellyfin_apiclient_python.api: HTTPSConnectionPool(host='remux.ashipaek0.com.ng', port=443): Read timed out. (read timeout=5)
+[  118.200504] ashipaos cage[646]: 2026-12-04 08:02:40,400 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: Failed to login as `ashipa`
+[  130.908573] ashipaos cage[646]: 2026-12-04 08:02:53,109 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[  133.057312] ashipaos cage[646]: 2026-12-04 08:02:55,256 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: connect_to_address https://remux.ashipaek0.com.ng succeeded
+[  133.059019] ashipaos cage[646]: 2026-12-04 08:02:55,259 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: begin connect_to_server
+[  133.059019] ashipaos cage[646]: 2026-12-04 08:02:55,259 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[  134.144371] ashipaos cage[646]: 2026-12-04 08:02:56,343 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: calling onSuccessfulConnection with server None
+[  134.145905] ashipaos cage[646]: 2026-12-04 08:02:56,346 [    INFO] JELLYFIN.jellyfin_apiclient_python.credentials: {}
+[  134.145905] ashipaos cage[646]: 2026-12-04 08:02:56,347 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to QuickConnect/Enabled
+[  135.949273] ashipaos cage[646]: 2026-12-04 08:02:58,148 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending post request to QuickConnect/Initiate
+[  137.258107] ashipaos cage[646]: 2026-12-04 08:02:59,456 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to QuickConnect/Connect?secret=caf9c94d8582460083909fd8847333e0
+[  142.152619] ashipaos cage[646]: 2026-12-04 08:03:04,353 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to QuickConnect/Connect?secret=caf9c94d8582460083909fd8847333e0
+[  151.701046] ashipaos cage[646]: 2026-12-04 08:03:13,902 [   ERROR] JELLYFIN.jellyfin_apiclient_python.api: HTTPSConnectionPool(host='remux.ashipaek0.com.ng', port=443): Read timed out. (read timeout=5)
+[  154.702029] ashipaos cage[646]: 2026-12-04 08:03:16,903 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to QuickConnect/Connect?secret=caf9c94d8582460083909fd8847333e0
+[  160.665009] ashipaos cage[646]: 2026-12-04 08:03:22,863 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending post request to Users/AuthenticateWithQuickConnect
+[  163.586875] ashipaos cage[646]: 2026-12-04 08:03:25,787 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: Successfully logged in with Quick Connect
+[  163.622243] ashipaos cage[646]: 2026-12-04 08:03:25,823 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: Begin connect
+[  163.622708] ashipaos cage[646]: 2026-12-04 08:03:25,824 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: Begin getAvailableServers
+[  163.623154] ashipaos cage[646]: 2026-12-04 08:03:25,824 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: connect has 1 servers
+[  163.623552] ashipaos cage[646]: 2026-12-04 08:03:25,824 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: begin connect_to_server
+[  163.624148] ashipaos cage[646]: 2026-12-04 08:03:25,825 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info/public
+[  168.613776] ashipaos cage[646]: 2026-12-04 08:03:30,814 [    INFO] JELLYFIN.jellyfin_apiclient_python.connection_manager: calling onSuccessfulConnection with server InfiniteMedia
+[  168.615714] ashipaos cage[646]: 2026-12-04 08:03:30,815 [    INFO] JELLYFIN.jellyfin_apiclient_python.api: Sending get request to system/info
+[  171.390098] ashipaos cage[646]: 2026-12-04 08:03:33,591 [    INFO] JELLYFIN.jellyfin_apiclient_python.client: User is authenticated.
+[  171.395655] ashipaos cage[646]: 2026-12-04 08:03:33,596 [    INFO] JELLYFIN.jellyfin_apiclient_python.ws_client: Websocket url: wss://remux.ashipaek0.com.ng/socket
+[  174.192515] ashipaos cage[646]: 2026-12-04 08:03:36,393 [    INFO] websocket: Websocket connected
+[  174.200091] ashipaos cage[646]: 2026-12-04 08:03:36,400 [    INFO] JELLYFIN.jellyfin_apiclient_python.ws_client: --->[ websocket ]
+[  174.200091] ashipaos cage[646]: 2026-12-04 08:03:36,401 [    INFO] clients: WebSocket connected, posting capabilities
+[  181.853026] ashipaos cage[646]: 2026-12-04 08:03:44,054 [    INFO] mpvtk.fontconfig: fontconfig (/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1 21500): 8 font files, 53 matches in 420 ms
+
+== jellyfin mpv shim config ==
+total 52
+drwx------ 7 ashipa ashipa 4096 Dec  4 08:03 .
+drwxr-xr-x 4 root   root   4096 Dec  4 07:59 ..
+drwx------ 7 ashipa ashipa 4096 Dec  4 08:01 cache
+-rw-r--r-- 1 ashipa ashipa 6117 Dec  4 07:59 conf.json
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  4 08:01 fonts
+-rw-r--r-- 1 ashipa ashipa    0 Dec  4 08:01 input.conf
+-rw------- 1 ashipa ashipa   39 Dec  4 07:59 instance.lock
+-rw------- 1 ashipa ashipa    0 Dec  4 07:59 instance.lock.guard
+-rw------- 1 ashipa ashipa  984 Dec  4 07:59 mpv.conf
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  4 08:01 offline
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  4 08:01 scripts
+drwxr-xr-x 2 ashipa ashipa 4096 Dec  4 08:01 themes
+-rw------- 1 ashipa ashipa 2083 Dec  4 08:03 users.json
+-rw------- 1 ashipa ashipa 2083 Dec  4 08:03 users.json.bak
+
+== clock ==
+               Local time: Fri 2026-12-04 08:03:59 UTC
+           Universal time: Fri 2026-12-04 08:03:59 UTC
+                 RTC time: Fri 2026-12-04 08:03:59
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+== IR remote ==
+Found /sys/class/rc/rc1/ with:
+	Name: meson_g12a_ao_cec
+	Driver: cec
+	Default keymap: rc-cec
+	Input device: /dev/input/event9
+	Supported kernel protocols: cec 
+	Enabled kernel protocols: cec 
+	bus: 30, vendor/product: 0000:0000, version: 0x0001
+	Repeat delay: 0 ms, repeat period: 125 ms
+Found /sys/class/rc/rc0/ with:
+	Name: meson-ir
+	Driver: meson-ir
+	Default keymap: rc-empty
+	Input device: /dev/input/event8
+	LIRC device: /dev/lirc0
+	Attached BPF protocols: Operation not supported
+	Supported kernel protocols: lirc rc-5 rc-5-sz jvc sony nec sanyo mce_kbd rc-6 sharp xmp imon 
+	Enabled kernel protocols: lirc nec 
+	bus: 25, vendor/product: 0000:0000, version: 0x0000
+	Repeat delay: 500 ms, repeat period: 125 ms
+
+== IR remote: decoded presses this boot (scancode -> keycode) ==
+Dec 04 07:59:46 ashipaos systemd[1]: Started ashipaos-ir-log.service - AshipaOS: log decoded IR remote presses for diagnostics.
+
+== display/input/audio devices ==
+/dev/dri:
+total 0
+drwxr-xr-x 2 root root        100 Dec  4 07:59 by-path
+crw-rw---- 1 root video  226,   0 Dec  4 07:59 card0
+crw-rw---- 1 root video  226,   1 Dec  4 07:59 card1
+crw-rw---- 1 root render 226, 128 Dec  4 07:59 renderD128
+
+/dev/input:
+total 0
+drwxr-xr-x 2 root root     200 Dec  4 07:59 by-id
+drwxr-xr-x 2 root root     400 Dec  4 07:59 by-path
+crw-rw---- 1 root input 13, 64 Dec  4 07:59 event0
+crw-rw---- 1 root input 13, 65 Dec  4 07:59 event1
+crw-rw---- 1 root input 13, 66 Dec  4 07:59 event2
+crw-rw---- 1 root input 13, 67 Dec  4 07:59 event3
+crw-rw---- 1 root input 13, 68 Dec  4 07:59 event4
+crw-rw---- 1 root input 13, 69 Dec  4 07:59 event5
+crw-rw---- 1 root input 13, 70 Dec  4 07:59 event6
+crw-rw---- 1 root input 13, 71 Dec  4 07:59 event7
+crw-rw---- 1 root input 13, 72 Dec  4 07:59 event8
+crw-rw---- 1 root input 13, 73 Dec  4 07:59 event9
+crw-rw---- 1 root input 13, 63 Dec  4 07:59 mice
+crw-rw---- 1 root input 13, 32 Dec  4 07:59 mouse0
+
+/dev/snd:
+total 0
+drwxr-xr-x 2 root root       60 Dec  4 07:59 by-path
+crw-rw---- 1 root audio 116,  5 Dec  4 07:59 controlC0
+crw-rw---- 1 root audio 116,  2 Dec  4 07:59 pcmC0D0p
+crw-rw---- 1 root audio 116,  3 Dec  4 07:59 pcmC0D1p
+crw-rw---- 1 root audio 116,  4 Dec  4 07:59 pcmC0D2p
+crw-rw---- 1 root audio 116,  1 Dec  4 07:59 seq
+crw-rw---- 1 root audio 116, 33 Dec  4 07:59 timer
+
+== ALSA cards (/etc/asound.conf routes to card A95XF3AIR by name) ==
+ 0 [A95XF3AIR      ]: axg-sound-card - A95XF3-AIR
+                      A95XF3-AIR
+**** List of PLAYBACK Hardware Devices ****
+card 0: A95XF3AIR [A95XF3-AIR], device 0: fe.dai-link-0 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: A95XF3AIR [A95XF3-AIR], device 1: fe.dai-link-1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: A95XF3AIR [A95XF3-AIR], device 2: fe.dai-link-2 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+== ALSA named devices (iec958/spdif here would mean the card exposes compressed passthrough) ==
+null
+    Discard all samples (playback) or generate zero samples (capture)
+default
+hw:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+hw:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+hw:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Direct hardware device without any conversions
+plughw:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+plughw:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+plughw:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Hardware device with all software conversions
+sysdefault:CARD=A95XF3AIR
+    A95XF3-AIR, 
+    Default Audio Device
+dmix:CARD=A95XF3AIR,DEV=0
+    A95XF3-AIR, 
+    Direct sample mixing device
+dmix:CARD=A95XF3AIR,DEV=1
+    A95XF3-AIR, 
+    Direct sample mixing device
+dmix:CARD=A95XF3AIR,DEV=2
+    A95XF3-AIR, 
+    Direct sample mixing device
+
+== ALSA mixer controls on card A95XF3AIR (DPCM front-end/back-end routing lives here, not in aplay -l; a backend route disabled/off here would explain audio failing with no error from mpv itself) ==
+numid=13,iface=MIXER,name='FRDDR_A SINK 1 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=14,iface=MIXER,name='FRDDR_A SINK 2 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=15,iface=MIXER,name='FRDDR_A SINK 3 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=10,iface=MIXER,name='FRDDR_A SRC 1 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=11,iface=MIXER,name='FRDDR_A SRC 2 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=12,iface=MIXER,name='FRDDR_A SRC 3 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=19,iface=MIXER,name='FRDDR_B SINK 1 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=20,iface=MIXER,name='FRDDR_B SINK 2 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=21,iface=MIXER,name='FRDDR_B SINK 3 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=16,iface=MIXER,name='FRDDR_B SRC 1 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=17,iface=MIXER,name='FRDDR_B SRC 2 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=18,iface=MIXER,name='FRDDR_B SRC 3 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=25,iface=MIXER,name='FRDDR_C SINK 1 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=26,iface=MIXER,name='FRDDR_C SINK 2 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=27,iface=MIXER,name='FRDDR_C SINK 3 SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 'OUT 0'
+  ; Item #1 'OUT 1'
+  ; Item #2 'OUT 2'
+  ; Item #3 'OUT 3'
+  ; Item #4 'OUT 4'
+  ; Item #5 'OUT 5'
+  ; Item #6 'OUT 6'
+  ; Item #7 'OUT 7'
+  : values=0
+numid=22,iface=MIXER,name='FRDDR_C SRC 1 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=23,iface=MIXER,name='FRDDR_C SRC 2 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=24,iface=MIXER,name='FRDDR_C SRC 3 EN Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=5,iface=MIXER,name='TDMOUT_B Gain Enable Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1,iface=MIXER,name='TDMOUT_B Lane 0 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=2,iface=MIXER,name='TDMOUT_B Lane 1 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=3,iface=MIXER,name='TDMOUT_B Lane 2 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=4,iface=MIXER,name='TDMOUT_B Lane 3 Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=255,step=0
+  : values=0,0
+numid=31,iface=MIXER,name='TDMOUT_B SRC SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'IN 0'
+  ; Item #1 'IN 1'
+  ; Item #2 'IN 2'
+  ; Item #3 'IN 3'
+  ; Item #4 'IN 4'
+  : values=0
+numid=28,iface=MIXER,name='TOHDMITX I2S SRC'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'I2S A'
+  ; Item #1 'I2S B'
+  ; Item #2 'I2S C'
+  : values=0
+numid=30,iface=MIXER,name='TOHDMITX SPDIF SRC'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'SPDIF A'
+  ; Item #1 'SPDIF B'
+  : values=0
+numid=29,iface=MIXER,name='TOHDMITX Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=9,iface=PCM,name='ELD',device=5
+  ; type=BYTES,access=r--v----,values=128
+  : values=0x10,0x00,0x07,0x00,0x67,0x12,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x22,0xf0,0x89,0x28,0x48,0x50,0x20,0x32,0x30,0x31,0x30,0x09,0x07,0x07,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=8,iface=PCM,name='IEC958 Playback Default',device=5
+  ; type=IEC958,access=rw------,values=1
+  : values=[AES0=0x04 AES1=0x00 AES2=0x00 AES3=0x01]
+numid=7,iface=PCM,name='IEC958 Playback Mask',device=5
+  ; type=IEC958,access=r-------,values=1
+  : values=[AES0=0xff AES1=0xff AES2=0xff AES3=0xff]
+numid=6,iface=PCM,name='Playback Channel Map',device=5
+  ; type=INTEGER,access=r--v-R--,values=8,min=0,max=36,step=0
+  : values=0,0,0,0,0,0,0,0
+  | container
+    | chmap-fixed=FL,FR
+
+== hardware video decode (v4l2m2m for mpv's hwdec) ==
+crw-rw---- 1 root video 81, 0 Dec  4 07:59 /dev/video0
+
+== USB devices and storage (a drive plugged in after this report last wrote won't appear here) ==
+1-1: NOVATEK USB Keyboard (idVendor=0461 idProduct=0010)
+1-2: Microsoft Microsoft® Nano Transceiver v1.0 (idVendor=045e idProduct=07b2)
+usb1: Linux 6.12.107+deb13-arm64 xhci-hcd xHCI Host Controller (idVendor=1d6b idProduct=0002)
+usb2: Linux 6.12.107+deb13-arm64 xhci-hcd xHCI Host Controller (idVendor=1d6b idProduct=0003)
+NAME          SIZE FSTYPE LABEL    MOUNTPOINT
+mmcblk0      29.1G                 
+├─mmcblk0p1   256M vfat   A95XBOOT /boot/firmware
+├─mmcblk0p2     2G ext4   RootFS-A /
+├─mmcblk0p3     2G ext4   RootFS-B 
+└─mmcblk0p4  24.9G ext4   STORAGE  /storage
+mmcblk1      57.9G                 
+mmcblk1boot0    4M                 
+mmcblk1boot1    4M                 
+
+== network ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+end0             DOWN           
+wlan0            UP             192.168.1.4/24 metric 1024 fe80::42aa:56ff:fe2b:da90/64 
+IDX LINK  TYPE     OPERATIONAL SETUP
+  1 lo    loopback carrier     unmanaged
+  2 end0  ether    no-carrier  configuring
+  3 wlan0 wlan     routable    configured
+
+3 links listed.
+
+== wi-fi ==
+sdio mmc2:0001:1: vendor=0x024c device=0xc822 class=0x07
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[   10.006169] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   14.481601] rtw_8822cs mmc2:0001:1: WOW Firmware version 9.9.4, H2C version 15
+[   14.492699] rtw_8822cs mmc2:0001:1: Firmware version 9.9.15, H2C version 15
+[   18.938882] wlan0: No basic rates, using min rate instead
+[   19.745583] wlan0: authenticate with 78:91:e9:07:46:8d (local address=40:aa:56:2b:da:90)
+[   20.141011] wlan0: send auth to 78:91:e9:07:46:8d (try 1/3)
+[   20.835160] wlan0: send auth to 78:91:e9:07:46:8d (try 2/3)
+[   20.861451] wlan0: authenticated
+[   20.865219] wlan0: associate with 78:91:e9:07:46:8d (try 1/3)
+[   20.913391] wlan0: RX AssocResp from 78:91:e9:07:46:8d (capab=0x411 status=0 aid=3)
+[   20.915439] wlan0: No basic rates, using min rate instead
+[   20.931932] wlan0: associated
+[  194.296413] firmware failed to ack driver for entering Deep Power mode
+iwd networks configured: 2
+                            Devices in Station Mode[1;90m                            [0m
+[90m--------------------------------------------------------------------------------
+[0m[1;90m  Name                  State            Scanning
+[0m[90m--------------------------------------------------------------------------------
+[0m  wlan0                 connected                  
+
+Dec 04 07:59:46 ashipaos systemd[1]: Starting iwd.service - Wireless service...
+Dec 04 07:59:47 ashipaos iwd[508]: Wireless daemon version 3.8
+Dec 04 07:59:47 ashipaos iwd[508]: Loaded configuration from /etc/iwd/main.conf
+Dec 04 07:59:47 ashipaos systemd[1]: Started iwd.service - Wireless service.
+Dec 04 07:59:47 ashipaos iwd[508]: station: Network configuration is disabled.
+Dec 04 07:59:47 ashipaos iwd[508]: Wiphy: 0, Name: phy0
+Dec 04 07:59:47 ashipaos iwd[508]:         Permanent Address: 40:aa:56:2b:da:90
+Dec 04 07:59:47 ashipaos iwd[508]:         2.4GHz Band:
+Dec 04 07:59:47 ashipaos iwd[508]:                 Bitrates (non-HT):
+Dec 04 07:59:47 ashipaos iwd[508]:                          1.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                          2.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                          5.5 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         11.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                          6.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                          9.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         12.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         18.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         24.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         36.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         48.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         54.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                 HT Capabilities:
+Dec 04 07:59:47 ashipaos iwd[508]:                         HT40
+Dec 04 07:59:47 ashipaos iwd[508]:                         Short GI for 20Mhz
+Dec 04 07:59:47 ashipaos iwd[508]:                         Short GI for 40Mhz
+Dec 04 07:59:47 ashipaos iwd[508]:                 HT RX MCS indexes:
+Dec 04 07:59:47 ashipaos iwd[508]:                         0-15
+Dec 04 07:59:47 ashipaos iwd[508]:                         32
+Dec 04 07:59:47 ashipaos iwd[508]:         5GHz Band:
+Dec 04 07:59:47 ashipaos iwd[508]:                 Bitrates (non-HT):
+Dec 04 07:59:47 ashipaos iwd[508]:                          6.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                          9.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         12.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         18.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         24.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         36.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         48.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                         54.0 Mbps
+Dec 04 07:59:47 ashipaos iwd[508]:                 HT Capabilities:
+Dec 04 07:59:47 ashipaos iwd[508]:                         HT40
+Dec 04 07:59:47 ashipaos iwd[508]:                         Short GI for 20Mhz
+Dec 04 07:59:47 ashipaos iwd[508]:                         Short GI for 40Mhz
+Dec 04 07:59:47 ashipaos iwd[508]:                 HT RX MCS indexes:
+Dec 04 07:59:47 ashipaos iwd[508]:                         0-15
+Dec 04 07:59:47 ashipaos iwd[508]:                         32
+Dec 04 07:59:47 ashipaos iwd[508]:                 VHT Capabilities:
+Dec 04 07:59:47 ashipaos iwd[508]:                         Short GI for 80Mhz
+Dec 04 07:59:47 ashipaos iwd[508]:                         Max RX MCS: 0-9 for NSS: 2
+Dec 04 07:59:47 ashipaos iwd[508]:                         Max TX MCS: 0-9 for NSS: 2
+Dec 04 07:59:47 ashipaos iwd[508]:         Ciphers: BIP-CMAC-256 BIP-GMAC-256 BIP-GMAC-128 CCMP-256
+Dec 04 07:59:47 ashipaos iwd[508]:                  GCMP-256 GCMP-128 BIP-CMAC-128 CCMP-128
+Dec 04 07:59:47 ashipaos iwd[508]:                  TKIP
+Dec 04 07:59:47 ashipaos iwd[508]:         Supported iftypes: station
+Dec 04 07:59:47 ashipaos iwd[508]:         Driver Flags: DefaultInterface
+Dec 04 07:59:47 ashipaos iwd[508]: Wiphy phy0 will only use the default interface
+Dec 04 07:59:48 ashipaos iwd[508]: event: state, old: disconnected, new: autoconnect_quick
+Dec 04 07:59:49 ashipaos iwd[508]: event: connect-info, ssid: NXNEW, bss: 78:91:e9:07:46:8d, signal: -55, load: 0/255
+Dec 04 07:59:49 ashipaos iwd[508]: event: state, old: autoconnect_quick, new: connecting (auto)
+Dec 04 07:59:52 ashipaos iwd[508]: hardware_rekey not supported
+Dec 04 07:59:52 ashipaos iwd[508]: event: state, old: connecting (auto), new: connected
+
+== journal warnings (this boot) ==
+Dec 04 07:59:40 ashipaos kernel: KASLR disabled due to lack of seed
+Dec 04 07:59:41 ashipaos kernel: dwc2 ff400000.usb: supply vusb_d not found, using dummy regulator
+Dec 04 07:59:41 ashipaos kernel: dwc2 ff400000.usb: supply vusb_a not found, using dummy regulator
+Dec 04 07:59:41 ashipaos systemd-journald[279]: File /var/log/journal/4621f58d406c4606b6bf58dba0cd507d/system.journal corrupted or uncleanly shut down, renaming and replacing.
+Dec 04 07:59:42 ashipaos systemd-udevd[328]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 04 07:59:42 ashipaos systemd-udevd[328]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.
+Dec 04 07:59:42 ashipaos systemd-udevd[328]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 04 07:59:42 ashipaos systemd-udevd[328]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.
+Dec 04 07:59:43 ashipaos kernel: meson-pwm ff802000.pwm: using obsolete compatible, please consider updating dt
+Dec 04 07:59:43 ashipaos kernel: meson-gx-mmc ffe03000.mmc: card claims to support voltages below defined range
+Dec 04 07:59:44 ashipaos kernel: debugfs: Directory 'ff800280.cec' with parent 'regmap' already present!
+Dec 04 07:59:44 ashipaos kernel: FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 04 07:59:44 ashipaos kernel: meson-drm ff900000.vpu: DSI transceiver device is disabled
+Dec 04 07:59:44 ashipaos kernel: panfrost ffe40000.gpu: error -ENODEV: _opp_set_regulators: no regulator (mali) found
+Dec 04 07:59:44 ashipaos kernel: meson_vdec: module is from the staging directory, the quality is unknown, you have been warned.
+Dec 04 07:59:45 ashipaos (udev-worker)[345]: controlC0: Process '/usr/sbin/alsactl -E HOME=/run/alsa -E XDG_RUNTIME_DIR=/run/alsa/runtime restore 0' failed with exit code 99.
+Dec 04 07:59:50 ashipaos kernel: rtw_8822cs mmc2:0001:1: failed to do dpk calibration
+Dec 04 08:03:56 ashipaos kernel: ------------[ cut here ]------------
+Dec 04 08:03:56 ashipaos kernel: firmware failed to ack driver for entering Deep Power mode
+Dec 04 08:03:56 ashipaos kernel: WARNING: CPU: 0 PID: 12 at drivers/net/wireless/realtek/rtw88/ps.c:105 rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 04 08:03:56 ashipaos kernel: Modules linked in: aes_ce_ccm algif_aead des_generic libdes algif_skcipher md4 algif_hash af_alg binfmt_misc snd_soc_hdmi_codec dw_hdmi_i2s_audio rtw88_8822cs rtw88_8822c ir_nec_decoder rtw88_sdio rtw88_core mac80211 libarc4 aes_ce_blk aes_ce_cipher snd_soc_meson_axg_sound_card snd_soc_meson_axg_frddr crct10dif_ce snd_soc_meson_g12a_tohdmitx snd_soc_meson_axg_tdm_interface snd_soc_meson_card_utils snd_soc_meson_axg_tdmout polyval_ce snd_soc_meson_axg_fifo snd_soc_meson_codec_glue polyval_generic snd_soc_meson_axg_tdm_formatter meson_vdec(C) snd_soc_core ghash_ce videobuf2_dma_contig v4l2_mem2mem panfrost gf128mul snd_compress videobuf2_memops sha2_ce meson_dw_hdmi gpu_sched videobuf2_v4l2 sha256_arm64 snd_pcm_dmaengine snd_pcm sha1_ce meson_drm drm_shmem_helper videodev dw_hdmi meson_saradc ao_cec_g12a snd_timer industrialio cec snd videobuf2_common meson_ir drm_dma_helper drm_display_helper rc_core soundcore nls_ascii pwm_meson mc nls_cp437 display_connector meson_rng vfat fat cpufreq_dt drm_kms_helper
+Dec 04 08:03:56 ashipaos kernel:  evdev joydev cfg80211 rfkill pkcs8_key_parser drm efi_pstore configfs nfnetlink ip_tables x_tables autofs4 hid_generic usbhid hid ext4 mbcache jbd2 crc32c_generic xhci_plat_hcd xhci_hcd dwc2 dwc3 udc_core meson_gxl smsc usbcore crc16 dwmac_generic ulpi dwmac_meson8b stmmac_platform stmmac axg_audio sclk_div mdio_mux_meson_g12a pcs_xpcs reset_meson_audio_arb clk_phase phylink meson_canvas mdio_mux mdio_devres of_mdio rtc_meson_vrtc meson_gxbb_wdt fixed_phy dwc3_meson_g12a fwnode_mdio libphy usb_common meson_gx_mmc pwm_regulator nvmem_meson_efuse clk_pwm fixed
+Dec 04 08:03:56 ashipaos kernel: CPU: 0 UID: 0 PID: 12 Comm: kworker/u16:0 Tainted: G         C         6.12.107+deb13-arm64 #1  Debian 6.12.107-1
+Dec 04 08:03:56 ashipaos kernel: Tainted: [C]=CRAP
+Dec 04 08:03:56 ashipaos kernel: Hardware name: Shenzhen CYX Industrial Co., Ltd A95XF3-AIR (DT)
+Dec 04 08:03:56 ashipaos kernel: Workqueue: phy0 rtw_watch_dog_work [rtw88_core]
+Dec 04 08:03:56 ashipaos kernel: pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+Dec 04 08:03:56 ashipaos kernel: pc : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 04 08:03:56 ashipaos kernel: lr : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 04 08:03:56 ashipaos kernel: sp : ffff800082573cb0
+Dec 04 08:03:56 ashipaos kernel: x29: ffff800082573cb0 x28: ffff000000206780 x27: ffff000000011c00
+Dec 04 08:03:56 ashipaos kernel: x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+Dec 04 08:03:56 ashipaos kernel: x23: 0000000000000001 x22: 0000000000000001 x21: 0000000000000000
+Dec 04 08:03:56 ashipaos kernel: x20: 0000000000000000 x19: ffff00000427a020 x18: 0000000000000006
+Dec 04 08:03:56 ashipaos kernel: x17: 0000000000000018 x16: 0000000000000ac8 x15: ffff80008257386f
+Dec 04 08:03:56 ashipaos kernel: x14: 0000000000000000 x13: 65646f6d20726577 x12: ffff8000820c2070
+Dec 04 08:03:56 ashipaos kernel: x11: ffff80008206a0c8 x10: ffff8000820c20c8 x9 : ffff800080268310
+Dec 04 08:03:56 ashipaos kernel: x8 : 0000000000000001 x7 : 0000000000017fe8 x6 : c0000000ffffefff
+Dec 04 08:03:56 ashipaos kernel: x5 : ffff0000e476d488 x4 : 0000000000000000 x3 : 0000000000000000
+Dec 04 08:03:56 ashipaos kernel: x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff00000027a500
+Dec 04 08:03:56 ashipaos kernel: Call trace:
+Dec 04 08:03:56 ashipaos kernel:  rtw_power_mode_change+0x134/0x190 [rtw88_core]
+Dec 04 08:03:56 ashipaos kernel:  rtw_sdio_deep_ps+0x98/0xe0 [rtw88_sdio]
+Dec 04 08:03:56 ashipaos kernel:  rtw_enter_lps+0xf4/0x140 [rtw88_core]
+Dec 04 08:03:56 ashipaos kernel:  rtw_watch_dog_work+0x29c/0x2b8 [rtw88_core]
+Dec 04 08:03:56 ashipaos kernel:  process_one_work+0x178/0x3e0
+Dec 04 08:03:56 ashipaos kernel:  worker_thread+0x1b8/0x3a0
+Dec 04 08:03:56 ashipaos kernel:  kthread+0xe8/0xf8
+Dec 04 08:03:56 ashipaos kernel:  ret_from_fork+0x10/0x20
+Dec 04 08:03:56 ashipaos kernel: ---[ end trace 0000000000000000 ]---
+
+== kernel log (tail) ==
+[    2.173890] NET: Registered PF_INET6 protocol family
+[    2.200961] Segment Routing with IPv6
+[    2.201087] In-situ OAM (IOAM) with IPv6
+[    2.203053] mip6: Mobile IPv6
+[    2.205908] NET: Registered PF_PACKET protocol family
+[    2.211055] mpls_gso: MPLS GSO support
+[    2.225872] registered taskstats version 1
+[    2.226326] Loading compiled-in X.509 certificates
+[    2.333017] Loaded X.509 cert 'Build time autogenerated kernel key: 3ab51d028bcd3a6bc9dcb3bd39fe728d90affb15'
+[    2.349270] Demotion targets for Node 0: null
+[    2.349934] Key type .fscrypt registered
+[    2.351916] Key type fscrypt-provisioning registered
+[    2.479140] Key type encrypted registered
+[    2.479209] AppArmor: AppArmor sha256 policy hashing enabled
+[    2.483242] ima: No TPM chip found, activating TPM-bypass!
+[    2.488655] ima: Allocated hash algorithm: sha256
+[    2.493369] ima: No architecture policies found
+[    2.497895] evm: Initialising EVM extended attributes:
+[    2.502945] evm: security.selinux
+[    2.506234] evm: security.SMACK64 (disabled)
+[    2.510479] evm: security.SMACK64EXEC (disabled)
+[    2.515073] evm: security.SMACK64TRANSMUTE (disabled)
+[    2.520099] evm: security.SMACK64MMAP (disabled)
+[    2.524692] evm: security.apparmor
+[    2.528078] evm: security.ima
+[    2.531021] evm: security.capability
+[    2.534573] evm: HMAC attrs: 0x1
+[    2.638189] clk: Disabling unused clocks
+[    2.638431] PM: genpd: Disabling unused power domains
+[    2.648060] Freeing unused kernel memory: 3136K
+[    2.707322] Checked W+X mappings: passed, no W+X pages found
+[    2.707442] Run /init as init process
+[    2.711030]   with arguments:
+[    2.711041]     /init
+[    2.711049]   with environment:
+[    2.711056]     HOME=/
+[    2.711063]     TERM=linux
+[    4.044021] meson-gx-mmc ffe05000.mmc: Got CD GPIO
+[    4.046041] meson-gx-mmc ffe07000.mmc: allocated mmc-pwrseq
+[    4.151529] mmc0: new high speed SDHC card at address 0001
+[    4.153879] dwc3-meson-g12a ffe09000.usb: USB2 ports: 2
+[    4.156639] dwc3-meson-g12a ffe09000.usb: USB3 ports: 1
+[    4.167416] mmcblk0: mmc0:0001 SD16G 29.1 GiB
+[    4.209121] mmc1: new HS200 MMC card at address 0001
+[    4.236317]  mmcblk0: p1 p2 p3 p4
+[    4.255139] meson-vrtc ff8000a8.rtc: registered as rtc0
+[    4.255228] meson-vrtc ff8000a8.rtc: setting system clock to 1970-01-01T00:00:04 UTC (4)
+[    4.260565] mmcblk1: mmc1:0001 SGY3XD 57.9 GiB
+[    4.286071] mmcblk1boot0: mmc1:0001 SGY3XD 4.00 MiB
+[    4.291403] mmcblk1boot1: mmc1:0001 SGY3XD 4.00 MiB
+[    4.299354] mmcblk1rpmb: mmc1:0001 SGY3XD 4.00 MiB, chardev (238:0)
+[    4.460731] meson8b-dwmac ff3f0000.ethernet: IRQ eth_wake_irq not found
+[    4.461785] meson8b-dwmac ff3f0000.ethernet: IRQ sfty not found
+[    4.468427] meson8b-dwmac ff3f0000.ethernet: PTP uses main clock
+[    4.489306] meson8b-dwmac ff3f0000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[    4.490846] meson8b-dwmac ff3f0000.ethernet: 	DWMAC1000
+[    4.496128] meson8b-dwmac ff3f0000.ethernet: DMA HW capability register supported
+[    4.503532] meson8b-dwmac ff3f0000.ethernet: RX Checksum Offload Engine supported
+[    4.510985] meson8b-dwmac ff3f0000.ethernet: COE Type 2
+[    4.516163] meson8b-dwmac ff3f0000.ethernet: TX Checksum insertion supported
+[    4.523181] meson8b-dwmac ff3f0000.ethernet: Wake-Up On Lan supported
+[    4.533988] meson8b-dwmac ff3f0000.ethernet: Normal descriptors
+[    4.535471] meson8b-dwmac ff3f0000.ethernet: Ring mode enabled
+[    4.541319] meson8b-dwmac ff3f0000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    4.609222] usbcore: registered new interface driver usbfs
+[    4.609346] usbcore: registered new interface driver hub
+[    4.613600] meson8b-dwmac ff3f0000.ethernet end0: renamed from eth0
+[    4.615420] usbcore: registered new device driver usb
+[    4.731888] dwc2 ff400000.usb: supply vusb_d not found, using dummy regulator
+[    4.733674] dwc2 ff400000.usb: supply vusb_a not found, using dummy regulator
+[    4.740946] dwc2 ff400000.usb: EPs: 7, dedicated fifos, 712 entries in SPRAM
+[    4.857829] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    4.857914] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[    4.865733] xhci-hcd xhci-hcd.1.auto: hcc params 0x0228fe6c hci version 0x110 quirks 0x0000808000000010
+[    4.874842] xhci-hcd xhci-hcd.1.auto: irq 20, io mem 0xff500000
+[    4.880788] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    4.886117] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 2
+[    4.893774] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.0 SuperSpeed
+[    4.900470] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    4.908458] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.915621] usb usb1: Product: xHCI Host Controller
+[    4.920470] usb usb1: Manufacturer: Linux 6.12.107+deb13-arm64 xhci-hcd
+[    4.927057] usb usb1: SerialNumber: xhci-hcd.1.auto
+[    4.932835] hub 1-0:1.0: USB hub found
+[    4.935730] hub 1-0:1.0: 2 ports detected
+[    4.940517] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    4.947905] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[    4.955932] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.963146] usb usb2: Product: xHCI Host Controller
+[    4.967968] usb usb2: Manufacturer: Linux 6.12.107+deb13-arm64 xhci-hcd
+[    4.974560] usb usb2: SerialNumber: xhci-hcd.1.auto
+[    4.980214] hub 2-0:1.0: USB hub found
+[    4.983211] hub 2-0:1.0: 1 port detected
+[    5.209415] usb 1-1: new low-speed USB device number 2 using xhci-hcd
+[    5.366412] usb 1-1: New USB device found, idVendor=0461, idProduct=0010, bcdDevice= 1.04
+[    5.368986] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    5.376137] usb 1-1: Product: USB Keyboard
+[    5.380181] usb 1-1: Manufacturer: NOVATEK
+[    5.486188] hid: raw HID events driver (C) Jiri Kosina
+[    5.529403] usbcore: registered new interface driver usbhid
+[    5.529464] usbhid: USB HID core driver
+[    5.533271] usb 1-2: new full-speed USB device number 3 using xhci-hcd
+[    5.572024] input: NOVATEK USB Keyboard as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-1/1-1:1.0/0003:0461:0010.0001/input/input0
+[    5.681331] usb 1-2: New USB device found, idVendor=045e, idProduct=07b2, bcdDevice= 7.04
+[    5.683907] usb 1-2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    5.691036] usb 1-2: Product: Microsoft® Nano Transceiver v1.0
+[    5.693566] hid-generic 0003:0461:0010.0001: input,hidraw0: USB HID v1.10 Keyboard [NOVATEK USB Keyboard] on usb-xhci-hcd.1.auto-1/input0
+[    5.696929] usb 1-2: Manufacturer: Microsoft
+[    5.709893] input: NOVATEK USB Keyboard System Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-1/1-1:1.1/0003:0461:0010.0002/input/input1
+[    5.743600] input: Microsoft Microsoft® Nano Transceiver v1.0 as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.0/0003:045E:07B2.0003/input/input3
+[    5.781456] input: NOVATEK USB Keyboard Consumer Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-1/1-1:1.1/0003:0461:0010.0002/input/input2
+[    5.889612] hid-generic 0003:045E:07B2.0003: input,hidraw1: USB HID v1.11 Keyboard [Microsoft Microsoft® Nano Transceiver v1.0] on usb-xhci-hcd.1.auto-2/input0
+[    5.889767] hid-generic 0003:0461:0010.0002: input,hidraw2: USB HID v1.10 Device [NOVATEK USB Keyboard] on usb-xhci-hcd.1.auto-1/input1
+[    5.907570] input: Microsoft Microsoft® Nano Transceiver v1.0 Mouse as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.1/0003:045E:07B2.0004/input/input4
+[    5.927405] input: Microsoft Microsoft® Nano Transceiver v1.0 Consumer Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.1/0003:045E:07B2.0004/input/input5
+[    5.944758] hid-generic 0003:045E:07B2.0004: input,hidraw3: USB HID v1.11 Mouse [Microsoft Microsoft® Nano Transceiver v1.0] on usb-xhci-hcd.1.auto-2/input1
+[    5.968145] input: Microsoft Microsoft® Nano Transceiver v1.0 Consumer Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.2/0003:045E:07B2.0005/input/input6
+[    6.033482] input: Microsoft Microsoft® Nano Transceiver v1.0 System Control as /devices/platform/soc/ffe09000.usb/ff500000.usb/xhci-hcd.1.auto/usb1/1-2/1-2:1.2/0003:045E:07B2.0005/input/input8
+[    6.045897] hid-generic 0003:045E:07B2.0005: input,hiddev0,hidraw4: USB HID v1.11 Device [Microsoft Microsoft® Nano Transceiver v1.0] on usb-xhci-hcd.1.auto-2/input2
+[    6.588020] EXT4-fs (mmcblk0p2): recovery complete
+[    6.589769] EXT4-fs (mmcblk0p2): mounted filesystem ad282540-0291-4cf1-a3a5-fa2d49b030b2 r/w with ordered data mode. Quota mode: none.
+[    6.914497] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[    7.711298] systemd[1]: System time advanced to timestamp on /var/lib/systemd/timesync/clock: Fri 2026-12-04 07:59:38 UTC
+[    7.819858] systemd[1]: Inserted module 'autofs4'
+[    8.005268] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    8.034093] systemd[1]: Detected architecture arm64.
+[    8.070608] systemd[1]: Hostname set to <ashipaos>.
+[    8.664273] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[    9.513585] systemd[1]: Queued start job for default target graphical.target.
+[    9.602848] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    9.608894] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    9.617344] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[    9.626173] systemd[1]: Created slice system-systemd\x2dgrowfs.slice - Slice /system/systemd-growfs.
+[    9.634530] systemd[1]: Created slice user.slice - User and Session Slice.
+[    9.639539] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    9.650361] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    9.661690] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[    9.672948] systemd[1]: Expecting device dev-disk-by\x2dlabel-A95XBOOT.device - /dev/disk/by-label/A95XBOOT...
+[    9.682738] systemd[1]: Expecting device dev-disk-by\x2dlabel-STORAGE.device - /dev/disk/by-label/STORAGE...
+[    9.692492] systemd[1]: Expecting device dev-ttyAML0.device - /dev/ttyAML0...
+[    9.699814] systemd[1]: Reached target paths.target - Path Units.
+[    9.705760] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    9.712892] systemd[1]: Reached target slices.target - Slice Units.
+[    9.719226] systemd[1]: Reached target swap.target - Swaps.
+[    9.730759] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    9.734784] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    9.743679] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    9.752567] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    9.760085] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[    9.767619] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    9.779178] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    9.791547] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    9.799758] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    9.815217] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    9.823904] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    9.833677] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[    9.845990] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    9.859385] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    9.908156] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[    9.920435] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    9.932088] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    9.946429] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    9.970509] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    9.998392] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[   10.006169] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   10.038510] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   10.082512] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   10.094557] systemd[1]: Starting systemd-network-generator.service - Generate Network Units from Kernel Command Line...
+[   10.100447] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.126336] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   10.133945] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.158355] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   10.186485] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   10.236620] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[   10.239637] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   10.239701] Asymmetric key parser 'pkcs8' registered
+[   10.252475] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   10.260054] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   10.267239] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   10.269637] systemd-journald[279]: Collecting audit messages is disabled.
+[   10.282413] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[   10.294404] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   10.301080] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   10.306573] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[   10.316120] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   10.321626] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   10.330124] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   10.335943] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   10.345599] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   10.350997] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   10.360362] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   10.370010] systemd[1]: Finished systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[   10.382956] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   10.390116] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   10.404144] systemd[1]: Reached target network-pre.target - Preparation for Network.
+[   10.414429] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   10.426637] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[   10.439298] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[   10.453682] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   10.510610] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   10.521128] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   10.534380] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   10.545807] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.558803] systemd[1]: Started systemd-journald.service - Journal Service.
+[   10.775846] systemd-journald[279]: Received client request to flush runtime journal.
+[   10.785500] systemd-journald[279]: File /var/log/journal/4621f58d406c4606b6bf58dba0cd507d/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[   11.893247] random: crng init done
+[   12.514235] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   12.550604] Loaded X.509 cert 'benh@debian.org: 577e021cb980e0e820821ba7b54b4961b8b4fadf'
+[   12.554059] Loaded X.509 cert 'romain.perier@gmail.com: 3abbc6ec146e09d1b6016ab9d6cf71dd233f0328'
+[   12.562944] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   12.568468] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   12.775808] meson8b-dwmac ff3f0000.ethernet end0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[   12.838190] meson8b-dwmac ff3f0000.ethernet end0: PHY [mdio_mux-0.1:08] driver [Meson G12A Internal PHY] (irq=19)
+[   12.853293] meson8b-dwmac ff3f0000.ethernet end0: No Safety Features support found
+[   12.855262] meson8b-dwmac ff3f0000.ethernet end0: PTP not supported by HW
+[   12.868178] meson8b-dwmac ff3f0000.ethernet end0: configuring for phy/rmii link mode
+[   13.123515] mc: Linux media interface: v0.10
+[   13.147017] meson-pwm ff802000.pwm: using obsolete compatible, please consider updating dt
+[   13.236642] meson-gx-mmc ffe03000.mmc: allocated mmc-pwrseq
+[   13.249328] Registered IR keymap rc-empty
+[   13.249513] rc rc0: meson-ir as /devices/platform/soc/ff800000.bus/ff808000.ir/rc/rc0
+[   13.281337] rc rc0: lirc_dev: driver meson-ir registered at minor = 0, raw IR receiver, no transmitter
+[   13.286897] meson-gx-mmc ffe03000.mmc: card claims to support voltages below defined range
+[   13.301459] input: meson-ir as /devices/platform/soc/ff800000.bus/ff808000.ir/rc/rc0/input9
+[   13.317129] rc rc0: sw decoder init
+[   13.317404] meson-ir ff808000.ir: receiver initialized
+[   13.345965] debugfs: Directory 'ff800280.cec' with parent 'regmap' already present!
+[   13.349831] mmc2: new ultra high speed SDR104 SDIO card at address 0001
+[   13.378915] Registered IR keymap rc-cec
+[   13.379101] rc rc1: meson_g12a_ao_cec as /devices/platform/soc/ff800000.bus/ff800280.cec/rc/rc1
+[   13.407900] input: meson_g12a_ao_cec as /devices/platform/soc/ff800000.bus/ff800280.cec/rc/rc1/input10
+[   13.418491] videodev: Linux video capture interface: v2.00
+[   13.447252] meson-drm ff900000.vpu: Queued 2 outputs on vpu
+[   13.500402] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[   13.521315] meson-dw-hdmi ff600000.hdmi-tx: Detected HDMI TX controller v2.01a with HDCP (meson_dw_hdmi_phy)
+[   13.544659] meson-dw-hdmi ff600000.hdmi-tx: registered DesignWare HDMI I2C bus driver
+[   13.556682] meson-drm ff900000.vpu: bound ff600000.hdmi-tx (ops meson_dw_hdmi_ops [meson_dw_hdmi])
+[   13.560279] meson-drm ff900000.vpu: DSI transceiver device is disabled
+[   13.572950] panfrost ffe40000.gpu: clock rate = 24000000
+[   13.573079] panfrost ffe40000.gpu: error -ENODEV: _opp_set_regulators: no regulator (mali) found
+[   13.604690] [drm] Initialized meson 1.0.0 for ff900000.vpu on minor 0
+[   13.610976] panfrost ffe40000.gpu: mali-g31 id 0x7093 major 0x0 minor 0x0 status 0x0
+[   13.613261] panfrost ffe40000.gpu: features: 00000000,000027f7, issues: 00000000,00000400
+[   13.621450] panfrost ffe40000.gpu: Features: L2:0x07100206 Shader:0x00000000 Tiler:0x00000209 Mem:0x1 MMU:0x00002821 AS:0xff JS:0x7
+[   13.633302] panfrost ffe40000.gpu: shader_present=0x1 l2_present=0x1
+[   13.639159] meson_vdec: module is from the staging directory, the quality is unknown, you have been warned.
+[   13.696540] [drm] Initialized panfrost 1.2.0 for ffe40000.gpu on minor 1
+[   14.386205] IR NEC protocol handler initialized
+[   14.426140] Console: switching to colour frame buffer device 200x56
+[   14.453336] meson-drm ff900000.vpu: [drm] fb0: mesondrmfb frame buffer device
+[   14.481601] rtw_8822cs mmc2:0001:1: WOW Firmware version 9.9.4, H2C version 15
+[   14.492699] rtw_8822cs mmc2:0001:1: Firmware version 9.9.15, H2C version 15
+[   15.030626] EXT4-fs (mmcblk0p4): mounted filesystem f80ee351-cac0-43ad-9652-db7cc90f06a1 r/w with ordered data mode. Quota mode: none.
+[   15.151152] EXT4-fs (mmcblk0p4): resizing filesystem from 6518272 to 6518272 blocks
+[   16.284620] NET: Registered PF_ALG protocol family
+[   16.371726] alg: No test for hmac(md4) (hmac(md4-generic))
+[   18.938882] wlan0: No basic rates, using min rate instead
+[   19.745583] wlan0: authenticate with 78:91:e9:07:46:8d (local address=40:aa:56:2b:da:90)
+[   20.070482] rtw_8822cs mmc2:0001:1: failed to do dpk calibration
+[   20.141011] wlan0: send auth to 78:91:e9:07:46:8d (try 1/3)
+[   20.835160] wlan0: send auth to 78:91:e9:07:46:8d (try 2/3)
+[   20.861451] wlan0: authenticated
+[   20.865219] wlan0: associate with 78:91:e9:07:46:8d (try 1/3)
+[   20.913391] wlan0: RX AssocResp from 78:91:e9:07:46:8d (capab=0x411 status=0 aid=3)
+[   20.915439] wlan0: No basic rates, using min rate instead
+[   20.931932] wlan0: associated
+[  194.296364] ------------[ cut here ]------------
+[  194.296413] firmware failed to ack driver for entering Deep Power mode
+[  194.302029] WARNING: CPU: 0 PID: 12 at drivers/net/wireless/realtek/rtw88/ps.c:105 rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  194.313479] Modules linked in: aes_ce_ccm algif_aead des_generic libdes algif_skcipher md4 algif_hash af_alg binfmt_misc snd_soc_hdmi_codec dw_hdmi_i2s_audio rtw88_8822cs rtw88_8822c ir_nec_decoder rtw88_sdio rtw88_core mac80211 libarc4 aes_ce_blk aes_ce_cipher snd_soc_meson_axg_sound_card snd_soc_meson_axg_frddr crct10dif_ce snd_soc_meson_g12a_tohdmitx snd_soc_meson_axg_tdm_interface snd_soc_meson_card_utils snd_soc_meson_axg_tdmout polyval_ce snd_soc_meson_axg_fifo snd_soc_meson_codec_glue polyval_generic snd_soc_meson_axg_tdm_formatter meson_vdec(C) snd_soc_core ghash_ce videobuf2_dma_contig v4l2_mem2mem panfrost gf128mul snd_compress videobuf2_memops sha2_ce meson_dw_hdmi gpu_sched videobuf2_v4l2 sha256_arm64 snd_pcm_dmaengine snd_pcm sha1_ce meson_drm drm_shmem_helper videodev dw_hdmi meson_saradc ao_cec_g12a snd_timer industrialio cec snd videobuf2_common meson_ir drm_dma_helper drm_display_helper rc_core soundcore nls_ascii pwm_meson mc nls_cp437 display_connector meson_rng vfat fat cpufreq_dt drm_kms_helper
+[  194.313676]  evdev joydev cfg80211 rfkill pkcs8_key_parser drm efi_pstore configfs nfnetlink ip_tables x_tables autofs4 hid_generic usbhid hid ext4 mbcache jbd2 crc32c_generic xhci_plat_hcd xhci_hcd dwc2 dwc3 udc_core meson_gxl smsc usbcore crc16 dwmac_generic ulpi dwmac_meson8b stmmac_platform stmmac axg_audio sclk_div mdio_mux_meson_g12a pcs_xpcs reset_meson_audio_arb clk_phase phylink meson_canvas mdio_mux mdio_devres of_mdio rtc_meson_vrtc meson_gxbb_wdt fixed_phy dwc3_meson_g12a fwnode_mdio libphy usb_common meson_gx_mmc pwm_regulator nvmem_meson_efuse clk_pwm fixed
+[  194.453620] CPU: 0 UID: 0 PID: 12 Comm: kworker/u16:0 Tainted: G         C         6.12.107+deb13-arm64 #1  Debian 6.12.107-1
+[  194.464884] Tainted: [C]=CRAP
+[  194.467829] Hardware name: Shenzhen CYX Industrial Co., Ltd A95XF3-AIR (DT)
+[  194.474764] Workqueue: phy0 rtw_watch_dog_work [rtw88_core]
+[  194.480310] pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  194.487242] pc : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  194.493136] lr : rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  194.499028] sp : ffff800082573cb0
+[  194.502321] x29: ffff800082573cb0 x28: ffff000000206780 x27: ffff000000011c00
+[  194.509428] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[  194.516536] x23: 0000000000000001 x22: 0000000000000001 x21: 0000000000000000
+[  194.523641] x20: 0000000000000000 x19: ffff00000427a020 x18: 0000000000000006
+[  194.530748] x17: 0000000000000018 x16: 0000000000000ac8 x15: ffff80008257386f
+[  194.537855] x14: 0000000000000000 x13: 65646f6d20726577 x12: ffff8000820c2070
+[  194.544961] x11: ffff80008206a0c8 x10: ffff8000820c20c8 x9 : ffff800080268310
+[  194.552068] x8 : 0000000000000001 x7 : 0000000000017fe8 x6 : c0000000ffffefff
+[  194.559175] x5 : ffff0000e476d488 x4 : 0000000000000000 x3 : 0000000000000000
+[  194.566281] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff00000027a500
+[  194.573389] Call trace:
+[  194.575816]  rtw_power_mode_change+0x134/0x190 [rtw88_core]
+[  194.581362]  rtw_sdio_deep_ps+0x98/0xe0 [rtw88_sdio]
+[  194.586302]  rtw_enter_lps+0xf4/0x140 [rtw88_core]
+[  194.591068]  rtw_watch_dog_work+0x29c/0x2b8 [rtw88_core]
+[  194.596355]  process_one_work+0x178/0x3e0
+[  194.600342]  worker_thread+0x1b8/0x3a0
+[  194.604069]  kthread+0xe8/0xf8
+[  194.607103]  ret_from_fork+0x10/0x20
+[  194.610657] ---[ end trace 0000000000000000 ]---

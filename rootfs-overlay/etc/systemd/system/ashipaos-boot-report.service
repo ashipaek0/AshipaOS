@@ -1,22 +1,22 @@
 # No-UART diagnostics: rewrite ashipaos-stage3-linux.txt on the SD card's boot
-# partition (LABEL=A95XBOOT, mounted at /boot/firmware) 1, 3 and 10 minutes
-# after boot, then every 5 minutes after that for the rest of the boot.
-# Type=simple and no After=multi-user.target, so it never holds up or cycles
-# with the boot target.
+# partition (LABEL=A95XBOOT, mounted at /boot/firmware) every minute, for as
+# long as the box stays up. Type=simple and no After=multi-user.target, so it
+# never holds up or cycles with the boot target.
 #
-# The open-ended tail past 10 minutes exists because a real test session on
-# this box runs well past that (evidence/amlogic/a95x-f3-air/boot-2026-12-01/
-# boot-2026-12-03/: a report captured at the 3-minute mark never saw whatever
-# was tested afterward, because the service had already exited by the time
-# testing continued). A FAT rewrite is cheap; stopping to save SD wear is not
-# worth losing the diagnostics.
+# Was 1/3/10 minutes then every 5: too coarse. A report pulled right after a
+# short test run (evidence/amlogic/a95x-f3-air/boot-2026-12-04/: card pulled
+# a few minutes after boot, testing done entirely inside the dead zone
+# between the 3- and 10-minute writes) showed nothing from the test at all,
+# just the login that happened to finish moments before the 3-minute write.
+# A FAT rewrite every minute is cheap; stopping to save SD wear is not worth
+# losing the diagnostics.
 [Unit]
 Description=AshipaOS boot report on the SD boot partition
 After=local-fs.target
 
 [Service]
 Type=simple
-ExecStart=/bin/sh -c 'for delay in 60 120 420; do sleep $delay; /usr/libexec/ashipaos-boot-report; done; while true; do sleep 300; /usr/libexec/ashipaos-boot-report; done'
+ExecStart=/bin/sh -c 'while true; do sleep 60; /usr/libexec/ashipaos-boot-report; done'
 
 [Install]
 WantedBy=multi-user.target

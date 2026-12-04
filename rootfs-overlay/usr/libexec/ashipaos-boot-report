@@ -11,7 +11,7 @@ tmp="$report.partial"
     echo "== AshipaOS boot report (stage 3: Linux userspace) =="
     date -u '+%Y-%m-%dT%H:%M:%SZ (may be wrong before NTP)'
     echo "uptime: $(cat /proc/uptime)"
-    echo "report written by: $0 (rewritten 1, 3 and 10 minutes after boot)"
+    echo "report written by: $0 (rewritten every minute after boot)"
     echo "kernel: $(uname -a)"
     echo "cmdline: $(cat /proc/cmdline)"
     echo "model: $(tr -d '\0' </proc/device-tree/model 2>/dev/null)"

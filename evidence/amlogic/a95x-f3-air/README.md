@@ -184,3 +184,34 @@ choppy.
   before (apparently) the 4K clip was tried. Fixed going forward: the
   service now keeps rewriting the report every 5 minutes for as long as the
   box stays up, instead of stopping after 10 minutes.
+
+## Eighth boot (2026-12-04, image from commit 7ea3d32, FRDDR fix + wvkbd removed)
+
+Log in `boot-2026-12-04/ashipaos-stage3-linux.txt`. Owner report: tried
+several 4K file playbacks; none of it is in this log.
+
+- `FRDDR_A/B/C SRC 1 EN Switch`, `TOHDMITX Switch` and `TDMOUT_B Gain
+  Enable Switch` all read `on` -- the audio-routing fix is applying
+  correctly. No playback was attempted in this report's own captured
+  window, so this does not yet confirm sound actually reaches HDMI.
+- This report's window ran out before any of the reported testing: login
+  took unusually long this boot (repeated `ReadTimeoutError`s reaching
+  `remux.ashipaek0.com.ng`, recovered via Quick Connect ~2:45 into the
+  boot), and the fixed 3-minute write landed 15 seconds after the app
+  finished connecting -- the owner's testing almost certainly happened
+  entirely in the (then-existing) dead zone between the 3- and 10-minute
+  writes, card pulled before the next one. The previous fix only widened
+  the tail past 10 minutes; it didn't touch this earlier gap. Fixed now:
+  the service rewrites every minute, for the whole boot, instead of the
+  1/3/10-then-5 schedule.
+- No USB mass storage device shows in this log either, but nothing in the
+  log says a drive was plugged in for this particular boot -- not
+  informative either way.
+- Open question raised but not yet confirmed either way: whether a 4K
+  file actually crashes/reboots the box outright (rather than just being
+  choppy), which would also explain data missing from a report -- the
+  journal is not configured for persistent storage on this image, so even
+  a crash investigated from the *next* boot would currently see nothing
+  of the one before it. Not acted on without evidence; a repeat test with
+  the 1-minute report will likely settle it (if the box is still on the
+  boot it was on when the report was last written, it didn't crash).
